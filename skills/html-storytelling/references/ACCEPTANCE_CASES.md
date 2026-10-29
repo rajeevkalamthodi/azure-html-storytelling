@@ -1,0 +1,52 @@
+# Acceptance Cases
+
+Representative requests for testing changes to this skill. They paraphrase recurring
+requests without customer details and describe expected behaviour, not proof that an
+artifact already passed.
+
+## Trigger and behaviour cases
+
+| ID | Request | Expected behaviour |
+|----|---------|--------------------|
+| T01 | "Create a sleek HTML presentation about this platform, PowerPoint style." | Deck mode from the template; Azure Daylight light theme; distinct type system; official icons; Previous/Next, counter, chapters, keyboard; one offline file; QA gates run. |
+| T02 | The full style prompt: "Azure blue light theme, responsive, beautiful, sleek, professional, distinct typography, cohesive palette, original CSS/SVG visual, subtle animations, custom-designed not a template." | Apply the saved defaults without asking style questions; adapt the title art to the topic; keep the signature motifs. |
+| T03 | "Use more visual diagrams and resource-level architecture diagrams with official SVG icons." | At least one resource-level architecture slide (subscription/VNet/subnet/PE/NSG/UDR/DNS/identity/monitoring as relevant) built with the icon builder; pins and legend; `render_check` shows 0 spills and crossings. |
+| T04 | "Explain with evidence and reference official docs; the docs change daily." | Live-fetched official sources, GA/Preview exact, a source footer on every content slide, a references slide with the verification date, `check_deck --links` clean. |
+| T05 | "Dig into the customer's question and prepare a presentation to answer it." | Questions mapped to slides in the storyboard; answers stated in headlines; customer-safe wording. |
+| T06 | "One page with official SVG icons, compact and responsive." | Page mode (`data-mode="page"`), one connected overview, one page scrollbar, no hidden branches. |
+| T07 | "Animate this end-to-end workflow; do not change the flow." | `[data-player]` with the source's exact steps and branches; complete static view by default; Play/Pause/Replay; captions in sync. |
+| T08 | "Too much content. Simpler, more visuals." | Fewer words, same stages; prose replaced by tracks, diagrams and tables; no new appendix. |
+| T09 | "It overlaps, and I don't want a scrollbar inside a scrollbar." | Reflow and re-run `render_check` at the reported size until 0 errors; no tiny text, no inner scroll. |
+| T10 | "Keep only slides 1, 9 and 10 in a new HTML. Change nothing else." | Snapshot numbering, new file, exactly those slides in order, original untouched, only dependent navigation updated. |
+| T11 | "Copy slides 1, 2, 6 and 9 from the previous deck and merge the new answers in the relevant places." | Exact slides copied with ids, new slides placed next to related content, sprite rebuilt with `--prune`, legacy styles render on-system. |
+| T12 | "Must use official SVG icons. Include Copilot Studio, Agent 365 and GitHub." | Icons from the `powerplatform` and `octicon` packs via the builder; no redrawn logos; current product names as labels. |
+| T13 | "This is for customers. Remove our discussions, names and the customer name." | No personal or customer names, meeting chatter or internal links; subject matter retained. |
+| T14 | "Save it to C:\\Presentations\\Contoso & Demo and give me the link, not localhost." | Saved with special-character-safe paths; link to the actual file; opens without a server. |
+| T15 | "Match this dark reference exactly." | Respect the explicit reference over the light default; verify the dark theme. |
+| T16 | A colleague with no other skills installed asks for a deck. | Works standalone with this skill's template, icon builder and QA scripts; Python and network access for docs/icons are the only prerequisites. |
+| T17 | No internet during the build. | Uses cached packs or `--zip` official files; otherwise `#ph` placeholders with labels and an explicit note to the user; never fake icons. |
+| T18 | "About 7 slides answering one customer question." | No chapter openers; title → big picture → content → references; unlabelled features carry no status tag; any preview/GA conflict is stated on the slide that makes the claim. |
+| T19 | "The slides look empty / unbalanced." | `render_check` reports no `bands` warnings; main blocks wrapped in `.fill`, diagrams cropped or `svg.dia.w`; no filler text added. |
+| T20 | "Use a fresh title visual, not the same orbit as last time." | Pick the recipe whose metaphor fits (gate, layer stack, mesh, track, or a new one) and adapt its composition. |
+
+## Negative routing cases
+
+| ID | Request | Expected behaviour |
+|----|---------|--------------------|
+| N01 | "Create a GitHub Actions YAML that deploys this app." | Not this skill; CI/CD implementation. |
+| N02 | "Edit slide 4 in this PowerPoint file." | Not this skill; use the PPTX skill. |
+| N03 | "Change the application dashboard layout." | Not this skill; application UI work. |
+| N04 | "Explain what a landing zone is." | Answer in chat; no file unless an artifact is requested. |
+| N05 | "Schedule a weekly automation." | Not this skill. |
+
+## How to evaluate a skill revision
+
+1. Validate frontmatter (name matches folder, description ≤ 1024 characters), SKILL.md
+   ≤ 500 lines, and that every relative link resolves.
+2. Build the template sample end to end in a scratch folder: copy the template → icon
+   build `--prune` → `check_deck.py --links` → `render_check.py --theme both --pdf` → view the sheets.
+   Repeat with `data-mode="page"`.
+3. In a fresh session, try T01, T03, T06 and one negative case without naming the skill;
+   confirm the skill is selected and its outputs pass the gates.
+4. Run one exact-edit case (T10) against the scratch deck and diff the retained slides.
+5. Record what was actually verified and what was not.
