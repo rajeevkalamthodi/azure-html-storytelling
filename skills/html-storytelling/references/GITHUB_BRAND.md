@@ -13,11 +13,13 @@ GitHub template or a claim of endorsement.
   each product's actual identity and hosting boundaries.
 - Start from `assets/deck-template.html` and set the root to
   `<html lang="en" data-brand="github" data-theme="light">`. The authored attribute
-  travels with the offline file. `data-theme="dark"` alone is not a brand selection:
-  use `?theme=dark` to open dark, or the existing light/dark toggle.
+  travels with the offline file. `data-theme="dark"` alone is not a brand selection.
 - `?brand=github` or `?brand=azure` previews a different visual profile without
   changing slides, sources, icons or the saved file. Invalid brand values retain the
   authored profile. Brand selection is not remembered across files.
+- Light/dark is independent of brand: use the theme toggle, `?theme=light` or
+  `?theme=dark`. Combine query settings with `?brand=github&theme=dark`; a slide
+  fragment such as `#github-architecture` comes after the query.
 - Page mode (`data-mode="page"`), workflow players, navigation, print and reduced
   motion use the same engine. There is no second CSS/JavaScript implementation.
 
@@ -34,8 +36,23 @@ Example requests:
 > Create a one-page architecture diagram for a GitHub-centric build using GitHub
 > branding. Show the repository, Actions jobs, runner hosting and deployment target.
 
-The repository's worked example is `examples/github-build-story.html`; generate both
-examples with `python tools/build_example.py`.
+### Worked example and screenshots
+
+The [GitHub build story](https://github.com/VeVarunSharma/azure-html-storytelling/blob/main/examples/github-build-story.html)
+already selects this profile. Its four slides show the build sequence, repository
+versus runner architecture, environment rules and official sources. The
+[README gallery](https://github.com/VeVarunSharma/azure-html-storytelling#what-a-deck-looks-like)
+shows real GitHub story and architecture renders alongside the default Azure examples.
+
+On GitHub, select **Download raw file** and open the saved HTML locally. Slide 2 is
+the architecture view; append `#github-architecture` to the local URL to open it
+directly, or `?theme=dark#github-architecture` for dark mode. This is an illustrative
+design, not the repository's deployed infrastructure.
+
+From a repository checkout, generate both generic examples with
+`python tools/build_example.py`. The README's
+[screenshot refresh instructions](https://github.com/VeVarunSharma/azure-html-storytelling#refresh-documentation-screenshots)
+use the existing renderer, not hand-drawn product UI or customer decks.
 
 ## 2. Visual contract
 

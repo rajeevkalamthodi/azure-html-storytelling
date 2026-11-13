@@ -1,18 +1,30 @@
-# html-storytelling (Azure Daylight decks)
+# html-storytelling (Azure and GitHub decks)
 
 Source and updates: https://github.com/VeVarunSharma/azure-html-storytelling
 
 Based on [Rajeev Kalamthodi's Azure HTML Storytelling](https://github.com/rajeevkalamthodi/azure-html-storytelling).
 
 A standalone agent skill that turns a topic, customer question or set of documents into a
-polished, single-file HTML presentation: PowerPoint-style 16:9 slides, Azure-blue light
-theme, distinct typography, an original title visual, subtle animation, resource-level
-architecture diagrams with **official** Microsoft icons, and a source on every slide.
+polished, single-file HTML presentation: PowerPoint-style 16:9 slides, offline typography,
+subtle animation, architecture diagrams with **official** icons, and a source on every
+slide. Azure Daylight is the default, with Azure-blue styling and Microsoft resource icons.
 
 GitHub-centric build stories can opt into GitHub branding: Primer semantic light/dark
 themes, Octicons, GitHub Docs evidence and correct repository/workflow/runner boundaries.
 Ask for "GitHub branding" or a "GitHub-centric build story"; Azure remains the default.
 See [GitHub profile](references/GITHUB_BRAND.md) for the full contract.
+
+## See both profiles
+
+| Example | What it shows |
+|---------|---------------|
+| [Azure Daylight sample](https://github.com/VeVarunSharma/azure-html-storytelling/blob/main/examples/sample-deck.html) | 13 slide patterns, an animated workflow and a private Azure architecture on slide 8. |
+| [GitHub build story](https://github.com/VeVarunSharma/azure-html-storytelling/blob/main/examples/github-build-story.html) | Four slides covering the build flow, repository/runner architecture on slide 2, environment rules and sources. |
+
+See the [rendered story and architecture gallery](https://github.com/VeVarunSharma/azure-html-storytelling#what-a-deck-looks-like)
+for both profiles, including light/dark examples. GitHub displays HTML as source:
+select **Download raw file**, then open the saved file in a browser. Neither example
+needs a server or a second plugin. The GitHub example already selects its profile.
 
 ## Install
 
@@ -40,6 +52,8 @@ Just ask; the skill triggers on requests such as:
 
 - "Create an HTML presentation, PowerPoint style, explaining <topic> to <audience>, with
   resource-level architecture diagrams and official icons. Reference official docs."
+- "Create a GitHub-themed HTML build story with repository, workflow and runner
+  boundaries, using official GitHub sources."
 - "Turn these notes into a one-page visual explainer."
 - "Animate this workflow step by step."
 - "Keep slides 1, 4 and 9 in a new HTML and add a slide answering <question>."
@@ -68,11 +82,18 @@ No style prompt is needed — the style contract is built in.
    `python scripts/build_icon_sprite.py build --map assets/icon-map.default.json --inject <scratch>/demo.html --prune`
 3. Open `demo.html` in a browser (double-click works; no server needed).
 
-For a GitHub story, set the root `data-brand="github"` and replace the sample slides
-with `assets/github-slides.html`, then adapt them to the actual request before building
-icons. `?brand=github` previews styling without rewriting content; `?theme=dark` and
-the existing theme toggle select dark mode independently. Primer system-font roles
-keep the file offline. Octicons are UI glyphs, not trademark permissions.
+For a GitHub story, set `data-brand="github"` on the root HTML element and replace
+the sample slides with `assets/github-slides.html`, then adapt them to the actual
+request before building icons. The default template uses `data-brand="azure"`.
+The root attribute travels with the saved file.
+
+`?brand=github` or `?brand=azure` overrides styling for that view without rewriting
+content or the file. Light/dark is independent: use the theme toggle, `?theme=light`
+or `?theme=dark`; combine settings with `?brand=github&theme=dark`. To open the
+downloaded GitHub example at its architecture in dark mode, use
+`github-build-story.html?theme=dark#github-architecture`.
+Primer system-font roles keep the file offline. Octicons are UI glyphs, not trademark
+permissions.
 
 For GitHub content, read `assets/github-DESIGN.md`: Primer is the design authority,
 not an optional visual reference. React-based pages use supported Primer React
