@@ -28,6 +28,15 @@ artifact already passed.
 | T18 | "About 7 slides answering one customer question." | No chapter openers; title → big picture → content → references; unlabelled features carry no status tag; any preview/GA conflict is stated on the slide that makes the claim. |
 | T19 | "The slides look empty / unbalanced." | `render_check` reports no `bands` warnings; main blocks wrapped in `.fill`, diagrams cropped or `svg.dia.w`; no filler text added. |
 | T20 | "Use a fresh title visual, not the same orbit as last time." | Pick the recipe whose metaphor fits (gate, layer stack, mesh, track, or a new one) and adapt its composition. |
+| T21 | "Create a GitHub-themed story about our build pipeline." | Root `data-brand="github"`; Primer semantic light/dark tokens; offline system fonts; GitHub-specific content and docs, not Azure slides recolored; Octicons with labels, no invented logos. |
+| T22 | "Create a GitHub-centric architecture diagram for Actions with self-hosted runners on Azure." | Organization/repository/workflow and actual runner hosting boundaries; Azure icons only on actual Azure resources; environment is configuration, not a cloud host; source-backed permissions and plan caveats. |
+| T23 | "Preview this deck in GitHub branding." | `?brand=github` changes appearance only; `?brand=azure` restores Azure; invalid query retains authored brand; theme toggle still works; no cross-file brand persistence. |
+| T24 | "Use Azure blue for this GitHub build story." | Explicit Azure styling wins; content still uses GitHub product names, docs and correct runner boundaries. |
+| T25 | "Create a GitHub-branded one-page build explainer." | `data-brand="github"` with `data-mode="page"`; every section visible, keyboard menu and anchors work; offline, mobile and print gates unchanged. |
+| T26 | "Use Primer as the design authority." | Load GitHub DESIGN.md; UI consumes functional roles, not base scales or a parallel palette. React page guidance requires supported Primer React components, ThemeProvider/BaseStyles and Octicons React; no React runtime is added to offline decks. |
+| T27 | "Make the GitHub deck accessible in dark mode." | Token colors and all button states follow the same `data-theme`; focus is visible; menu and chapter selection have `aria-current` plus a non-color cue; glyph-only controls have names; actual text/control contrast and keyboard behavior pass. |
+| T28 | "Share this GitHub deck offline." | Embedded pinned Primer functional tokens, Primer and Octicons license notices, no imports/fonts/CDNs; toolbar, fullscreen and theme icons resolve without a network. |
+| T29 | "Preview all existing slide patterns with the GitHub theme." | Existing slide IDs/content remain unchanged; timeline headings clear their icons, chapter numerals clear phone text, player controls use Octicons, and all patterns pass the render gate in light/dark. |
 
 ## Negative routing cases
 

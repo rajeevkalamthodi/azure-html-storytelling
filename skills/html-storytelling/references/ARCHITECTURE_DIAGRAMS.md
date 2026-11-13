@@ -5,6 +5,11 @@ flow, and who can reach what" — at **resource level**, with **official icons**
 one inline SVG. The template's `#reference-architecture` slide is the worked example;
 copy it and adapt rather than starting from an empty canvas.
 
+For GitHub-centric builds, use the same SVG primitives but follow the organization,
+repository, workflow, runner, environment and external-host boundaries in
+[GitHub profile](GITHUB_BRAND.md#3-github-architecture-grammar). Azure subnet/resource
+rules below apply only to actual Azure-hosted components, not GitHub SaaS configuration.
+
 ## Contents
 1. [Fidelity levels](#1-fidelity-levels)
 2. [Canvas and grid](#2-canvas-and-grid)

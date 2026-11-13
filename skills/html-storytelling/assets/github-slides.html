@@ -1,0 +1,129 @@
+<!-- GitHub build-story starter. Insert between SLIDES:START and SLIDES:END. -->
+<section class="slide" id="github-build" data-chapter="Build" data-title="From a change to a running build">
+  <div class="head">
+    <div class="eyebrow rv" style="--i:0">GitHub build story</div>
+    <h2 class="rv" style="--i:1">A change becomes <b>a repeatable build</b></h2>
+    <p class="lede rv" style="--i:2">Follow an event from the repository into GitHub Actions, then locate the job on its runner.</p>
+  </div>
+  <div class="fill rv" style="--i:3">
+    <svg class="dia w" viewBox="0 0 1200 300" role="img" aria-label="A repository event triggers a GitHub Actions workflow. The workflow schedules a job that executes steps on a runner.">
+      <defs><marker id="build-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" class="arrowhead strong"/></marker></defs>
+      <path class="flow" d="M242 140H318M532 140H608M822 140H898" marker-end="url(#build-arr)"/>
+      <g><rect x="30" y="54" width="210" height="170" rx="10" class="box"/>
+        <use href="#gh-repo" x="114" y="74" width="40" height="40"/>
+        <text x="135" y="148" class="t1 c">Repository</text><text x="135" y="178" class="lbl c">Event + commit + ref</text></g>
+      <g><rect x="320" y="54" width="210" height="170" rx="10" class="box hl"/>
+        <use href="#gh-workflow" x="405" y="74" width="40" height="40"/>
+        <text x="425" y="148" class="t1 c">Workflow</text><text x="425" y="178" class="lbl c">Versioned YAML</text></g>
+      <g><rect x="610" y="54" width="210" height="170" rx="10" class="box"/>
+        <use href="#gh-check" x="695" y="74" width="40" height="40"/>
+        <text x="715" y="148" class="t1 c">Job</text><text x="715" y="178" class="lbl c">Ordered steps</text></g>
+      <g><rect x="900" y="54" width="270" height="170" rx="10" class="box"/>
+        <use href="#gh-runner" x="1015" y="74" width="40" height="40"/>
+        <text x="1035" y="148" class="t1 c">Runner</text><text x="1035" y="178" class="lbl c">Execution machine</text></g>
+    </svg>
+    <div class="legend" style="--cols:4">
+      <div><b>1</b>A repository event starts the flow.</div>
+      <div><b>2</b>Versioned YAML defines the workflow.</div>
+      <div><b>3</b>A job groups ordered steps.</div>
+      <div><b>4</b>The runner executes those steps.</div>
+    </div>
+    <p class="small muted">Octicons identify concepts, not product logos. Connections show sequencing, not network topology.</p>
+  </div>
+  <div class="src"><b>Sources</b><a href="https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows">Workflows</a> · <a href="https://docs.github.com/en/actions/concepts/runners/github-hosted-runners">GitHub-hosted runners</a></div>
+</section>
+
+<section class="slide" id="github-architecture" data-chapter="Architecture" data-title="Separate configuration from execution">
+  <div class="head">
+    <div class="eyebrow rv" style="--i:0">Illustrative architecture</div>
+    <h2 class="rv" style="--i:1">Repository configuration is <b>not the execution host</b></h2>
+    <p class="lede rv" style="--i:2">This build uses a GitHub-hosted runner. Show self-hosted infrastructure in its own boundary when the design uses it.</p>
+  </div>
+  <div class="fill rv" style="--i:3">
+    <svg class="dia w" viewBox="0 0 1200 330" role="img" aria-label="A GitHub organization contains a repository and workflow configuration. GitHub Actions schedules a build job on a GitHub-hosted runner outside the repository boundary.">
+      <defs><marker id="arch-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" class="arrowhead strong"/></marker></defs>
+      <rect x="12" y="12" width="550" height="306" rx="16" class="box zone"/>
+      <text x="36" y="46" class="t2">GitHub organization</text>
+      <rect x="36" y="68" width="500" height="222" rx="12" class="box sub"/>
+      <use href="#gh-repo" x="54" y="84" width="24" height="24"/>
+      <text x="90" y="102" class="b">Repository: example-app</text>
+      <rect x="64" y="142" width="444" height="104" rx="10" class="box hl"/>
+      <use href="#gh-workflow" x="84" y="164" width="32" height="32"/>
+      <text x="134" y="178" class="b">Build workflow</text>
+      <text x="134" y="208" class="lbl mono">.github/workflows/build.yml</text>
+      <path class="flow" d="M510 194H660" marker-end="url(#arch-arr)"/>
+      <circle cx="600" cy="194" r="11" class="pin"/><text x="600" y="194" class="pin-t">1</text>
+      <rect x="664" y="12" width="524" height="306" rx="16" class="box zone2"/>
+      <text x="688" y="46" class="t2">GitHub Actions: hosted execution</text>
+      <rect x="692" y="68" width="468" height="222" rx="12" class="box sub"/>
+      <use href="#gh-runner" x="710" y="84" width="24" height="24"/>
+      <text x="748" y="102" class="b">GitHub-hosted runner</text>
+      <rect x="716" y="142" width="420" height="104" rx="10" class="box"/>
+      <use href="#gh-code" x="736" y="164" width="32" height="32"/>
+      <text x="786" y="178" class="b">Build job</text>
+      <text x="786" y="208" class="lbl">Checkout, install, test, package</text>
+    </svg>
+    <div class="legend" style="--cols:1"><div><b>1</b>GitHub Actions schedules the job; the runner executes its steps. No Azure VNet is implied.</div></div>
+  </div>
+  <div class="src"><b>Sources</b><a href="https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows">Workflows</a> · <a href="https://docs.github.com/en/actions/concepts/runners/github-hosted-runners">GitHub-hosted runners</a></div>
+</section>
+
+<section class="slide" id="github-deployment" data-chapter="Govern" data-title="Environment rules gate deployment jobs">
+  <div class="head">
+    <div class="eyebrow rv" style="--i:0">Deployment decision</div>
+    <h2 class="rv" style="--i:1">A deployment job must <b>pass its environment rules</b></h2>
+    <p class="lede rv" style="--i:2">An environment is repository configuration, not the cloud where your application runs.</p>
+  </div>
+  <div class="fill rv" style="--i:3">
+    <svg class="dia w" viewBox="0 0 1200 270" role="img" aria-label="Illustrative deployment: a job references the production environment. Its configured protection rules must pass before the job runs or accesses environment secrets.">
+      <defs><marker id="deploy-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" class="arrowhead strong"/></marker></defs>
+      <rect x="20" y="78" width="270" height="120" rx="6" class="box"/>
+      <use href="#gh-workflow" x="42" y="100" width="32" height="32"/>
+      <text x="94" y="120" class="b">Deployment job</text>
+      <text x="94" y="150" class="lbl mono">environment: prod</text>
+      <path class="flow" d="M292 138H398M802 138H908" marker-end="url(#deploy-arr)"/>
+      <rect x="400" y="30" width="400" height="218" rx="12" class="box zone2"/>
+      <text x="424" y="64" class="t2">Repository environment: prod</text>
+      <rect x="424" y="88" width="352" height="112" rx="6" class="box hl"/>
+      <use href="#gh-shield" x="446" y="112" width="32" height="32"/>
+      <text x="498" y="130" class="b">Configured protection rules</text>
+      <text x="498" y="160" class="lbl">Required conditions pass</text>
+      <rect x="910" y="78" width="270" height="120" rx="6" class="box"/>
+      <use href="#gh-lock" x="932" y="100" width="32" height="32"/>
+      <text x="984" y="120" class="b">Job can run</text>
+      <text x="984" y="150" class="lbl">Environment secrets available</text>
+    </svg>
+    <div class="legend" style="--cols:2">
+      <div><b>1</b>The job references an environment with configured protection rules.</div>
+      <div><b>2</b>Rules must pass before the job runs or accesses environment secrets.</div>
+    </div>
+    <div class="callout warn"><b>Availability:</b> required reviewers on GitHub Free, Pro and Team are available only for public repositories. Verify plan and visibility before recommending a rule.</div>
+  </div>
+  <div class="src"><b>Sources</b><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments">Deployments and environments</a> · <a href="https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments">Managing environments</a></div>
+</section>
+
+<section class="slide" id="references" data-chapter="References" data-title="Official sources and brand guidance">
+  <div class="head">
+    <div class="eyebrow rv" style="--i:0">References</div>
+    <h2 class="rv" style="--i:1">Keep the story <b>grounded in official guidance</b></h2>
+    <div class="rv" style="--i:2;margin-top:16px"><span class="stamp">Sources verified: 8 November 2026</span></div>
+  </div>
+  <div class="fill rv" style="--i:3">
+    <div class="refs">
+      <div class="group"><h4>Build and deploy</h4><ul>
+        <li><a href="https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows">Workflows</a></li>
+        <li><a href="https://docs.github.com/en/actions/concepts/runners/github-hosted-runners">GitHub-hosted runners</a></li>
+        <li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments">Deployments and environments</a></li>
+        <li><a href="https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments">Managing environments</a></li>
+      </ul></div>
+      <div class="group"><h4>Visual system</h4><ul>
+        <li><a href="https://primer.style/product/getting-started/react/">Primer React components<svg class="external-icon" aria-hidden="true"><use href="#gh-external"/></svg></a></li>
+        <li><a href="https://github.com/primer/primitives">Primer semantic tokens<svg class="external-icon" aria-hidden="true"><use href="#gh-external"/></svg></a></li>
+        <li><a href="https://primer.style/product/getting-started/foundations/color-usage/">Semantic color usage<svg class="external-icon" aria-hidden="true"><use href="#gh-external"/></svg></a></li>
+        <li><a href="https://primer.style/octicons/">Octicons: interface iconography<svg class="external-icon" aria-hidden="true"><use href="#gh-external"/></svg></a></li>
+        <li><a href="https://brand.github.com/foundations/logo">Logo usage and legal guidance</a></li>
+      </ul></div>
+    </div>
+    <p class="small muted">Independent example, not a GitHub endorsement. Primer supplies semantic light/dark tokens and Octicons. These offline HTML navigation controls are not Primer React components.</p>
+  </div>
+</section>

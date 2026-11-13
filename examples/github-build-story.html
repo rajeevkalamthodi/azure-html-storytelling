@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-brand="github">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub build story · html-storytelling</title>
+<meta name="description" content="GitHub-themed build storytelling and architecture example. Sources verified 8 November 2026.">
+<meta name="color-scheme" content="light dark">
+<script>
+  /* Theme: ?theme=dark|light wins, then the viewer's saved choice for this file, else light. */
+  (() => {
+    const brand = new URLSearchParams(location.search).get("brand");
+    if (brand === "github" || brand === "azure") document.documentElement.setAttribute("data-brand", brand);
+    let t = new URLSearchParams(location.search).get("theme");
+    if (t !== "dark" && t !== "light") { try { t = localStorage.getItem("deck-theme:" + location.pathname); } catch (e) { t = null; } }
+    document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+  })();
+</script>
+<style>
+/* ==========================================================================
+   AZURE DAYLIGHT · html-storytelling deck system v2 (standalone, offline)
+   1 tokens · 2 legacy aliases · 3 base & type · 4 chrome · 5 stage & motion
+   6 components · 7 diagram primitives · 8 signature visuals · 9 responsive
+   10 reduced motion · 11 print
+   Change tokens, not components. Never hard-code a hex colour inside a slide.
+   ========================================================================== */
+
+/* 1 · TOKENS -------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+  /* Azure ramp (Fluent communication blue) */
+  --azure-50: #eff6fc; --azure-100: #deecf9; --azure-200: #c7e0f4; --azure-300: #71afe5;
+  --azure-400: #2b88d8; --azure-500: #0078d4; --azure-600: #106ebe; --azure-700: #005a9e; --azure-800: #004578;
+  /* Accents: at most one per slide besides Azure */
+  --cyan: #50e6ff;     /* signal glow, decorative only - never text on white */
+  --indigo: #5b5fc7;   /* AI / intelligence emphasis */
+  --teal: #038387;     /* data-movement emphasis */
+  /* Neutrals with a cool blue cast */
+  --paper: #f2f6fa; --surface: #ffffff; --surface-2: #f6f9fc;
+  --ink: #0e1c2f; --ink-2: #43536a; --ink-3: #5f6f84;
+  --line: #dce4ee; --line-2: #b5c3d3;
+  /* Status: text-safe on white */
+  --ok: #107c10; --warn: #8a5300; --warn-mark: #ffb900; --bad: #c50f1f;
+  /* Roles - components use only these */
+  --az: var(--azure-500);
+  --az-deep: var(--azure-700);
+  --az-ink: color-mix(in srgb, var(--az) 34%, var(--ink));
+  --az-mid: color-mix(in srgb, var(--az) 55%, var(--surface));
+  --az-soft: color-mix(in srgb, var(--az) 9%, var(--surface));
+  --az-softer: color-mix(in srgb, var(--az) 4%, var(--surface));
+  --az-line: color-mix(in srgb, var(--az) 26%, var(--line));
+  --grid: color-mix(in srgb, var(--az) 7%, transparent);
+  --on-az: #ffffff;
+  /* Type: distinct, offline, system-installed on Windows 11 with macOS fallbacks */
+  --font-display: "Segoe UI Variable Display", "Segoe UI", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-text: "Segoe UI Variable Text", "Segoe UI", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  --font-label: "Bahnschrift SemiCondensed", Bahnschrift, "DIN Alternate", "DIN Condensed", "Avenir Next Condensed", "Arial Narrow", sans-serif;
+  --font-mono: "Cascadia Mono", "Cascadia Code", "SF Mono", Consolas, Menlo, monospace;
+  --font-serif: "Sitka Heading", "Sitka Text", "Iowan Old Style", Charter, Georgia, serif;
+  /* Shape, depth, motion */
+  --r: 10px; --r-card: 16px; --r-slide: 22px;
+  --shadow-card: 0 1px 2px rgba(14, 28, 47, .07), 0 10px 22px -16px rgba(0, 69, 120, .28);
+  --shadow-slide: 0 1px 2px rgba(14, 28, 47, .06), 0 34px 70px -34px rgba(0, 69, 120, .38);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --stagger: 90ms;
+  /* Stage: PowerPoint 16:9 */
+  --W: 1440px; --H: 810px;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #08121f; --surface: #0f1c2e; --surface-2: #13243a;
+  --ink: #e7eef7; --ink-2: #b0bfd1; --ink-3: #8b9cb1;
+  --line: #233751; --line-2: #3a5574;
+  --ok: #6ccb5f; --warn: #f2c661; --warn-mark: #f2c661; --bad: #ff99a4;
+  --az: #479ef5;
+  --az-deep: color-mix(in srgb, var(--az) 62%, #ffffff);
+  --az-ink: color-mix(in srgb, var(--az) 40%, var(--ink));
+  --on-az: #04111f;
+  --grid: color-mix(in srgb, var(--az) 10%, transparent);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, .4), 0 12px 26px -16px rgba(0, 0, 0, .7);
+  --shadow-slide: 0 1px 2px rgba(0, 0, 0, .45), 0 34px 70px -34px rgba(0, 0, 0, .8);
+}
+
+/* 2 · LEGACY ALIASES - lets slides ported from older decks (--cp-*, --font, --mono) render unchanged */
+:root {
+  --cp-bg: var(--paper); --cp-surface: var(--surface); --cp-surface-soft: var(--surface-2);
+  --cp-border: var(--line); --cp-border-strong: var(--line-2); --cp-text: var(--ink);
+  --cp-text-muted: var(--ink-2); --cp-text-soft: var(--ink-3); --cp-link: var(--az);
+  --cp-success: var(--ok); --cp-warning: var(--warn-mark); --cp-danger: var(--bad);
+  --cp-accent-fg: var(--on-az); --cp-shadow: var(--shadow-slide);
+  --cp-panel: color-mix(in srgb, var(--surface) 84%, transparent);
+  --cp-overlay: color-mix(in srgb, var(--paper) 90%, transparent);
+  --font: var(--font-text); --mono: var(--font-mono);
+}
+
+/* 3 · BASE & TYPE --------------------------------------------------------- */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: var(--font-text); color: var(--ink); background: var(--paper);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+a { color: var(--az-deep); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--az); outline-offset: 2px; border-radius: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); font-weight: 600; color: var(--ink); text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+.eyebrow {
+  font-family: var(--font-label); font-size: 14px; letter-spacing: .16em; text-transform: uppercase;
+  color: var(--az); display: flex; align-items: center; gap: 12px; margin-bottom: 12px;
+}
+.eyebrow::before { content: ""; width: 28px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--az), var(--azure-300)); flex: none; }
+.slide h2 { font-size: 40px; line-height: 1.08; font-weight: 300; letter-spacing: -0.022em; }
+.slide h2.compact { font-size: 34px; }
+.slide h1 b, .slide h2 b { font-weight: 600; color: var(--az-ink); }
+.lede { font-size: 19px; line-height: 1.5; color: var(--ink-2); margin-top: 12px; max-width: 1080px; }
+h3 { font-size: 20px; line-height: 1.25; letter-spacing: -0.01em; }
+h4 { font-size: 16.5px; line-height: 1.3; letter-spacing: -0.005em; }
+.label { font-family: var(--font-label); font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--az-deep); }
+.mono, code { font-family: var(--font-mono); font-size: .92em; }
+.muted { color: var(--ink-2); }
+.small { font-size: 14px; line-height: 1.45; }
+.xs { font-size: 12.5px; line-height: 1.4; color: var(--ink-3); }
+.tnum { font-variant-numeric: tabular-nums lining-nums; }
+
+/* 4 · CHROME -------------------------------------------------------------- */
+.deck {
+  position: fixed; inset: 0; display: grid; grid-template-rows: 52px minmax(0, 1fr) 60px; overflow: hidden;
+  background:
+    radial-gradient(1100px 560px at 88% -12%, color-mix(in srgb, var(--az) 14%, transparent), transparent 62%),
+    radial-gradient(900px 520px at -6% 110%, color-mix(in srgb, var(--cyan) 16%, transparent), transparent 60%),
+    var(--paper);
+}
+.topbar, .bottombar {
+  background: color-mix(in srgb, var(--surface) 84%, transparent); backdrop-filter: blur(10px); z-index: 5;
+}
+.topbar { display: flex; align-items: center; gap: 16px; padding: 0 20px; border-bottom: 1px solid var(--az-line); }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; font-family: var(--font-display); font-weight: 600; font-size: 14px; white-space: nowrap; }
+.brand svg { width: 22px; height: 22px; flex: none; }
+.brand small { font-weight: 400; font-size: 13px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; }
+.chapter-tag {
+  font-family: var(--font-label); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--az-deep);
+  padding: 4px 12px; border: 1px solid var(--az-line); border-radius: 999px; background: var(--az-softer);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 36vw;
+}
+.chapter-tag:empty { display: none; }
+.spacer { flex: 1; }
+.iconbtn, .navbtn {
+  font: 500 13px var(--font-text); color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--r); height: 34px; padding: 0 12px;
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: border-color .2s, background-color .2s;
+}
+.iconbtn:hover, .navbtn:hover { border-color: var(--az); background: var(--az-softer); }
+.iconbtn svg, .navbtn svg { width: 16px; height: 16px; flex: none; }
+.navbtn.primary { background: var(--az); border-color: var(--az); color: var(--on-az); }
+.navbtn.primary:hover { background: var(--az-deep); border-color: var(--az-deep); }
+.navbtn:disabled { opacity: .45; cursor: default; }
+.bottombar { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px; padding: 0 20px; border-top: 1px solid var(--az-line); }
+.counter { font-family: var(--font-label); font-size: 14px; letter-spacing: .06em; color: var(--ink-3); min-width: 74px; text-align: center; font-variant-numeric: tabular-nums; }
+.counter b { color: var(--ink); font-weight: 600; }
+.progress { display: flex; gap: 6px; align-items: center; height: 100%; min-width: 0; }
+.progress .seg { flex: var(--n, 1) 1 0; min-width: 0; display: flex; flex-direction: column; gap: 5px; cursor: pointer; border: 0; background: none; padding: 8px 0; font: inherit; color: inherit; text-align: left; }
+.progress .seg .bar { height: 4px; border-radius: 4px; background: var(--az-line); position: relative; overflow: hidden; }
+.progress .seg .bar i { position: absolute; inset: 0; border-radius: 4px; background: linear-gradient(90deg, var(--az), var(--azure-300)); transform: scaleX(var(--p, 0)); transform-origin: left center; transition: transform .4s var(--ease); }
+.progress .seg span { font-family: var(--font-label); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.progress .seg.on span { color: var(--az-deep); }
+.navgroup { display: flex; gap: 8px; align-items: center; }
+.menu { position: fixed; inset: 52px 0 60px 0; z-index: 20; display: none; overflow: auto; padding: 28px 36px; background: color-mix(in srgb, var(--paper) 90%, transparent); backdrop-filter: blur(14px); }
+.menu.open { display: block; }
+.menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 24px; max-width: 1400px; margin: 0 auto; }
+.menu h3 { font-family: var(--font-label); font-weight: 400; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--az); margin: 0 0 8px; }
+.menu ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+.menu .item { width: 100%; display: flex; gap: 10px; text-align: left; font: 14px var(--font-text); color: var(--ink); background: none; border: 0; padding: 6px 8px; border-radius: 8px; cursor: pointer; }
+.menu .item:hover, .menu .item.cur { background: var(--az-soft); }
+.menu .item span { font-family: var(--font-label); color: var(--ink-3); min-width: 24px; padding-top: 1px; font-variant-numeric: tabular-nums; }
+.toast { position: fixed; left: 50%; top: 70px; transform: translateX(-50%); z-index: 30; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; font-size: 13.5px; box-shadow: var(--shadow-card); opacity: 0; pointer-events: none; transition: opacity .25s; }
+.toast.show { opacity: 1; }
+.iconbtn .fs-out { display: none; }
+.is-fs .iconbtn .fs-in { display: none; }
+.is-fs .iconbtn .fs-out { display: inline; }
+.is-fs .deck { grid-template-rows: 0 minmax(0, 1fr) 52px; }
+.is-fs .topbar { opacity: 0; pointer-events: none; height: 0; overflow: hidden; border: 0; }
+.is-fs .topbar:focus-within { opacity: 1; pointer-events: auto; }
+.is-fs .bottombar { opacity: .35; transition: opacity .3s; }
+.is-fs .bottombar:hover, .is-fs .bottombar:focus-within { opacity: 1; }
+.is-fs .menu { inset: 0 0 52px 0; }
+
+/* 5 · STAGE & MOTION ------------------------------------------------------ */
+.viewport { position: relative; overflow: hidden; min-height: 0; min-width: 0; }
+.stage { position: absolute; left: 50%; top: 50%; width: var(--W); height: var(--H); transform: translate(-50%, -50%) scale(var(--s, 1)); transform-origin: center; }
+.slide {
+  position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden;
+  padding: 48px 64px 46px; background: var(--surface); border: 1px solid var(--az-line);
+  border-radius: var(--r-slide); box-shadow: var(--shadow-slide);
+  opacity: 0; visibility: hidden; transform: translateX(28px);
+  transition: opacity .45s ease, transform .55s var(--ease), visibility 0s linear .55s;
+}
+.slide.back { transform: translateX(-28px); }
+.slide.active { opacity: 1; visibility: visible; transform: none; transition: opacity .45s ease, transform .55s var(--ease), visibility 0s; }
+.slide::before { /* spectrum rule - signature */
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; pointer-events: none;
+  background: linear-gradient(90deg, var(--az) 0%, var(--azure-300) 34%, color-mix(in srgb, var(--cyan) 60%, transparent) 58%, transparent 86%);
+}
+.slide::after { /* blueprint registration mark - signature */
+  content: ""; position: absolute; top: 22px; right: 22px; width: 14px; height: 14px; pointer-events: none;
+  border-top: 1.5px solid var(--az-line); border-right: 1.5px solid var(--az-line);
+}
+.slide.pb { padding-bottom: 70px; }
+.slide .corner { position: absolute; right: 28px; bottom: 16px; font-family: var(--font-label); font-size: 12px; letter-spacing: .12em; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.slide .src { position: absolute; left: 64px; right: 140px; bottom: 15px; font-size: 11.5px; line-height: 1.4; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.slide.pb .src { white-space: normal; }
+.slide .src b { font-family: var(--font-label); font-weight: 400; letter-spacing: .12em; text-transform: uppercase; color: var(--az-deep); margin-right: 6px; }
+.slide .src a { color: var(--ink-3); }
+.rv { opacity: 0; transform: translateY(14px); }
+.slide.active .rv { animation: rv .6s var(--ease) forwards; animation-delay: calc(var(--i, 0) * var(--stagger) + 120ms); }
+@keyframes rv { to { opacity: 1; transform: none; } }
+
+/* 6 · COMPONENTS ---------------------------------------------------------- */
+.head { margin-bottom: 22px; }
+.body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 16px; }
+.fill { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 18px; padding: 8px 0 18px; }
+.stack { display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+.grid { display: grid; gap: 16px; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.g5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.g6 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 28px; align-items: stretch; flex: 1; min-height: 0; }
+.split.wide { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); }
+.split.even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.split.narrow { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
+.split > .stack { justify-content: center; }
+.card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-card); padding: 18px 20px; box-shadow: var(--shadow-card); min-width: 0; }
+.card.tint { background: var(--az-softer); border-color: var(--az-line); box-shadow: none; }
+.card.solid { background: linear-gradient(150deg, var(--az), var(--az-deep)); border-color: transparent; color: var(--on-az); }
+html[data-theme="dark"] .card.solid { background: linear-gradient(150deg, var(--az), color-mix(in srgb, var(--az) 70%, var(--surface))); }
+.card.solid h3, .card.solid h4, .card.solid p { color: inherit; }
+.card h3 + p, .card h4 + p, .card h3 + ul, .card h4 + ul { margin-top: 6px; }
+.card p { font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+.ichead { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.ichead svg { width: 34px; height: 34px; flex: none; color: var(--az); }
+.ichead .tag { margin-left: auto; }
+.ic { width: 40px; height: 40px; display: block; margin-bottom: 12px; color: var(--az); }
+.num { display: block; font-family: var(--font-label); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--az); margin-bottom: 8px; }
+.tag {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px; vertical-align: middle; white-space: nowrap;
+  font-family: var(--font-label); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase;
+  border: 1px solid var(--az-line); color: var(--az-deep); background: var(--az-softer);
+}
+.tag.ga { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 38%, var(--line)); background: color-mix(in srgb, var(--ok) 8%, var(--surface)); }
+.tag.pv { color: var(--warn); border-color: color-mix(in srgb, var(--warn-mark) 60%, var(--line)); background: color-mix(in srgb, var(--warn-mark) 14%, var(--surface)); }
+.tag.no { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 35%, var(--line)); background: color-mix(in srgb, var(--bad) 7%, var(--surface)); }
+.tag.ai { color: var(--indigo); border-color: color-mix(in srgb, var(--indigo) 35%, var(--line)); background: color-mix(in srgb, var(--indigo) 7%, var(--surface)); }
+ul.ticks { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+ul.ticks li { position: relative; padding-left: 24px; font-size: 15.5px; line-height: 1.45; color: var(--ink); }
+ul.ticks li::before { content: ""; position: absolute; left: 1px; top: 7px; width: 9px; height: 9px; border-radius: 3px; background: var(--az-soft); border: 2px solid var(--az); }
+ul.ticks.sm { gap: 6px; }
+ul.ticks.sm li { font-size: 14px; }
+ul.ticks.x li::before { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 8%, var(--surface)); border-radius: 50%; }
+.callout { position: relative; background: var(--az-softer); border: 1px solid var(--az-line); border-radius: var(--r); padding: 12px 18px 12px 44px; font-size: 15.5px; line-height: 1.5; color: var(--ink); }
+.callout::before { content: ""; position: absolute; left: 17px; top: 17px; width: 11px; height: 11px; border-radius: 3px; transform: rotate(45deg); background: linear-gradient(135deg, var(--az), var(--azure-300)); }
+.callout b { color: var(--az-ink); }
+.callout.warn { background: color-mix(in srgb, var(--warn-mark) 9%, var(--surface)); border-color: color-mix(in srgb, var(--warn-mark) 45%, var(--line)); }
+.callout.warn::before { background: var(--warn-mark); }
+.callout.ok { background: color-mix(in srgb, var(--ok) 6%, var(--surface)); border-color: color-mix(in srgb, var(--ok) 30%, var(--line)); }
+.callout.ok::before { background: var(--ok); }
+.kpi { font-family: var(--font-display); font-size: 56px; font-weight: 250; letter-spacing: -0.03em; line-height: 1; color: var(--az-ink); font-variant-numeric: tabular-nums lining-nums; }
+.kpi small { font-family: var(--font-label); font-size: 16px; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-3); margin-left: 6px; }
+table.t { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14.5px; }
+table.t th, table.t td { padding: 10px 14px; text-align: left; vertical-align: top; line-height: 1.4; border-bottom: 1px solid var(--line); }
+table.t th { font-family: var(--font-label); font-weight: 400; font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--az-deep); background: var(--az-softer); border-bottom-color: var(--az-line); }
+table.t th:first-child { border-top-left-radius: var(--r); }
+table.t thead th { vertical-align: middle; }
+table.t th svg { width: 22px; height: 22px; vertical-align: middle; margin: -3px 8px 0 0; }
+table.t th:last-child { border-top-right-radius: var(--r); }
+table.t td { color: var(--ink-2); }
+table.t td:first-child { font-weight: 600; color: var(--ink); }
+table.t td svg { width: 22px; height: 22px; vertical-align: -6px; margin-right: 8px; }
+table.t tr:hover td { background: var(--az-softer); }
+table.t .yes { color: var(--ok); font-weight: 600; }
+table.t.roomy { font-size: 16.5px; }
+table.t.roomy th, table.t.roomy td { padding: 16px 18px; }
+table.t.roomy th { font-size: 13px; }
+.step { position: relative; padding: 16px 18px; border-radius: var(--r-card); background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow-card); min-width: 0; }
+.step .n { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 12px; background: var(--az); color: var(--on-az); font: 600 14px var(--font-label); }
+.step .ic { width: 36px; height: 36px; position: absolute; top: 14px; right: 16px; margin: 0; }
+.step h4 { margin-bottom: 5px; }
+.step p { font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+.arrowrow { display: grid; gap: 28px; align-items: stretch; }
+.arrowrow > .step:not(:last-child)::after {
+  content: ""; position: absolute; right: -21px; top: 50%; width: 12px; height: 12px;
+  border-top: 2px solid var(--az-mid); border-right: 2px solid var(--az-mid); transform: translateY(-50%) rotate(45deg);
+}
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px 5px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 13.5px; color: var(--ink); }
+.chip svg { width: 20px; height: 20px; flex: none; color: var(--az); }
+.chip.az { border-color: var(--az-line); background: var(--az-softer); }
+.iconrow { display: flex; flex-wrap: wrap; gap: 8px; }
+.quote { position: relative; font-family: var(--font-serif); font-style: italic; font-size: 25px; line-height: 1.42; color: var(--az-ink); padding-left: 34px; }
+.quote::before { content: "\201C"; position: absolute; left: -4px; top: -26px; font-size: 84px; font-style: normal; color: var(--azure-200); line-height: 1; }
+html[data-theme="dark"] .quote::before { color: color-mix(in srgb, var(--az) 45%, var(--surface)); }
+.persona { display: flex; gap: 14px; align-items: center; }
+.persona .av { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--az-soft); border: 1px solid var(--az-line); }
+.persona .av svg { width: 26px; height: 26px; color: var(--az); }
+.persona b { display: block; font-size: 15px; }
+.persona span { font-size: 13px; color: var(--ink-3); }
+.track { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 16px; position: relative; margin-top: 30px; }
+.track::before { content: ""; position: absolute; left: 24px; right: 24px; top: -1px; height: 2px; border-radius: 2px; background: var(--az-line); }
+.track::after { content: ""; position: absolute; left: 24px; right: 24px; top: -2px; height: 4px; border-radius: 4px; pointer-events: none; background: linear-gradient(90deg, transparent, var(--az), transparent) no-repeat; background-size: 160px 100%; background-position: -160px 0; }
+.slide.active .track::after { animation: signal 4.2s var(--ease) infinite 1s; }
+@keyframes signal { to { background-position: calc(100% + 160px) 0; } }
+.track .stop { position: relative; padding: 30px 18px 18px; }
+.track.lg .stop { padding: 38px 22px 24px; }
+.track.lg .stop h4 { font-size: 19px; }
+.track.lg .stop p { font-size: 15.5px; }
+.track.lg .stop .ic { width: 42px; height: 42px; }
+.track .pin { position: absolute; top: -16px; left: 18px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--az); color: var(--on-az); font: 600 14px var(--font-label); box-shadow: 0 0 0 5px var(--surface); }
+.track .stop .ic { position: absolute; top: 14px; right: 16px; width: 34px; height: 34px; margin: 0; }
+.track .stop .when { font-family: var(--font-label); font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--az); margin-bottom: 6px; display: block; }
+.track .stop p { font-size: 14px; line-height: 1.45; color: var(--ink-2); margin-top: 6px; }
+.vs { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 18px; align-items: center; align-content: center; }
+.vs .mid { align-self: center; font: 600 13px var(--font-label); letter-spacing: .14em; color: var(--az); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--az-line); background: var(--surface); }
+.refs { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 16px; }
+.refs .group { background: var(--az-softer); border: 1px solid var(--az-line); border-radius: var(--r-card); padding: 18px 22px 20px; }
+.refs h4 { display: flex; align-items: center; gap: 10px; font-family: var(--font-label); font-weight: 400; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--az); margin-bottom: 10px; }
+.refs h4 svg { width: 22px; height: 22px; flex: none; color: var(--az); }
+.refs ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.refs li { font-size: 16px; line-height: 1.4; }
+.refs li a { color: var(--ink); text-decoration-color: var(--az-line); }
+.refs li span { color: var(--ink-3); font-size: 13px; margin-left: 4px; }
+.stamp { display: inline-flex; gap: 10px; align-items: center; font-family: var(--font-label); font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); border: 1px dashed var(--az-line); border-radius: 999px; padding: 4px 12px; }
+.stamp svg { width: 16px; height: 16px; color: var(--ok); }
+.legend { display: grid; grid-template-columns: repeat(var(--cols, 6), minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
+.legend div { font-size: 12.5px; line-height: 1.38; color: var(--ink-2); display: flex; gap: 8px; }
+.legend b { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--az); color: var(--on-az); font: 600 11.5px var(--font-label); }
+.slide.brief .card p, .slide.brief ul.ticks li { font-size: 17px; }
+.slide.brief .card h3 { font-size: 22px; }
+.slide.brief .card { padding: 22px 24px; }
+.slide.brief .answer { font-size: 21px; line-height: 1.45; color: var(--az-ink); margin-bottom: 18px; }
+
+/* 7 · DIAGRAM PRIMITIVES (svg.dia) ---------------------------------------- */
+.dia-wrap { flex: 1; min-height: 0; position: relative; }
+svg.dia { width: 100%; height: 100%; display: block; overflow: visible; font-family: var(--font-text); }
+svg.dia.w { height: auto; } /* fit-width: natural height from the viewBox; centre it with .fill */
+svg.dia .box { fill: var(--surface); stroke: var(--line-2); stroke-width: 1.2; }
+svg.dia .box.az { fill: var(--az-softer); stroke: var(--az-line); }
+svg.dia .box.hl { fill: var(--az-soft); stroke: var(--az); stroke-width: 1.6; }
+svg.dia .box.solid { fill: var(--az); stroke: var(--az); }
+svg.dia .box.zone { fill: none; stroke: var(--az-line); stroke-width: 1.4; stroke-dasharray: 6 5; }
+svg.dia .box.zone2 { fill: var(--az-softer); stroke: var(--az-line); stroke-width: 1.2; }
+svg.dia .box.sub { fill: var(--surface); stroke: var(--az-line); stroke-dasharray: 3 4; }
+svg.dia .box.grey { fill: var(--surface-2); stroke: var(--line); }
+svg.dia .box.warnz { fill: color-mix(in srgb, var(--warn-mark) 10%, var(--surface)); stroke: color-mix(in srgb, var(--warn-mark) 60%, var(--line)); stroke-dasharray: 5 4; }
+svg.dia .box.q { fill: var(--az-soft); stroke: var(--az); stroke-width: 1.4; }
+svg.dia text { fill: var(--ink); font-size: 13px; }
+svg.dia text.b { font-weight: 600; }
+svg.dia text.lbl { fill: var(--ink-2); font-size: 11.5px; }
+svg.dia text.t1 { font-size: 15px; font-weight: 600; }
+svg.dia text.t2 { font-family: var(--font-label); font-size: 12px; letter-spacing: .12em; fill: var(--az-deep); }
+svg.dia text.inv { fill: var(--on-az); }
+svg.dia text.c { text-anchor: middle; }
+svg.dia text.r { text-anchor: end; }
+svg.dia .ln { fill: none; stroke: var(--az-mid); stroke-width: 1.8; }
+svg.dia .ln.thin { stroke-width: 1.2; }
+svg.dia .ln.grey { stroke: var(--line-2); }
+svg.dia .flow { fill: none; stroke: var(--az); stroke-width: 2.2; stroke-dasharray: 7 7; }
+svg.dia .flow.warn, svg.dia .ln.warn { stroke: var(--warn-mark); }
+svg.dia .flow.ai { stroke: var(--indigo); }
+.slide.active svg.dia .flow { animation: dash 1.4s linear infinite; }
+@keyframes dash { to { stroke-dashoffset: -28; } }
+svg.dia .arrowhead { fill: var(--az-mid); }
+svg.dia .arrowhead.strong { fill: var(--az); }
+svg.dia .arrowhead.warn { fill: var(--warn-mark); }
+svg.dia .dot { fill: var(--az); }
+svg.dia .ring { fill: none; stroke: var(--az); stroke-width: 2; opacity: .35; }
+svg.dia .pin { fill: var(--az); }
+svg.dia .pin-t { fill: var(--on-az); font-family: var(--font-label); font-size: 12.5px; font-weight: 600; text-anchor: middle; }
+svg.dia .pill rect { fill: var(--surface); stroke: var(--az-line); }
+svg.dia .pill.warn rect { fill: color-mix(in srgb, var(--warn-mark) 12%, var(--surface)); stroke: color-mix(in srgb, var(--warn-mark) 60%, var(--line)); }
+svg.dia .pill text { font-size: 11.5px; fill: var(--ink-2); text-anchor: middle; }
+svg.dia .ico { color: var(--az); }
+.g-rv { opacity: 0; }
+.slide.active .g-rv { animation: grv .7s ease forwards; animation-delay: calc(var(--i, 0) * 110ms + 200ms); }
+@keyframes grv { to { opacity: 1; } }
+.pulse { transform-box: fill-box; transform-origin: center; }
+.slide.active .pulse { animation: pulse 2.6s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { transform: scale(1); opacity: .35; } 50% { transform: scale(1.16); opacity: .1; } }
+
+/* 8 · SIGNATURE VISUALS --------------------------------------------------- */
+.slide.title { padding: 0; }
+.title-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); height: 100%; }
+.title-copy { padding: 84px 40px 64px 76px; display: flex; flex-direction: column; justify-content: center; }
+.title-copy h1 { font-size: 66px; font-weight: 300; letter-spacing: -0.035em; line-height: 1.03; }
+.title-copy h1 b { display: block; color: var(--az); }
+.title-copy .lede { font-size: 20px; max-width: 560px; margin-top: 22px; }
+.title-meta { margin-top: 40px; display: flex; gap: 28px; flex-wrap: wrap; }
+.title-meta div { border-left: 2px solid var(--az); padding-left: 12px; }
+.title-meta b { display: block; font-family: var(--font-display); font-size: 19px; font-weight: 600; color: var(--az-ink); }
+.title-meta span { font-family: var(--font-label); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.title-art { position: relative; overflow: hidden; border-left: 1px solid var(--az-line); background: linear-gradient(160deg, var(--az-soft), var(--az-softer) 60%, var(--surface)); }
+.title-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.orbit-ring { fill: none; stroke: var(--az-mid); stroke-width: 1.2; stroke-dasharray: 2 7; }
+.orbit { transform-box: view-box; transform-origin: 360px 405px; }
+.slide.active .orbit.o1 { animation: spin 90s linear infinite; }
+.slide.active .orbit.o2 { animation: spin 120s linear infinite reverse; }
+.counter-rot { transform-box: fill-box; transform-origin: center; }
+.slide.active .o1 .counter-rot { animation: spin 90s linear infinite reverse; }
+.slide.active .o2 .counter-rot { animation: spin 120s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.slide.chapter { justify-content: center; background: linear-gradient(135deg, var(--az-soft), var(--surface) 68%); }
+.chapter .big {
+  position: absolute; right: 76px; top: 64px; font-family: var(--font-label); font-size: 240px; font-weight: 300; line-height: .9;
+  letter-spacing: -0.02em; color: transparent; -webkit-text-stroke: 1.5px var(--az-mid); font-variant-numeric: tabular-nums;
+}
+.chapter h2 { font-size: 68px; letter-spacing: -0.03em; max-width: 900px; }
+.chapter .lede { font-size: 22px; max-width: 800px; }
+.chapter .agenda { margin-top: 34px; display: flex; gap: 10px; flex-wrap: wrap; max-width: 860px; }
+.chapter .agenda .chip { font-size: 14.5px; padding: 7px 14px 7px 9px; }
+.chapter .agenda .chip svg { width: 22px; height: 22px; }
+svg.dia.chapter-art { position: absolute; right: 56px; bottom: 44px; width: 440px; height: 300px; }
+/* Animated workflow player: [data-player] wraps buttons, caption and a diagram whose groups carry data-step */
+.player { display: flex; flex-direction: column; gap: 16px; min-height: 0; }
+.player .dia-wrap { flex: none; }
+.player-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.player-bar .iconbtn { height: 32px; }
+.player-cap { flex: 1 1 320px; min-width: 0; font-size: 15px; color: var(--az-ink); font-weight: 600; }
+.player-dots { display: flex; gap: 6px; }
+.player-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--az-line); transition: background-color .3s; }
+.player-dots i.on { background: var(--az); }
+.player [data-step] { transition: opacity .35s ease; }
+.player.stepping [data-step]:not(.on) { opacity: .16; }
+.player [data-step].cur .box { stroke: var(--az); stroke-width: 2; }
+
+/* 9 · RESPONSIVE (phones / narrow windows: slides reflow and the page scrolls) */
+@media screen and (max-width: 860px) {
+  .deck { position: static; display: block; min-height: 100%; overflow: visible; }
+  .topbar { position: sticky; top: 0; height: 52px; gap: 8px; padding: 0 10px; }
+  .chapter-tag, .brand small, .fs-label { display: none; }
+  .iconbtn { padding: 0 9px; }
+  .bottombar { position: sticky; bottom: 0; grid-template-columns: 1fr auto; padding: 10px 14px; }
+  .progress { display: none; }
+  .viewport { overflow: visible; padding: 12px; }
+  .stage { position: relative; left: auto; top: auto; width: 100% !important; height: auto; transform: none !important; }
+  .slide { position: relative; inset: auto; display: none; width: 100%; min-height: 70vh; padding: 28px 18px 44px; border-radius: 16px; transform: none; opacity: 1; visibility: visible; }
+  .slide.active { display: flex; }
+  .slide h2, .slide h2.compact { font-size: 28px; }
+  .lede { font-size: 16px; }
+  .g2, .g3, .g4, .g5, .g6, .split, .split.wide, .split.even, .split.narrow, .title-grid, .vs, .arrowrow, .track, .legend { grid-template-columns: minmax(0, 1fr) !important; }
+  .slide [style*="grid-template-columns"] { grid-template-columns: minmax(0, 1fr) !important; }
+  .arrowrow > .step:not(:last-child)::after { right: 50%; top: auto; bottom: -21px; transform: translateX(50%) rotate(135deg); }
+  .track { gap: 26px; }
+  .track::before, .track::after, .vs .mid { display: none; }
+  .title-copy { padding: 30px 6px; }
+  .title-copy h1 { font-size: 40px; }
+  .title-art { min-height: 340px; border-left: 0; border-top: 1px solid var(--az-line); }
+  .chapter .big { position: static; font-size: 72px; margin-bottom: 6px; }
+  .chapter h2 { font-size: 38px; }
+  svg.dia.chapter-art { display: none; }
+  .dia-wrap { flex: none; }
+  .dia-wrap svg.dia, .card svg.dia { height: auto !important; }
+  .refs { grid-template-columns: minmax(0, 1fr); }
+  table.t { font-size: 13.5px; }
+  table.t, table.t tbody, table.t tr, table.t td { display: block; width: 100%; }
+  table.t thead { display: none; }
+  table.t tr { padding: 4px 0 10px; border-bottom: 1px solid var(--line); }
+  table.t td, table.t.roomy td { border-bottom: 0; padding: 5px 2px; }
+  table.t td:first-child { padding-top: 12px; font-size: 15px; }
+  table.t td[data-label]::before { content: attr(data-label); display: block; margin-bottom: 2px; font-family: var(--font-label); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--az-deep); }
+  table.t tr:hover td { background: transparent; }
+  .slide .src { position: static; white-space: normal; margin-top: 16px; }
+  .slide .corner { bottom: 12px; }
+  .menu { inset: 52px 0 0 0; }
+}
+
+/* 9b · PAGE MODE: <html data-mode="page"> turns the deck into a one-page explainer.
+   Slides become stacked sections with natural height and one page scrollbar. */
+html[data-mode="page"] .deck { position: static; display: block; min-height: 100%; overflow: visible; }
+html[data-mode="page"] .topbar { position: sticky; top: 0; height: 52px; }
+html[data-mode="page"] .bottombar, html[data-mode="page"] #fsBtn { display: none; }
+html[data-mode="page"] .viewport { overflow: visible; padding: 28px 24px 56px; }
+html[data-mode="page"] .stage { position: relative; left: auto; top: auto; transform: none; width: min(var(--W), 100%); height: auto; margin: 0 auto; }
+html[data-mode="page"] .slide { position: relative; inset: auto; display: flex; height: auto; min-height: 0; margin-bottom: 28px; opacity: 1; visibility: visible; transform: none; transition: none; scroll-margin-top: 72px; }
+html[data-mode="page"] .slide.title { height: 700px; }
+html[data-mode="page"] .slide.chapter { min-height: 660px; }
+html[data-mode="page"] .fill { flex: none; }
+html[data-mode="page"] .menu { inset: 52px 0 0 0; }
+@media screen and (max-width: 860px) {
+  html[data-mode="page"] .slide { display: flex; }
+  html[data-mode="page"] .slide.title { height: auto; }
+}
+
+/* PRIMER-TOKENS:START */
+/* @primer/primitives 11.10.0; generated by tools/sync_primer_tokens.py.
+   Functional values resolved from official CSS; selectors adapted to data-theme.
+   Source: https://registry.npmjs.org/@primer/primitives/-/primitives-11.10.0.tgz
+The MIT License (MIT)
+
+Copyright (c) 2018 GitHub Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+*/
+html[data-brand="github"] {
+  --borderRadius-full: 624.9375rem;
+  --borderRadius-large: 0.75rem;
+  --borderRadius-medium: 0.375rem;
+  --borderWidth-thin: 0.0625rem;
+  --control-medium-gap: 0.5rem;
+  --control-medium-paddingInline-normal: 0.75rem;
+  --control-medium-size: 2rem;
+  --focus-outline-offset: -0.125rem;
+  --focus-outline-width: 0.125rem;
+  --fontStack-monospace: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, Liberation Mono, monospace;
+  --fontStack-system: "Mona Sans VF", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Backtick Fix", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --space-lg: 1rem;
+  --space-md: 0.75rem;
+  --space-sm: 0.5rem;
+  --space-xl: 1.5rem;
+  --space-xs: 0.25rem;
+  --text-body-lineHeight-large: 1.5;
+  --text-body-shorthand-large: 400 1rem / 1.5 "Mona Sans VF", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Backtick Fix", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --text-body-shorthand-medium: 400 0.875rem / 1.5 "Mona Sans VF", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Backtick Fix", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --text-body-shorthand-small: 400 0.75rem / 1.625 "Mona Sans VF", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Backtick Fix", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --text-body-weight: 400;
+  --text-title-shorthand-large: 600 2rem / 1.5 "Mona Sans VF", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Backtick Fix", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --text-title-shorthand-medium: 600 1.25rem / 1.625 "Mona Sans VF", -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Backtick Fix", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --text-title-size-large: 2rem;
+  --text-title-size-medium: 1.25rem;
+  --text-title-weight-medium: 600;
+}
+html[data-brand="github"][data-theme="light"] {
+  --bgColor-accent-emphasis: #0969da;
+  --bgColor-accent-muted: #ddf4ff;
+  --bgColor-attention-muted: #fff8c5;
+  --bgColor-danger-muted: #ffebe9;
+  --bgColor-default: #ffffff;
+  --bgColor-done-muted: #fbefff;
+  --bgColor-emphasis: #25292e;
+  --bgColor-muted: #f6f8fa;
+  --bgColor-success-muted: #dafbe1;
+  --borderColor-accent-emphasis: #0969da;
+  --borderColor-accent-muted: #54aeff66;
+  --borderColor-attention-emphasis: #9a6700;
+  --borderColor-danger-emphasis: #cf222e;
+  --borderColor-default: #d1d9e0;
+  --borderColor-done-emphasis: #8250df;
+  --borderColor-emphasis: #818b98;
+  --borderColor-muted: #d1d9e0b3;
+  --borderColor-success-emphasis: #1a7f37;
+  --button-default-bgColor-active: #e6eaef;
+  --button-default-bgColor-disabled: #eff2f5;
+  --button-default-bgColor-hover: #eff2f5;
+  --button-default-bgColor-rest: #f6f8fa;
+  --button-default-borderColor-active: #d1d9e0;
+  --button-default-borderColor-disabled: #818b981a;
+  --button-default-borderColor-hover: #d1d9e0;
+  --button-default-borderColor-rest: #d1d9e0;
+  --button-default-fgColor-disabled: #818b98;
+  --button-default-fgColor-rest: #25292e;
+  --button-primary-bgColor-active: #197935;
+  --button-primary-bgColor-disabled: #95d8a6;
+  --button-primary-bgColor-hover: #1c8139;
+  --button-primary-bgColor-rest: #1f883d;
+  --button-primary-borderColor-active: #1f232826;
+  --button-primary-borderColor-disabled: #95d8a6;
+  --button-primary-borderColor-hover: #1f232826;
+  --button-primary-borderColor-rest: #1f232826;
+  --button-primary-fgColor-disabled: #ffffffcc;
+  --button-primary-fgColor-rest: #ffffff;
+  --fgColor-accent: #0969da;
+  --fgColor-attention: #9a6700;
+  --fgColor-danger: #d1242f;
+  --fgColor-default: #1f2328;
+  --fgColor-disabled: #818b98;
+  --fgColor-done: #8250df;
+  --fgColor-muted: #59636e;
+  --fgColor-onEmphasis: #ffffff;
+  --fgColor-success: #1a7f37;
+  --focus-outlineColor: #0969da;
+}
+html[data-brand="github"][data-theme="dark"] {
+  --bgColor-accent-emphasis: #1f6feb;
+  --bgColor-accent-muted: #388bfd1a;
+  --bgColor-attention-muted: #bb800926;
+  --bgColor-danger-muted: #f851491a;
+  --bgColor-default: #0d1117;
+  --bgColor-done-muted: #ab7df826;
+  --bgColor-emphasis: #3d444d;
+  --bgColor-muted: #151b23;
+  --bgColor-success-muted: #2ea04326;
+  --borderColor-accent-emphasis: #1f6feb;
+  --borderColor-accent-muted: #388bfd66;
+  --borderColor-attention-emphasis: #9e6a03;
+  --borderColor-danger-emphasis: #da3633;
+  --borderColor-default: #3d444d;
+  --borderColor-done-emphasis: #8957e5;
+  --borderColor-emphasis: #656c76;
+  --borderColor-muted: #3d444db3;
+  --borderColor-success-emphasis: #238636;
+  --button-default-bgColor-active: #2a313c;
+  --button-default-bgColor-disabled: #212830;
+  --button-default-bgColor-hover: #262c36;
+  --button-default-bgColor-rest: #212830;
+  --button-default-borderColor-active: #3d444d;
+  --button-default-borderColor-disabled: #656c761a;
+  --button-default-borderColor-hover: #3d444d;
+  --button-default-borderColor-rest: #3d444d;
+  --button-default-fgColor-disabled: #656c76;
+  --button-default-fgColor-rest: #f0f6fc;
+  --button-primary-bgColor-active: #2e9a40;
+  --button-primary-bgColor-disabled: #105823;
+  --button-primary-bgColor-hover: #29903b;
+  --button-primary-bgColor-rest: #238636;
+  --button-primary-borderColor-active: #ffffff26;
+  --button-primary-borderColor-disabled: #105823;
+  --button-primary-borderColor-hover: #ffffff26;
+  --button-primary-borderColor-rest: #ffffff26;
+  --button-primary-fgColor-disabled: #ffffff66;
+  --button-primary-fgColor-rest: #ffffff;
+  --fgColor-accent: #4493f8;
+  --fgColor-attention: #d29922;
+  --fgColor-danger: #f85149;
+  --fgColor-default: #f0f6fc;
+  --fgColor-disabled: #656c76;
+  --fgColor-done: #ab7df8;
+  --fgColor-muted: #9198a1;
+  --fgColor-onEmphasis: #ffffff;
+  --fgColor-success: #3fb950;
+  --focus-outlineColor: #1f6feb;
+}
+/* PRIMER-TOKENS:END */
+
+/* GitHub export adapters: Primer functional roles, shared presentation geometry. */
+html[data-brand="github"] {
+  --brand-hero: #0fbf3e;
+  --paper: var(--bgColor-muted); --surface: var(--bgColor-default); --surface-2: var(--bgColor-muted);
+  --ink: var(--fgColor-default); --ink-2: var(--fgColor-muted); --ink-3: var(--fgColor-muted);
+  --line: var(--borderColor-default); --line-2: var(--borderColor-emphasis);
+  --az: var(--fgColor-accent); --az-deep: var(--fgColor-accent); --az-ink: var(--fgColor-default);
+  --az-mid: var(--borderColor-accent-emphasis); --az-soft: var(--bgColor-accent-muted);
+  --az-softer: var(--bgColor-muted); --az-line: var(--borderColor-default); --grid: var(--borderColor-muted);
+  --on-az: var(--fgColor-onEmphasis);
+  --azure-50: var(--bgColor-muted); --azure-100: var(--bgColor-accent-muted); --azure-200: var(--bgColor-accent-muted);
+  --azure-300: var(--borderColor-accent-muted); --azure-400: var(--fgColor-accent); --azure-500: var(--fgColor-accent);
+  --azure-600: var(--bgColor-accent-emphasis); --azure-700: var(--fgColor-accent); --azure-800: var(--fgColor-default);
+  --cyan: var(--fgColor-accent); --indigo: var(--fgColor-accent); --teal: var(--fgColor-accent);
+  --ok: var(--fgColor-success); --warn: var(--fgColor-attention); --warn-mark: var(--fgColor-attention); --bad: var(--fgColor-danger);
+  --font-display: var(--fontStack-system); --font-text: var(--fontStack-system);
+  --font-label: var(--fontStack-system); --font-serif: var(--fontStack-system); --font-mono: var(--fontStack-monospace);
+  --r: var(--borderRadius-medium); --r-card: var(--borderRadius-medium); --r-slide: var(--borderRadius-large);
+  --shadow-card: none; --shadow-slide: none;
+  --cp-panel: var(--bgColor-default); --cp-overlay: var(--bgColor-default);
+}
+.brand-github { display: none; }
+html[data-brand="github"] .brand-github { display: inline; }
+html[data-brand="github"] .brand-azure { display: none; }
+html[data-brand="github"] .theme-sun,
+html[data-brand="github"] .player-pause { display: none; }
+html[data-brand="github"][data-theme="dark"] .theme-moon,
+html[data-brand="github"] [data-act="toggle"][aria-pressed="true"] .player-play { display: none; }
+html[data-brand="github"][data-theme="dark"] .theme-sun,
+html[data-brand="github"] [data-act="toggle"][aria-pressed="true"] .player-pause { display: inline; }
+html[data-brand="github"] body { font-variant-ligatures: none; font-weight: var(--text-body-weight); }
+html[data-brand="github"] .deck { background: var(--paper); }
+html[data-brand="github"] :is(.topbar, .bottombar, .menu) { background: var(--bgColor-default); backdrop-filter: none; }
+html[data-brand="github"] .slide::before { background: var(--brand-hero); }
+html[data-brand="github"] .slide::after { display: none; }
+html[data-brand="github"] :is(h1, h2, h3, h4, .brand),
+html[data-brand="github"] svg.dia :is(text.b, text.t1) { font-weight: var(--text-title-weight-medium); letter-spacing: normal; }
+html[data-brand="github"] .slide h1 b,
+html[data-brand="github"] .slide h2 b { font-weight: var(--text-title-weight-medium); }
+html[data-brand="github"] :is(h3, h4, .label, .eyebrow, .chapter-tag, .counter, .stamp),
+html[data-brand="github"] .slide :is(.corner, .src b),
+html[data-brand="github"] .progress .seg span,
+html[data-brand="github"] .menu h3,
+html[data-brand="github"] .refs h4,
+html[data-brand="github"] .track .stop .when,
+html[data-brand="github"] svg.dia text.t2 { letter-spacing: normal; text-transform: none; }
+html[data-brand="github"] .slide .eyebrow { color: var(--fgColor-muted); }
+html[data-brand="github"] .eyebrow::before { display: none; }
+html[data-brand="github"] .slide .lede { max-width: 80ch; }
+html[data-brand="github"] .card p { font: var(--text-body-shorthand-large); }
+html[data-brand="github"] :is(.grid, .refs, .body) { gap: var(--space-lg); }
+html[data-brand="github"] :is(.card:not(.stop), .refs .group) { padding: var(--space-xl); }
+html[data-brand="github"] .refs li { font: var(--text-body-shorthand-large); }
+html[data-brand="github"] .refs li a { color: var(--fgColor-accent); }
+html[data-brand="github"] :focus-visible { outline: var(--focus-outline-width) solid var(--focus-outlineColor); outline-offset: var(--focus-outline-offset); border-radius: var(--borderRadius-medium); }
+html[data-brand="github"] :is(.iconbtn, .navbtn) {
+  font: var(--text-body-shorthand-medium); font-weight: var(--text-title-weight-medium);
+  height: var(--control-medium-size); padding: 0 var(--control-medium-paddingInline-normal);
+  gap: var(--control-medium-gap); border-width: var(--borderWidth-thin);
+  color: var(--button-default-fgColor-rest); background: var(--button-default-bgColor-rest);
+  border-color: var(--button-default-borderColor-rest); box-shadow: none;
+}
+html[data-brand="github"] :is(.iconbtn, .navbtn):hover:not(:disabled) { background: var(--button-default-bgColor-hover); border-color: var(--button-default-borderColor-hover); }
+html[data-brand="github"] :is(.iconbtn, .navbtn):active:not(:disabled) { background: var(--button-default-bgColor-active); border-color: var(--button-default-borderColor-active); }
+html[data-brand="github"] :is(.iconbtn, .navbtn):disabled {
+  color: var(--button-default-fgColor-disabled); background: var(--button-default-bgColor-disabled);
+  border-color: var(--button-default-borderColor-disabled); opacity: 1;
+}
+html[data-brand="github"] .navbtn.primary {
+  color: var(--button-primary-fgColor-rest); background: var(--button-primary-bgColor-rest);
+  border-color: var(--button-primary-borderColor-rest);
+}
+html[data-brand="github"] .navbtn.primary:hover:not(:disabled) { background: var(--button-primary-bgColor-hover); border-color: var(--button-primary-borderColor-hover); }
+html[data-brand="github"] .navbtn.primary:active:not(:disabled) { background: var(--button-primary-bgColor-active); border-color: var(--button-primary-borderColor-active); }
+html[data-brand="github"] .navbtn.primary:disabled {
+  color: var(--button-primary-fgColor-disabled); background: var(--button-primary-bgColor-disabled);
+  border-color: var(--button-primary-borderColor-disabled);
+}
+html[data-brand="github"] .menu .item { font: var(--text-body-shorthand-medium); border-radius: var(--borderRadius-medium); }
+html[data-brand="github"] .menu .item:hover { background: var(--button-default-bgColor-hover); }
+html[data-brand="github"] .menu .item.cur {
+  color: var(--fgColor-accent); background: var(--bgColor-accent-muted);
+  font-weight: var(--text-title-weight-medium); text-decoration: underline; text-underline-offset: .25em;
+}
+html[data-brand="github"] .progress .seg.on span { font-weight: var(--text-title-weight-medium); text-decoration: underline; text-underline-offset: .25em; }
+html[data-brand="github"] .eyebrow::before,
+html[data-brand="github"] .progress .seg .bar i { background: var(--az); }
+html[data-brand="github"] .card.solid,
+html[data-brand="github"] :is(.legend b, .step .n, .track .pin) { background: var(--bgColor-accent-emphasis); color: var(--fgColor-onEmphasis); }
+html[data-brand="github"] svg.dia :is(.pin, .box.solid) { fill: var(--bgColor-accent-emphasis); }
+html[data-brand="github"] :is(.title-art, .slide.chapter) { background: var(--bgColor-muted); }
+html[data-brand="github"] .track::after { display: none; }
+html[data-brand="github"] .callout { padding: var(--space-lg); background: var(--bgColor-accent-muted); border-color: var(--borderColor-accent-muted); }
+html[data-brand="github"] .callout::before { display: none; }
+html[data-brand="github"] :is(.callout.warn, .tag.pv) { background: var(--bgColor-attention-muted); border-color: var(--borderColor-attention-emphasis); }
+html[data-brand="github"] :is(.callout.ok, .tag.ga) { background: var(--bgColor-success-muted); border-color: var(--borderColor-success-emphasis); }
+html[data-brand="github"] .tag.no { background: var(--bgColor-danger-muted); border-color: var(--borderColor-danger-emphasis); }
+html[data-brand="github"] .tag.ai { color: var(--fgColor-muted); background: var(--bgColor-muted); border-color: var(--borderColor-default); }
+html[data-brand="github"] .tag.done { color: var(--fgColor-done); background: var(--bgColor-done-muted); border-color: var(--borderColor-done-emphasis); }
+html[data-brand="github"] ul.ticks { list-style: disc; padding-left: var(--space-xl); }
+html[data-brand="github"] ul.ticks li { padding-left: 0; }
+html[data-brand="github"] ul.ticks li::before { display: none; }
+html[data-brand="github"] svg.dia :is(.box.warnz, .pill.warn rect) { fill: var(--bgColor-attention-muted); stroke: var(--borderColor-attention-emphasis); }
+html[data-brand="github"] .external-icon { width: .9em; height: .9em; margin-left: var(--space-xs); vertical-align: baseline; }
+@media screen and (max-width: 860px) {
+  html[data-brand="github"] .chapter .big { line-height: 1.2; margin-bottom: var(--space-lg); }
+}
+
+/* 10 · REDUCED MOTION ----------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .rv, .g-rv { opacity: 1 !important; transform: none !important; }
+}
+
+/* 11 · PRINT: one slide per 16:9 page, no chrome -------------------------- */
+@media print {
+  @page { size: 1440px 810px; margin: 0; }
+  html, body { height: auto; }
+  body { background: var(--surface); }
+  .sr-only { display: none !important; }
+  .deck { position: static; display: block; background: none; overflow: visible; }
+  .topbar, .bottombar, .menu, .toast { display: none !important; }
+  .viewport { overflow: visible; }
+  .stage { position: relative; left: auto; top: auto; transform: none !important; width: 1440px; height: auto; }
+  .slide { position: relative; display: flex !important; width: 1440px; height: 810px; opacity: 1 !important; visibility: visible !important; transform: none !important; box-shadow: none; border-radius: 0; break-after: page; break-inside: avoid; }
+  .slide:last-child { break-after: auto; }
+  .rv, .g-rv { opacity: 1 !important; transform: none !important; animation: none !important; }
+}
+
+</style>
+</head>
+<body>
+<div class="deck">
+  <header class="topbar">
+    <div class="brand"><svg aria-hidden="true"><use href="#gh-repo"/></svg>Build story <small>· GitHub architecture example</small></div>
+    <div class="chapter-tag" id="chapterTag"></div>
+    <div class="spacer"></div>
+    <button class="iconbtn" id="menuBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu" title="All slides (M)">
+      <svg class="brand-azure" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1.5" y="1.5" width="5" height="5" rx="1"/><rect x="9.5" y="1.5" width="5" height="5" rx="1"/><rect x="1.5" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/></svg>
+      <svg class="brand-github" aria-hidden="true"><use href="#gh-menu"/></svg>
+      <span>Slides</span>
+    </button>
+    <button class="iconbtn" id="fsBtn" type="button" title="Full screen (F)" aria-label="Enter full screen" aria-pressed="false">
+      <svg class="brand-azure" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path class="fs-in" d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4"/><path class="fs-out" d="M6 2v4H2M14 6h-4V2M10 14v-4h4M2 10h4v4"/></svg>
+      <svg class="brand-github" aria-hidden="true"><use class="fs-in" href="#gh-maximize"/><use class="fs-out" href="#gh-minimize"/></svg>
+      <span class="fs-label">Full screen</span>
+    </button>
+    <button class="iconbtn" id="themeBtn" type="button" title="Light or dark" aria-label="Dark theme" aria-pressed="false">
+      <svg class="brand-azure" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg>
+      <svg class="brand-github" aria-hidden="true"><use class="theme-moon" href="#gh-moon"/><use class="theme-sun" href="#gh-sun"/></svg>
+    </button>
+  </header>
+
+  <main class="viewport" id="main">
+    <div class="stage" id="stage">
+<!-- SLIDES:START -->
+<!-- GitHub build-story starter. Insert between SLIDES:START and SLIDES:END. -->
+<section class="slide" id="github-build" data-chapter="Build" data-title="From a change to a running build">
+  <div class="head">
+    <div class="eyebrow rv" style="--i:0">GitHub build story</div>
+    <h2 class="rv" style="--i:1">A change becomes <b>a repeatable build</b></h2>
+    <p class="lede rv" style="--i:2">Follow an event from the repository into GitHub Actions, then locate the job on its runner.</p>
+  </div>
+  <div class="fill rv" style="--i:3">
+    <svg class="dia w" viewBox="0 0 1200 300" role="img" aria-label="A repository event triggers a GitHub Actions workflow. The workflow schedules a job that executes steps on a runner.">
+      <defs><marker id="build-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" class="arrowhead strong"/></marker></defs>
+      <path class="flow" d="M242 140H318M532 140H608M822 140H898" marker-end="url(#build-arr)"/>
+      <g><rect x="30" y="54" width="210" height="170" rx="10" class="box"/>
+        <use href="#gh-repo" x="114" y="74" width="40" height="40"/>
+        <text x="135" y="148" class="t1 c">Repository</text><text x="135" y="178" class="lbl c">Event + commit + ref</text></g>
+      <g><rect x="320" y="54" width="210" height="170" rx="10" class="box hl"/>
+        <use href="#gh-workflow" x="405" y="74" width="40" height="40"/>
+        <text x="425" y="148" class="t1 c">Workflow</text><text x="425" y="178" class="lbl c">Versioned YAML</text></g>
+      <g><rect x="610" y="54" width="210" height="170" rx="10" class="box"/>
+        <use href="#gh-check" x="695" y="74" width="40" height="40"/>
+        <text x="715" y="148" class="t1 c">Job</text><text x="715" y="178" class="lbl c">Ordered steps</text></g>
+      <g><rect x="900" y="54" width="270" height="170" rx="10" class="box"/>
+        <use href="#gh-runner" x="1015" y="74" width="40" height="40"/>
+        <text x="1035" y="148" class="t1 c">Runner</text><text x="1035" y="178" class="lbl c">Execution machine</text></g>
+    </svg>
+    <div class="legend" style="--cols:4">
+      <div><b>1</b>A repository event starts the flow.</div>
+      <div><b>2</b>Versioned YAML defines the workflow.</div>
+      <div><b>3</b>A job groups ordered steps.</div>
+      <div><b>4</b>The runner executes those steps.</div>
+    </div>
+    <p class="small muted">Octicons identify concepts, not product logos. Connections show sequencing, not network topology.</p>
+  </div>
+  <div class="src"><b>Sources</b><a href="https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows">Workflows</a> · <a href="https://docs.github.com/en/actions/concepts/runners/github-hosted-runners">GitHub-hosted runners</a></div>
+</section>
+
+<section class="slide" id="github-architecture" data-chapter="Architecture" data-title="Separate configuration from execution">
+  <div class="head">
+    <div class="eyebrow rv" style="--i:0">Illustrative architecture</div>
+    <h2 class="rv" style="--i:1">Repository configuration is <b>not the execution host</b></h2>
+    <p class="lede rv" style="--i:2">This build uses a GitHub-hosted runner. Show self-hosted infrastructure in its own boundary when the design uses it.</p>
+  </div>
+  <div class="fill rv" style="--i:3">
+    <svg class="dia w" viewBox="0 0 1200 330" role="img" aria-label="A GitHub organization contains a repository and workflow configuration. GitHub Actions schedules a build job on a GitHub-hosted runner outside the repository boundary.">
+      <defs><marker id="arch-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" class="arrowhead strong"/></marker></defs>
+      <rect x="12" y="12" width="550" height="306" rx="16" class="box zone"/>
+      <text x="36" y="46" class="t2">GitHub organization</text>
+      <rect x="36" y="68" width="500" height="222" rx="12" class="box sub"/>
+      <use href="#gh-repo" x="54" y="84" width="24" height="24"/>
+      <text x="90" y="102" class="b">Repository: example-app</text>
+      <rect x="64" y="142" width="444" height="104" rx="10" class="box hl"/>
+      <use href="#gh-workflow" x="84" y="164" width="32" height="32"/>
+      <text x="134" y="178" class="b">Build workflow</text>
+      <text x="134" y="208" class="lbl mono">.github/workflows/build.yml</text>
+      <path class="flow" d="M510 194H660" marker-end="url(#arch-arr)"/>
+      <circle cx="600" cy="194" r="11" class="pin"/><text x="600" y="194" class="pin-t">1</text>
+      <rect x="664" y="12" width="524" height="306" rx="16" class="box zone2"/>
+      <text x="688" y="46" class="t2">GitHub Actions: hosted execution</text>
+      <rect x="692" y="68" width="468" height="222" rx="12" class="box sub"/>
+      <use href="#gh-runner" x="710" y="84" width="24" height="24"/>
+      <text x="748" y="102" class="b">GitHub-hosted runner</text>
+      <rect x="716" y="142" width="420" height="104" rx="10" class="box"/>
+      <use href="#gh-code" x="736" y="164" width="32" height="32"/>
+      <text x="786" y="178" class="b">Build job</text>
+      <text x="786" y="208" class="lbl">Checkout, install, test, package</text>
+    </svg>
+    <div class="legend" style="--cols:1"><div><b>1</b>GitHub Actions schedules the job; the runner executes its steps. No Azure VNet is implied.</div></div>
+  </div>
+  <div class="src"><b>Sources</b><a href="https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows">Workflows</a> · <a href="https://docs.github.com/en/actions/concepts/runners/github-hosted-runners">GitHub-hosted runners</a></div>
+</section>
+
+<section class="slide" id="github-deployment" data-chapter="Govern" data-title="Environment rules gate deployment jobs">
+  <div class="head">
+    <div class="eyebrow rv" style="--i:0">Deployment decision</div>
+    <h2 class="rv" style="--i:1">A deployment job must <b>pass its environment rules</b></h2>
+    <p class="lede rv" style="--i:2">An environment is repository configuration, not the cloud where your application runs.</p>
+  </div>
+  <div class="fill rv" style="--i:3">
+    <svg class="dia w" viewBox="0 0 1200 270" role="img" aria-label="Illustrative deployment: a job references the production environment. Its configured protection rules must pass before the job runs or accesses environment secrets.">
+      <defs><marker id="deploy-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" class="arrowhead strong"/></marker></defs>
+      <rect x="20" y="78" width="270" height="120" rx="6" class="box"/>
+      <use href="#gh-workflow" x="42" y="100" width="32" height="32"/>
+      <text x="94" y="120" class="b">Deployment job</text>
+      <text x="94" y="150" class="lbl mono">environment: prod</text>
+      <path class="flow" d="M292 138H398M802 138H908" marker-end="url(#deploy-arr)"/>
+      <rect x="400" y="30" width="400" height="218" rx="12" class="box zone2"/>
+      <text x="424" y="64" class="t2">Repository environment: prod</text>
+      <rect x="424" y="88" width="352" height="112" rx="6" class="box hl"/>
+      <use href="#gh-shield" x="446" y="112" width="32" height="32"/>
+      <text x="498" y="130" class="b">Configured protection rules</text>
+      <text x="498" y="160" class="lbl">Required conditions pass</text>
+      <rect x="910" y="78" width="270" height="120" rx="6" class="box"/>
+      <use href="#gh-lock" x="932" y="100" width="32" height="32"/>
+      <text x="984" y="120" class="b">Job can run</text>
+      <text x="984" y="150" class="lbl">Environment secrets available</text>
+    </svg>
+    <div class="legend" style="--cols:2">
+      <div><b>1</b>The job references an environment with configured protection rules.</div>
+      <div><b>2</b>Rules must pass before the job runs or accesses environment secrets.</div>
+    </div>
+    <div class="callout warn"><b>Availability:</b> required reviewers on GitHub Free, Pro and Team are available only for public repositories. Verify plan and visibility before recommending a rule.</div>
+  </div>
+  <div class="src"><b>Sources</b><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments">Deployments and environments</a> · <a href="https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments">Managing environments</a></div>
+</section>
+
+<section class="slide" id="references" data-chapter="References" data-title="Official sources and brand guidance">
+  <div class="head">
+    <div class="eyebrow rv" style="--i:0">References</div>
+    <h2 class="rv" style="--i:1">Keep the story <b>grounded in official guidance</b></h2>
+    <div class="rv" style="--i:2;margin-top:16px"><span class="stamp">Sources verified: 8 November 2026</span></div>
+  </div>
+  <div class="fill rv" style="--i:3">
+    <div class="refs">
+      <div class="group"><h4>Build and deploy</h4><ul>
+        <li><a href="https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows">Workflows</a></li>
+        <li><a href="https://docs.github.com/en/actions/concepts/runners/github-hosted-runners">GitHub-hosted runners</a></li>
+        <li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments">Deployments and environments</a></li>
+        <li><a href="https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments">Managing environments</a></li>
+      </ul></div>
+      <div class="group"><h4>Visual system</h4><ul>
+        <li><a href="https://primer.style/product/getting-started/react/">Primer React components<svg class="external-icon" aria-hidden="true"><use href="#gh-external"/></svg></a></li>
+        <li><a href="https://github.com/primer/primitives">Primer semantic tokens<svg class="external-icon" aria-hidden="true"><use href="#gh-external"/></svg></a></li>
+        <li><a href="https://primer.style/product/getting-started/foundations/color-usage/">Semantic color usage<svg class="external-icon" aria-hidden="true"><use href="#gh-external"/></svg></a></li>
+        <li><a href="https://primer.style/octicons/">Octicons: interface iconography<svg class="external-icon" aria-hidden="true"><use href="#gh-external"/></svg></a></li>
+        <li><a href="https://brand.github.com/foundations/logo">Logo usage and legal guidance</a></li>
+      </ul></div>
+    </div>
+    <p class="small muted">Independent example, not a GitHub endorsement. Primer supplies semantic light/dark tokens and Octicons. These offline HTML navigation controls are not Primer React components.</p>
+  </div>
+</section>
+
+<!-- SLIDES:END -->
+    </div>
+  </main>
+
+  <footer class="bottombar">
+    <div class="counter" id="counter" aria-hidden="true"></div>
+    <nav class="progress" id="progress" aria-label="Chapters"></nav>
+    <div class="navgroup">
+      <button class="navbtn" id="prev" type="button" aria-label="Previous slide"><svg class="brand-azure" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg><svg class="brand-github" aria-hidden="true"><use href="#gh-prev"/></svg>Previous</button>
+      <button class="navbtn primary" id="next" type="button" aria-label="Next slide">Next<svg class="brand-azure" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg><svg class="brand-github" aria-hidden="true"><use href="#gh-next"/></svg></button>
+    </div>
+  </footer>
+
+  <div class="menu" id="menu" role="dialog" aria-label="All slides" aria-modal="false"><div class="menu-grid" id="menuGrid"></div></div>
+  <div class="sr-only" id="live" aria-live="polite"></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+<!-- ICON-SPRITE:START -->
+<!-- Octicons: https://github.com/primer/octicons
+MIT License
+
+Copyright (c) 2026 GitHub Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+-->
+<svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
+<symbol id="gh-check" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/check-circle-24.svg"><g fill="currentColor"><path d="M17.28 9.28a.75.75 0 0 0-1.06-1.06l-5.97 5.97-2.47-2.47a.75.75 0 0 0-1.06 1.06l3 3a.75.75 0 0 0 1.06 0l6.5-6.5Z"/><path d="M12 1c6.075 0 11 4.925 11 11s-4.925 11-11 11S1 18.075 1 12 5.925 1 12 1ZM2.5 12a9.5 9.5 0 0 0 9.5 9.5 9.5 9.5 0 0 0 9.5-9.5A9.5 9.5 0 0 0 12 2.5 9.5 9.5 0 0 0 2.5 12Z"/></g></symbol>
+<symbol id="gh-code" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/code-24.svg"><g fill="currentColor"><path d="M15.22 4.97a.75.75 0 0 1 1.06 0l6.5 6.5a.75.75 0 0 1 0 1.06l-6.5 6.5a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L21.19 12l-5.97-5.97a.75.75 0 0 1 0-1.06Zm-6.44 0a.75.75 0 0 1 0 1.06L2.81 12l5.97 5.97a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215l-6.5-6.5a.75.75 0 0 1 0-1.06l6.5-6.5a.75.75 0 0 1 1.06 0Z"/></g></symbol>
+<symbol id="gh-external" viewBox="0 0 16 16" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/link-external-16.svg"><g fill="currentColor"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2Zm6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1Z"/></g></symbol>
+<symbol id="gh-lock" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/lock-24.svg"><g fill="currentColor"><path d="M6 9V7.25C6 3.845 8.503 1 12 1s6 2.845 6 6.25V9h.5a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 19.5v-8A2.5 2.5 0 0 1 5.5 9Zm-1.5 2.5v8a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-13a1 1 0 0 0-1 1Zm3-4.25V9h9V7.25c0-2.67-1.922-4.75-4.5-4.75-2.578 0-4.5 2.08-4.5 4.75Z"/></g></symbol>
+<symbol id="gh-maximize" viewBox="0 0 16 16" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/screen-full-16.svg"><g fill="currentColor"><path d="M1.75 10a.75.75 0 0 1 .75.75v2.5c0 .138.112.25.25.25h2.5a.75.75 0 0 1 0 1.5h-2.5A1.75 1.75 0 0 1 1 13.25v-2.5a.75.75 0 0 1 .75-.75Zm12.5 0a.75.75 0 0 1 .75.75v2.5A1.75 1.75 0 0 1 13.25 15h-2.5a.75.75 0 0 1 0-1.5h2.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 .75-.75ZM2.75 2.5a.25.25 0 0 0-.25.25v2.5a.75.75 0 0 1-1.5 0v-2.5C1 1.784 1.784 1 2.75 1h2.5a.75.75 0 0 1 0 1.5ZM10 1.75a.75.75 0 0 1 .75-.75h2.5c.966 0 1.75.784 1.75 1.75v2.5a.75.75 0 0 1-1.5 0v-2.5a.25.25 0 0 0-.25-.25h-2.5a.75.75 0 0 1-.75-.75Z"/></g></symbol>
+<symbol id="gh-menu" viewBox="0 0 16 16" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/three-bars-16.svg"><g fill="currentColor"><path d="M1 2.75A.75.75 0 0 1 1.75 2h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 2.75Zm0 5A.75.75 0 0 1 1.75 7h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 7.75ZM1.75 12h12.5a.75.75 0 0 1 0 1.5H1.75a.75.75 0 0 1 0-1.5Z"/></g></symbol>
+<symbol id="gh-minimize" viewBox="0 0 16 16" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/screen-normal-16.svg"><g fill="currentColor"><path d="M10.75 1a.75.75 0 0 1 .75.75v2.5c0 .138.112.25.25.25h2.5a.75.75 0 0 1 0 1.5h-2.5A1.75 1.75 0 0 1 10 4.25v-2.5a.75.75 0 0 1 .75-.75Zm-5.5 0a.75.75 0 0 1 .75.75v2.5A1.75 1.75 0 0 1 4.25 6h-2.5a.75.75 0 0 1 0-1.5h2.5a.25.25 0 0 0 .25-.25v-2.5A.75.75 0 0 1 5.25 1ZM1 10.75a.75.75 0 0 1 .75-.75h2.5c.966 0 1.75.784 1.75 1.75v2.5a.75.75 0 0 1-1.5 0v-2.5a.25.25 0 0 0-.25-.25h-2.5a.75.75 0 0 1-.75-.75Zm9 1c0-.966.784-1.75 1.75-1.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.25.25 0 0 0-.25.25v2.5a.75.75 0 0 1-1.5 0Z"/></g></symbol>
+<symbol id="gh-moon" viewBox="0 0 16 16" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/moon-16.svg"><g fill="currentColor"><path d="M9.598 1.591a.749.749 0 0 1 .785-.175 7.001 7.001 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786Zm1.616 1.945a7 7 0 0 1-7.678 7.678 5.499 5.499 0 1 0 7.678-7.678Z"/></g></symbol>
+<symbol id="gh-next" viewBox="0 0 16 16" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/chevron-right-16.svg"><g fill="currentColor"><path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z"/></g></symbol>
+<symbol id="gh-prev" viewBox="0 0 16 16" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/chevron-left-16.svg"><g fill="currentColor"><path d="M9.78 12.78a.75.75 0 0 1-1.06 0L4.47 8.53a.75.75 0 0 1 0-1.06l4.25-4.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L6.06 8l3.72 3.72a.75.75 0 0 1 0 1.06Z"/></g></symbol>
+<symbol id="gh-repo" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/repo-24.svg"><g fill="currentColor"><path d="M3 2.75A2.75 2.75 0 0 1 5.75 0h14.5a.75.75 0 0 1 .75.75v20.5a.75.75 0 0 1-.75.75h-6a.75.75 0 0 1 0-1.5h5.25v-4H6A1.5 1.5 0 0 0 4.5 18v.75c0 .716.43 1.334 1.05 1.605a.75.75 0 0 1-.6 1.374A3.251 3.251 0 0 1 3 18.75ZM19.5 1.5H5.75c-.69 0-1.25.56-1.25 1.25v12.651A2.989 2.989 0 0 1 6 15h13.5Z"/><path d="M7 18.25a.25.25 0 0 1 .25-.25h5a.25.25 0 0 1 .25.25v5.01a.25.25 0 0 1-.397.201l-2.206-1.604a.25.25 0 0 0-.294 0L7.397 23.46a.25.25 0 0 1-.397-.2v-5.01Z"/></g></symbol>
+<symbol id="gh-runner" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/server-24.svg"><g fill="currentColor"><path d="M10.75 6.5a.75.75 0 0 0 0 1.5h6.5a.75.75 0 0 0 0-1.5h-6.5ZM6 7.25a.75.75 0 0 1 .75-.75h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 6 7.25Zm4 9a.75.75 0 0 1 .75-.75h6.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1-.75-.75Zm-3.25-.75a.75.75 0 0 0 0 1.5h.5a.75.75 0 0 0 0-1.5h-.5Z"/><path d="M3.25 2h17.5c.966 0 1.75.784 1.75 1.75v7c0 .372-.116.716-.314 1 .198.284.314.628.314 1v7a1.75 1.75 0 0 1-1.75 1.75H3.25a1.75 1.75 0 0 1-1.75-1.75v-7c0-.358.109-.707.314-1a1.741 1.741 0 0 1-.314-1v-7C1.5 2.784 2.284 2 3.25 2Zm0 10.5a.25.25 0 0 0-.25.25v7c0 .138.112.25.25.25h17.5a.25.25 0 0 0 .25-.25v-7a.25.25 0 0 0-.25-.25Zm0-1.5h17.5a.25.25 0 0 0 .25-.25v-7a.25.25 0 0 0-.25-.25H3.25a.25.25 0 0 0-.25.25v7c0 .138.112.25.25.25Z"/></g></symbol>
+<symbol id="gh-shield" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/shield-check-24.svg"><g fill="currentColor"><path d="M16.53 9.78a.75.75 0 0 0-1.06-1.06L11 13.19l-1.97-1.97a.75.75 0 0 0-1.06 1.06l2.5 2.5a.75.75 0 0 0 1.06 0l5-5Z"/><path d="m12.54.637 8.25 2.675A1.75 1.75 0 0 1 22 4.976V10c0 6.19-3.771 10.704-9.401 12.83a1.704 1.704 0 0 1-1.198 0C5.77 20.705 2 16.19 2 10V4.976c0-.758.489-1.43 1.21-1.664L11.46.637a1.748 1.748 0 0 1 1.08 0Zm-.617 1.426-8.25 2.676a.249.249 0 0 0-.173.237V10c0 5.46 3.28 9.483 8.43 11.426a.199.199 0 0 0 .14 0C17.22 19.483 20.5 15.461 20.5 10V4.976a.25.25 0 0 0-.173-.237l-8.25-2.676a.253.253 0 0 0-.154 0Z"/></g></symbol>
+<symbol id="gh-sun" viewBox="0 0 16 16" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/sun-16.svg"><g fill="currentColor"><path d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm5.657-8.157a.75.75 0 0 1 0 1.061l-1.061 1.06a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734l1.06-1.06a.75.75 0 0 1 1.06 0Zm-9.193 9.193a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.06-1.061a.75.75 0 0 1 1.061 0ZM8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0ZM3 8a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 3 8Zm13 0a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 16 8Zm-8 5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13Zm3.536-1.464a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 0-1.061ZM2.343 2.343a.75.75 0 0 1 1.061 0l1.06 1.061a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018l-1.06-1.06a.75.75 0 0 1 0-1.06Z"/></g></symbol>
+<symbol id="gh-workflow" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/workflow-24.svg"><g fill="currentColor"><path d="M1 3a2 2 0 0 1 2-2h6.5a2 2 0 0 1 2 2v6.5a2 2 0 0 1-2 2H7v4.063C7 16.355 7.644 17 8.438 17H12.5v-2.5a2 2 0 0 1 2-2H21a2 2 0 0 1 2 2V21a2 2 0 0 1-2 2h-6.5a2 2 0 0 1-2-2v-2.5H8.437A2.939 2.939 0 0 1 5.5 15.562V11.5H3a2 2 0 0 1-2-2Zm2-.5a.5.5 0 0 0-.5.5v6.5a.5.5 0 0 0 .5.5h6.5a.5.5 0 0 0 .5-.5V3a.5.5 0 0 0-.5-.5ZM14.5 14a.5.5 0 0 0-.5.5V21a.5.5 0 0 0 .5.5H21a.5.5 0 0 0 .5-.5v-6.5a.5.5 0 0 0-.5-.5Z"/></g></symbol>
+<symbol id="ph" viewBox="0 0 24 24" data-src="placeholder: official icon unavailable"><rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="none" stroke="currentColor" stroke-dasharray="3 2.5"/><path d="M8 12h8" stroke="currentColor"/></symbol>
+</defs></svg>
+<!-- ICON-SPRITE:END -->
+<script>
+/* Deck engine: 16:9 stage scaling, chapters, slide menu, keyboard/touch, hash deep links,
+   full screen, light/dark, print, reduced motion. window.deck is a small API for QA scripts. */
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const stage = $("#stage");
+  const slides = Array.from(document.querySelectorAll(".stage > .slide"));
+  const prevBtn = $("#prev"), nextBtn = $("#next"), counter = $("#counter"), chapterTag = $("#chapterTag");
+  const progress = $("#progress"), menu = $("#menu"), menuGrid = $("#menuGrid"), menuBtn = $("#menuBtn");
+  const themeBtn = $("#themeBtn"), fsBtn = $("#fsBtn"), live = $("#live"), toast = $("#toast");
+  const narrow = window.matchMedia("(max-width: 860px)");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const themeKey = "deck-theme:" + location.pathname;
+  const pad = (n) => String(n).padStart(2, "0");
+  const pageMode = document.documentElement.getAttribute("data-mode") === "page";
+  let cur = 0, toastTimer = null;
+
+  function showToast(msg) {
+    toast.textContent = msg; toast.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+  }
+
+  slides.forEach((s, i) => {
+    if (!s.id) s.id = "s" + (i + 1);
+    const c = document.createElement("div");
+    c.className = "corner"; c.setAttribute("aria-hidden", "true");
+    c.textContent = pad(i + 1) + " / " + pad(slides.length);
+    s.appendChild(c);
+    s.setAttribute("role", "group");
+    s.setAttribute("aria-roledescription", "slide");
+    s.setAttribute("aria-label", (i + 1) + " of " + slides.length + ": " + (s.dataset.title || ""));
+  });
+
+  const chapters = [];
+  slides.forEach((s, i) => {
+    const name = s.dataset.chapter || "";
+    let ch = chapters[chapters.length - 1];
+    if (!ch || ch.name !== name) { ch = { name, start: i, items: [] }; chapters.push(ch); }
+    ch.items.push(i);
+  });
+  chapters.forEach((ch, ci) => {
+    const b = document.createElement("button");
+    b.className = "seg"; b.type = "button"; b.title = ch.name;
+    b.style.setProperty("--n", ch.items.length);
+    const bar = document.createElement("div"); bar.className = "bar"; bar.appendChild(document.createElement("i"));
+    const lbl = document.createElement("span"); lbl.textContent = ch.name;
+    b.append(bar, lbl);
+    b.addEventListener("click", () => go(ch.start));
+    progress.appendChild(b); ch.el = b;
+    const col = document.createElement("div");
+    const h = document.createElement("h3"); h.textContent = pad(ci + 1) + " · " + ch.name;
+    const ol = document.createElement("ol");
+    ch.items.forEach((i) => {
+      const li = document.createElement("li"), it = document.createElement("button"), n = document.createElement("span");
+      it.className = "item"; it.type = "button"; it.dataset.idx = i;
+      n.textContent = pad(i + 1);
+      it.append(n, document.createTextNode(slides[i].dataset.title || "Slide " + (i + 1)));
+      it.addEventListener("click", () => { go(i); toggleMenu(false); });
+      li.appendChild(it); ol.appendChild(li);
+    });
+    col.append(h, ol); menuGrid.appendChild(col);
+  });
+
+  function setSvgAnim(slide, run) {
+    slide.querySelectorAll("svg").forEach((svg) => {
+      if (typeof svg.pauseAnimations !== "function") return;
+      try { (run && !reduce.matches) ? svg.unpauseAnimations() : svg.pauseAnimations(); } catch (e) { /* not an outer svg */ }
+    });
+  }
+
+  function go(n, fromHash) {
+    n = Math.max(0, Math.min(slides.length - 1, n | 0));
+    menuGrid.querySelectorAll(".item").forEach((it) => {
+      const current = +it.dataset.idx === n;
+      it.classList.toggle("cur", current);
+      if (current) it.setAttribute("aria-current", "step"); else it.removeAttribute("aria-current");
+    });
+    if (pageMode) {
+      cur = n;
+      if (!fromHash || location.hash) slides[n].scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block: "start" });
+      if (!fromHash) history.replaceState(null, "", "#" + slides[n].id);
+      return;
+    }
+    slides.forEach((s, i) => {
+      const on = i === n;
+      s.classList.toggle("active", on);
+      s.classList.toggle("back", i < n);
+      s.setAttribute("aria-hidden", on ? "false" : "true");
+      if (on) s.removeAttribute("inert"); else s.setAttribute("inert", "");
+      setSvgAnim(s, on);
+    });
+    cur = n;
+    const s = slides[n];
+    counter.innerHTML = "<b>" + pad(n + 1) + "</b> / " + pad(slides.length);
+    prevBtn.disabled = n === 0;
+    nextBtn.disabled = n === slides.length - 1;
+    chapterTag.textContent = s.dataset.chapter || "";
+    chapters.forEach((ch) => {
+      const first = ch.start, last = ch.start + ch.items.length - 1, inCh = n >= first && n <= last;
+      const p = n > last ? 1 : n < first ? 0 : (n - first + 1) / ch.items.length;
+      ch.el.style.setProperty("--p", p.toFixed(3));
+      ch.el.classList.toggle("on", inCh);
+      if (inCh) ch.el.setAttribute("aria-current", "step"); else ch.el.removeAttribute("aria-current");
+    });
+    if (!fromHash && location.hash !== "#" + s.id) history.replaceState(null, "", "#" + s.id);
+    live.textContent = "Slide " + (n + 1) + " of " + slides.length + ": " + (s.dataset.title || "");
+    if (narrow.matches) window.scrollTo(0, 0);
+    document.dispatchEvent(new CustomEvent("deck:slide", { detail: { index: n, id: s.id } }));
+  }
+
+  function fit() {
+    if (narrow.matches || pageMode) { stage.style.removeProperty("--s"); return; }
+    const vp = stage.parentElement.getBoundingClientRect();
+    const s = Math.min((vp.width - 40) / 1440, (vp.height - 28) / 810);
+    stage.style.setProperty("--s", Math.max(0.2, s).toFixed(4));
+  }
+
+  function toggleMenu(force) {
+    const open = typeof force === "boolean" ? force : !menu.classList.contains("open");
+    menu.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) (menuGrid.querySelector(".item.cur") || menuGrid.querySelector(".item")).focus();
+    else menuBtn.focus();
+  }
+
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  function syncFs() {
+    const on = !!fsEl();
+    document.documentElement.classList.toggle("is-fs", on);
+    fsBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    fsBtn.setAttribute("aria-label", on ? "Exit full screen" : "Enter full screen");
+    fsBtn.querySelector(".fs-label").textContent = on ? "Exit full screen" : "Full screen";
+    setTimeout(fit, 60);
+  }
+  function toggleFs() {
+    const root = document.documentElement;
+    try {
+      if (fsEl()) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+      const req = root.requestFullscreen || root.webkitRequestFullscreen;
+      if (!req) { showToast("Full screen isn't available here. Press F11 in your browser."); return; }
+      const p = req.call(root);
+      if (p && p.catch) p.catch(() => showToast("Full screen was blocked. Press F11 in your browser."));
+    } catch (e) { showToast("Full screen was blocked. Press F11 in your browser."); }
+  }
+
+  function syncThemeBtn() {
+    const dark = document.documentElement.getAttribute("data-theme") === "dark";
+    themeBtn.setAttribute("aria-pressed", dark ? "true" : "false");
+  }
+  themeBtn.addEventListener("click", () => {
+    const t = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+    try { localStorage.setItem(themeKey, t); } catch (e) { /* storage blocked: theme still switches for this view */ }
+    syncThemeBtn();
+  });
+
+  prevBtn.addEventListener("click", () => go(cur - 1));
+  nextBtn.addEventListener("click", () => go(cur + 1));
+  menuBtn.addEventListener("click", () => toggleMenu());
+  fsBtn.addEventListener("click", toggleFs);
+  document.addEventListener("fullscreenchange", syncFs);
+  document.addEventListener("webkitfullscreenchange", syncFs);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const t = e.target, tag = (t.tagName || "").toLowerCase();
+    if (e.key === "Escape" && menu.classList.contains("open")) { toggleMenu(false); return; }
+    if (menu.classList.contains("open")) return;
+    if (tag === "input" || tag === "textarea" || tag === "select" || t.isContentEditable) return;
+    if (pageMode) { if (e.key === "m" || e.key === "M") toggleMenu(); return; }
+    if (["ArrowRight", "PageDown", " ", "Spacebar"].includes(e.key)) {
+      if (tag === "button" && e.key === " ") return;
+      e.preventDefault(); go(cur + 1);
+    } else if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    else if (e.key === "Home") { e.preventDefault(); go(0); }
+    else if (e.key === "End") { e.preventDefault(); go(slides.length - 1); }
+    else if (e.key === "m" || e.key === "M") toggleMenu();
+    else if (e.key === "f" || e.key === "F") toggleFs();
+  });
+
+  let tx = null;
+  stage.addEventListener("touchstart", (e) => { tx = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener("touchend", (e) => {
+    if (tx === null || pageMode) return;
+    const dx = e.changedTouches[0].clientX - tx;
+    if (Math.abs(dx) > 60) go(cur + (dx < 0 ? 1 : -1));
+    tx = null;
+  }, { passive: true });
+
+  function fromHash() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const i = slides.findIndex((s) => s.id === id);
+    return i >= 0 ? i : 0;
+  }
+  window.addEventListener("hashchange", () => go(fromHash(), true));
+  window.addEventListener("resize", fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(stage.parentElement);
+  if (reduce.addEventListener) reduce.addEventListener("change", () => setSvgAnim(slides[cur], true));
+  if (narrow.addEventListener) narrow.addEventListener("change", fit);
+  window.addEventListener("beforeprint", () => slides.forEach((s) => s.removeAttribute("inert")));
+  window.addEventListener("afterprint", () => go(cur, true));
+
+  if (pageMode && window.IntersectionObserver) {
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      en.target.classList.toggle("active", en.isIntersecting);
+      setSvgAnim(en.target, en.isIntersecting);
+      if (en.isIntersecting && en.intersectionRatio >= 0.3) chapterTag.textContent = en.target.dataset.chapter || "";
+    }), { threshold: [0, 0.3] });
+    slides.forEach((s) => io.observe(s));
+  } else if (pageMode) {
+    slides.forEach((s) => s.classList.add("active"));
+  }
+
+  /* Animated workflow player: Play/Pause, Replay, synced caption; complete static view by default. */
+  document.querySelectorAll("[data-player]").forEach((pl) => {
+    const steps = Array.from(pl.querySelectorAll("[data-step]")).sort((a, b) => (+a.dataset.step) - (+b.dataset.step));
+    const toggle = pl.querySelector('[data-act="toggle"]'), replay = pl.querySelector('[data-act="replay"]');
+    const cap = pl.querySelector(".player-cap"), dots = pl.querySelector(".player-dots");
+    const ms = +pl.dataset.interval || 1800;
+    let k = steps.length, timer = null;
+    if (dots) steps.forEach(() => dots.appendChild(document.createElement("i")));
+    const render = () => {
+      const stepping = timer !== null || k < steps.length;
+      pl.classList.toggle("stepping", stepping);
+      steps.forEach((s, i) => { s.classList.toggle("on", i < k); s.classList.toggle("cur", stepping && i === k - 1); });
+      if (dots) Array.from(dots.children).forEach((d, i) => d.classList.toggle("on", i < k));
+      cap.textContent = stepping ? (k ? (pad(k) + " · " + (steps[k - 1].dataset.cap || "")) : "") : (pl.dataset.done || "Complete flow. Press Play to walk through it step by step.");
+      toggle.querySelector("span").textContent = timer ? "Pause" : "Play";
+      toggle.setAttribute("aria-pressed", timer ? "true" : "false");
+    };
+    const stop = () => { clearInterval(timer); timer = null; };
+    const tick = () => { k += 1; if (k >= steps.length) { k = steps.length; stop(); } render(); };
+    const play = () => { stop(); if (k >= steps.length) k = 0; timer = setInterval(tick, ms); tick(); };
+    toggle.addEventListener("click", () => { if (timer) { stop(); render(); } else play(); });
+    if (replay) replay.addEventListener("click", () => { k = 0; play(); });
+    document.addEventListener("deck:slide", () => { if (!pl.closest(".slide.active")) { stop(); k = steps.length; render(); } });
+    render();
+  });
+
+  window.deck = {
+    go: (i) => go(i), next: () => go(cur + 1), prev: () => go(cur - 1),
+    index: () => cur, count: () => slides.length, ids: () => slides.map((s) => s.id),
+    mode: () => (pageMode ? "page" : "deck")
+  };
+
+  syncThemeBtn();
+  fit();
+  go(fromHash(), true);
+})();
+</script>
+</body>
+</html>

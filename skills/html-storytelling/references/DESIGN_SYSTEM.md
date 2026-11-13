@@ -4,6 +4,13 @@ The visual contract for every deck. It is implemented in `assets/deck-template.h
 this file explains the intent so slides stay on-system when you compose new ones.
 **Change tokens, never hard-code colours or fonts inside a slide.**
 
+This is the **default Azure profile**. Explicit GitHub branding selects
+`data-brand="github"` in the same template; [GitHub profile](GITHUB_BRAND.md) replaces
+the Azure palette, type treatment and signature motifs while retaining the slide engine.
+Use `?brand=github` for a visual preview, not a content conversion.
+Primer governs the GitHub profile's functional UI roles and interactions; the bundled
+[GitHub DESIGN.md](../assets/github-DESIGN.md) is its reusable design contract.
+
 ## Contents
 1. [Principles](#1-principles)
 2. [Colour](#2-colour)
