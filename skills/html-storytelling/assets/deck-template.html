@@ -748,9 +748,33 @@ html[data-brand="github"] ul.ticks { list-style: disc; padding-left: var(--space
 html[data-brand="github"] ul.ticks li { padding-left: 0; }
 html[data-brand="github"] ul.ticks li::before { display: none; }
 html[data-brand="github"] svg.dia :is(.box.warnz, .pill.warn rect) { fill: var(--bgColor-attention-muted); stroke: var(--borderColor-attention-emphasis); }
-html[data-brand="github"] .external-icon { width: .9em; height: .9em; margin-left: var(--space-xs); vertical-align: baseline; }
+.external-icon { width: .9em; height: .9em; margin-left: .25em; vertical-align: baseline; }
+html[data-brand="github"] .gh-cover .title-copy { padding: 64px 52px 72px 64px; }
+html[data-brand="github"] .gh-cover h1 { font-size: 64px; line-height: 1.08; letter-spacing: -.025em; }
+html[data-brand="github"] .gh-cover h1 b { color: var(--fgColor-accent); }
+html[data-brand="github"] .gh-cover .title-meta { gap: var(--space-xl); }
+html[data-brand="github"] .gh-cover .title-meta span { letter-spacing: normal; text-transform: none; }
+html[data-brand="github"] .gh-cover .title-art { border-left: 4px solid var(--brand-hero); }
+html[data-brand="github"] .gh-cover .src { right: 52%; }
+/* Explicit composition classes use profile aliases so brand previews retain their geometry. */
+.gh-art .tile { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.gh-art .tile.accent { fill: var(--az-soft); stroke: var(--az-mid); }
+.gh-art .square { fill: var(--grid); }
+.gh-art .square.accent { fill: var(--az-mid); }
+.gh-art .route { fill: none; stroke: var(--az); stroke-width: 3; }
+.gh-art .node { fill: var(--surface); stroke: var(--az); stroke-width: 3; }
+.gh-art use { color: var(--ink); }
+.gh-pillars { display: flex; flex-wrap: wrap; gap: 8px; }
+.gh-pillars span { padding: 4px 10px; border: 1px solid var(--line); border-radius: var(--r); font-size: 13px; color: var(--ink-2); }
+html[data-brand="github"] .gh-section { border-bottom: 1px solid var(--borderColor-default); padding-bottom: var(--space-xl); }
+html[data-brand="github"] .card .gh-pillars { margin-top: var(--space-sm); }
+html[data-brand="github"] .gh-cover .iconrow { margin-top: var(--space-xl); }
 @media screen and (max-width: 860px) {
   html[data-brand="github"] .chapter .big { line-height: 1.2; margin-bottom: var(--space-lg); }
+  html[data-brand="github"] .gh-cover .title-copy { padding: 32px 22px; }
+  html[data-brand="github"] .gh-cover h1 { font-size: 38px; }
+  html[data-brand="github"] .gh-cover .title-art { border-left: 0; border-top: 4px solid var(--brand-hero); }
+  html[data-brand="github"] .gh-cover .src { padding: 0 22px; }
 }
 
 /* 10 · REDUCED MOTION ----------------------------------------------------- */

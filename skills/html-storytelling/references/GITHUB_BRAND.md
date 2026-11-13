@@ -39,17 +39,24 @@ Example requests:
 ### Worked example and screenshots
 
 The [GitHub build story](https://github.com/VeVarunSharma/azure-html-storytelling/blob/main/examples/github-build-story.html)
-already selects this profile. Its four slides show the build sequence, repository
-versus runner architecture, environment rules and official sources. The
+already selects this profile. Its seven slides show the build/review sequence,
+repository versus runner architecture, deployment trust and design trade-offs. The
 [README gallery](https://github.com/VeVarunSharma/azure-html-storytelling#what-a-deck-looks-like)
 shows real GitHub story and architecture renders alongside the default Azure examples.
 
-On GitHub, select **Download raw file** and open the saved HTML locally. Slide 2 is
+On GitHub, select **Download raw file** and open the saved HTML locally. Slide 3 is
 the architecture view; append `#github-architecture` to the local URL to open it
 directly, or `?theme=dark#github-architecture` for dark mode. This is an illustrative
 design, not the repository's deployed infrastructure.
 
-From a repository checkout, generate both generic examples with
+The [runner-hosting story](https://github.com/VeVarunSharma/azure-html-storytelling/blob/main/examples/github-runners-story.html)
+and [enterprise-governance story](https://github.com/VeVarunSharma/azure-html-storytelling/blob/main/examples/github-governance-story.html)
+each add seven slides. Their starters are `assets/github-runners-slides.html` and
+`assets/github-governance-slides.html`. The
+[full gallery](https://github.com/VeVarunSharma/azure-html-storytelling/blob/main/docs/github-examples.md)
+includes architecture screenshots, deep links and framework guidance.
+
+From a repository checkout, generate all four generic examples with
 `python tools/build_example.py`. The README's
 [screenshot refresh instructions](https://github.com/VeVarunSharma/azure-html-storytelling#refresh-documentation-screenshots)
 use the existing renderer, not hand-drawn product UI or customer decks.
@@ -103,6 +110,11 @@ instead. Mona Sans is not separately bundled or required.
 
 ## 3. GitHub architecture grammar
 
+For architecture recommendations, use [GitHub Well-Architected](GITHUB_WELL_ARCHITECTED.md).
+Review its five pillars and connect each recommendation to the relevant component,
+trade-off and current product documentation. A branded diagram is not a framework
+assessment or certification.
+
 Reuse the containers, tiles, connectors and pins from
 [Architecture diagrams](ARCHITECTURE_DIAGRAMS.md); adapt their meaning to GitHub.
 Never invent VNets or private endpoints for a GitHub-only architecture.
@@ -140,6 +152,11 @@ GitHub-only slides reference `gh-*`, so they do not require Microsoft icon packs
 | `gh-workflow`, `gh-runner`, `gh-code`, `gh-check` | Workflow, server glyph for runner, code, check result |
 | `gh-shield`, `gh-lock`, `gh-package` | Security concept, access control, package |
 | `gh-codespaces`, `gh-copilot` | Product UI glyphs; use visible product names |
+| `gh-org`, `gh-team`, `gh-person`, `gh-identity`, `gh-key` | Ownership, access and identity concepts |
+| `gh-branch`, `gh-commit`, `gh-merge`, `gh-review` | Changes and review, not automatic approval |
+| `gh-codescan`, `gh-dependabot`, `gh-policy`, `gh-dependencies` | Named security/dependency capabilities and configured controls |
+| `gh-cloud`, `gh-container`, `gh-deploy` | Actual external hosting and deployment roles |
+| `gh-audit`, `gh-checklist`, `gh-metrics` | Audit evidence, design review and operational measures |
 
 These are [Octicons](https://github.com/primer/octicons), MIT-licensed UI glyphs,
 **not official product logo lockups**. A server glyph is not a dedicated GitHub Actions
@@ -160,6 +177,8 @@ independent project identity and do not imply affiliation or endorsement.
 ## 5. Evidence and quality
 
 Use live [GitHub Docs](https://docs.github.com/) for product capabilities,
+[GitHub Well-Architected](https://learn.github.com/well-architected/) for architectural
+principles and scenario trade-offs,
 [GitHub Changelog](https://github.blog/changelog/) for dated releases, and official
 product repositories for implementation-specific claims. Brand Toolkit and Primer
 guide appearance, not Actions/Copilot capabilities. Azure-hosted parts still use

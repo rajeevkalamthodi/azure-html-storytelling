@@ -1,4 +1,39 @@
 <!-- GitHub build-story starter. Insert between SLIDES:START and SLIDES:END. -->
+<section class="slide title gh-cover" id="github-delivery" data-chapter="Story" data-title="From a change to trusted delivery">
+  <div class="title-grid">
+    <div class="title-copy">
+      <div class="eyebrow rv" style="--i:0">GitHub architecture / Delivery</div>
+      <h1 class="rv" style="--i:1">From a change to <b>trusted delivery.</b></h1>
+      <p class="lede rv" style="--i:2">Make ownership, execution and deployment trust visible. A GitHub Enterprise Cloud design story, not a configured production system.</p>
+      <div class="iconrow rv" style="--i:3">
+        <span class="chip"><svg aria-hidden="true"><use href="#gh-branch"/></svg>Change</span>
+        <span class="chip"><svg aria-hidden="true"><use href="#gh-review"/></svg>Review</span>
+        <span class="chip"><svg aria-hidden="true"><use href="#gh-deploy"/></svg>Deliver</span>
+      </div>
+      <div class="title-meta rv" style="--i:4"><div><b>Illustrative</b><span>Enterprise Cloud</span></div><div><b>Well-Architected</b><span>Decisions, not a score</span></div></div>
+    </div>
+    <div class="title-art" aria-hidden="true">
+      <svg class="dia gh-art" viewBox="0 0 720 810">
+        <defs><pattern id="delivery-squares" width="44" height="44" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="12" height="12" rx="2" class="square"/></pattern></defs>
+        <rect x="52" y="92" width="616" height="616" fill="url(#delivery-squares)"/>
+        <path class="route" d="M168 300H360V510H558M360 300V178H558"/>
+        <circle cx="360" cy="300" r="13" class="node"/>
+        <circle cx="360" cy="510" r="13" class="node"/>
+        <rect x="78" y="210" width="180" height="180" rx="12" class="tile"/>
+        <use href="#gh-commit" x="126" y="258" width="84" height="84"/>
+        <rect x="468" y="100" width="180" height="156" rx="12" class="tile"/>
+        <use href="#gh-pr" x="518" y="136" width="80" height="80"/>
+        <rect x="450" y="410" width="216" height="200" rx="12" class="tile accent"/>
+        <use href="#gh-deploy" x="510" y="460" width="96" height="96"/>
+        <rect x="82" y="524" width="44" height="44" rx="4" class="square accent"/>
+        <rect x="138" y="580" width="44" height="44" rx="4" class="square"/>
+        <rect x="194" y="636" width="44" height="44" rx="4" class="square accent"/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>Guidance</b><a href="https://learn.github.com/well-architected/">GitHub Well-Architected</a> · <a href="https://brand.github.com/graphic-elements/iconography">Octicons and brand</a></div>
+</section>
+
 <section class="slide" id="github-build" data-chapter="Build" data-title="From a change to a running build">
   <div class="head">
     <div class="eyebrow rv" style="--i:0">GitHub build story</div>
@@ -37,76 +72,122 @@
   <div class="head">
     <div class="eyebrow rv" style="--i:0">Illustrative architecture</div>
     <h2 class="rv" style="--i:1">Repository configuration is <b>not the execution host</b></h2>
-    <p class="lede rv" style="--i:2">This build uses a GitHub-hosted runner. Show self-hosted infrastructure in its own boundary when the design uses it.</p>
+    <p class="lede rv" style="--i:2">GitHub holds the workflow and build output. A runner executes the job; the application runs in a separate host.</p>
   </div>
   <div class="fill rv" style="--i:3">
-    <svg class="dia w" viewBox="0 0 1200 330" role="img" aria-label="A GitHub organization contains a repository and workflow configuration. GitHub Actions schedules a build job on a GitHub-hosted runner outside the repository boundary.">
+    <svg class="dia w" viewBox="0 0 1200 400" role="img" aria-label="A repository defines the workflow. Actions schedules a job on a GitHub-hosted runner. The job uploads build output to workflow artifacts; a separately configured deployment reaches an external runtime.">
       <defs><marker id="arch-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" class="arrowhead strong"/></marker></defs>
-      <rect x="12" y="12" width="550" height="306" rx="16" class="box zone"/>
-      <text x="36" y="46" class="t2">GitHub organization</text>
-      <rect x="36" y="68" width="500" height="222" rx="12" class="box sub"/>
-      <use href="#gh-repo" x="54" y="84" width="24" height="24"/>
-      <text x="90" y="102" class="b">Repository: example-app</text>
-      <rect x="64" y="142" width="444" height="104" rx="10" class="box hl"/>
-      <use href="#gh-workflow" x="84" y="164" width="32" height="32"/>
-      <text x="134" y="178" class="b">Build workflow</text>
-      <text x="134" y="208" class="lbl mono">.github/workflows/build.yml</text>
-      <path class="flow" d="M510 194H660" marker-end="url(#arch-arr)"/>
-      <circle cx="600" cy="194" r="11" class="pin"/><text x="600" y="194" class="pin-t">1</text>
-      <rect x="664" y="12" width="524" height="306" rx="16" class="box zone2"/>
-      <text x="688" y="46" class="t2">GitHub Actions: hosted execution</text>
-      <rect x="692" y="68" width="468" height="222" rx="12" class="box sub"/>
-      <use href="#gh-runner" x="710" y="84" width="24" height="24"/>
-      <text x="748" y="102" class="b">GitHub-hosted runner</text>
-      <rect x="716" y="142" width="420" height="104" rx="10" class="box"/>
-      <use href="#gh-code" x="736" y="164" width="32" height="32"/>
-      <text x="786" y="178" class="b">Build job</text>
-      <text x="786" y="208" class="lbl">Checkout, install, test, package</text>
+      <rect x="12" y="12" width="346" height="374" rx="12" class="box zone"/>
+      <text x="36" y="44" class="t2">Organization / repository</text>
+      <rect x="36" y="74" width="298" height="118" rx="6" class="box hl"/>
+      <use href="#gh-repo" x="54" y="92" width="28" height="28"/>
+      <text x="98" y="110" class="b">example-app</text>
+      <text x="54" y="148" class="lbl mono">.github/workflows/build.yml</text>
+      <text x="54" y="174" class="lbl">Versioned job definitions</text>
+      <rect x="36" y="250" width="298" height="100" rx="6" class="box"/>
+      <use href="#gh-package" x="54" y="272" width="28" height="28"/>
+      <text x="98" y="290" class="b">Workflow artifacts</text>
+      <text x="98" y="320" class="lbl">Build output, not a running app</text>
+      <rect x="430" y="12" width="348" height="374" rx="12" class="box zone2"/>
+      <text x="454" y="44" class="t2">GitHub-hosted execution</text>
+      <rect x="454" y="74" width="300" height="118" rx="6" class="box"/>
+      <use href="#gh-runner" x="474" y="92" width="28" height="28"/>
+      <text x="518" y="110" class="b">Build job / runner</text>
+      <text x="474" y="148" class="lbl">Checkout, test, package</text>
+      <text x="474" y="174" class="lbl">Upload output after checks</text>
+      <rect x="454" y="250" width="300" height="100" rx="6" class="box"/>
+      <use href="#gh-deploy" x="474" y="272" width="28" height="28"/>
+      <text x="518" y="290" class="b">Deployment job</text>
+      <text x="518" y="320" class="lbl">Separate rules and credentials</text>
+      <rect x="850" y="12" width="338" height="374" rx="12" class="box zone"/>
+      <text x="874" y="44" class="t2">External runtime / customer</text>
+      <rect x="874" y="250" width="290" height="100" rx="6" class="box hl"/>
+      <use href="#gh-cloud" x="894" y="272" width="28" height="28"/>
+      <text x="938" y="290" class="b">Application host</text>
+      <text x="938" y="320" class="lbl">Provider access configured</text>
+      <text x="874" y="114" class="lbl">Hosting is a separate choice.</text>
+      <text x="874" y="142" class="lbl">No Azure network is implied.</text>
+      <path class="ln" d="M336 132H450" marker-end="url(#arch-arr)"/>
+      <circle cx="392" cy="132" r="11" class="pin"/><text x="392" y="132" class="pin-t">1</text>
+      <path class="flow" d="M454 166H392V300H338" marker-end="url(#arch-arr)"/>
+      <path class="flow" d="M336 326H450M756 300H870" marker-end="url(#arch-arr)"/>
+      <circle cx="812" cy="300" r="11" class="pin"/><text x="812" y="300" class="pin-t">2</text>
     </svg>
-    <div class="legend" style="--cols:1"><div><b>1</b>GitHub Actions schedules the job; the runner executes its steps. No Azure VNet is implied.</div></div>
+    <div class="legend" style="--cols:2"><div><b>1</b>Scheduling is control flow. Build output is uploaded and consumed as an artifact.</div><div><b>2</b>The deployment job reaches the app host only through configured access.</div></div>
+    <div class="gh-pillars"><span>Architecture</span><span>Application Security</span></div>
   </div>
-  <div class="src"><b>Sources</b><a href="https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows">Workflows</a> · <a href="https://docs.github.com/en/actions/concepts/runners/github-hosted-runners">GitHub-hosted runners</a></div>
+  <div class="src"><b>Sources</b><a href="https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows">Workflows</a> · <a href="https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts">Workflow artifacts</a> · <a href="https://docs.github.com/en/actions/concepts/security/openid-connect">Deployment trust</a></div>
+</section>
+
+<section class="slide" id="github-review" data-chapter="Trust" data-title="Checks inform review; they do not replace it">
+  <div class="head"><div class="eyebrow rv" style="--i:0">Proposed controls / before merge</div><h2 class="rv" style="--i:1">Checks inform review. <b>They do not replace it.</b></h2><p class="lede rv" style="--i:2">Configure the checks and review rules this repository needs. Give every alert an owner.</p></div>
+  <div class="fill rv" style="--i:3">
+    <div class="arrowrow g4">
+      <div class="step"><span class="n">1</span><svg class="ic" aria-hidden="true"><use href="#gh-pr"/></svg><h4>Pull request</h4><p>Keep proposed changes separate from the protected branch.</p></div>
+      <div class="step"><span class="n">2</span><svg class="ic" aria-hidden="true"><use href="#gh-codescan"/></svg><h4>Configured checks</h4><p>Tests and code scanning provide evidence for reviewers.</p></div>
+      <div class="step"><span class="n">3</span><svg class="ic" aria-hidden="true"><use href="#gh-review"/></svg><h4>Review</h4><p>People evaluate the change and resolve findings.</p></div>
+      <div class="step"><span class="n">4</span><svg class="ic" aria-hidden="true"><use href="#gh-merge"/></svg><h4>Merge rules</h4><p>Active rulesets enforce their configured requirements.</p></div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><div class="ichead"><svg aria-hidden="true"><use href="#gh-dependabot"/></svg><h4>Dependency maintenance</h4></div><p>Configure Dependabot updates; review the resulting pull requests.</p></div>
+      <div class="card"><div class="ichead"><svg aria-hidden="true"><use href="#gh-dependencies"/></svg><h4>Dependency visibility</h4></div><p>Use the dependency graph to understand what the application consumes.</p></div>
+    </div>
+    <div class="callout warn">Private/internal code scanning requires GitHub Code Security. Verify licensing and configuration; a security icon does not enable a capability.</div>
+  </div>
+  <div class="src"><b>Sources</b><a href="https://docs.github.com/en/code-security/getting-started/github-security-features">Security features and availability</a> · <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets">Rulesets</a></div>
 </section>
 
 <section class="slide" id="github-deployment" data-chapter="Govern" data-title="Environment rules gate deployment jobs">
   <div class="head">
     <div class="eyebrow rv" style="--i:0">Deployment decision</div>
     <h2 class="rv" style="--i:1">A deployment job must <b>pass its environment rules</b></h2>
-    <p class="lede rv" style="--i:2">An environment is repository configuration, not the cloud where your application runs.</p>
+    <p class="lede rv" style="--i:2">An environment is repository configuration. Cloud access is a separate, explicitly configured trust decision.</p>
   </div>
   <div class="fill rv" style="--i:3">
-    <svg class="dia w" viewBox="0 0 1200 270" role="img" aria-label="Illustrative deployment: a job references the production environment. Its configured protection rules must pass before the job runs or accesses environment secrets.">
+    <svg class="dia w" viewBox="0 0 1200 270" role="img" aria-label="Illustrative deployment: configured environment rules pass before a deployment job runs. The job requests an OIDC token; the cloud provider validates configured trust before granting access to the application host.">
       <defs><marker id="deploy-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" class="arrowhead strong"/></marker></defs>
-      <rect x="20" y="78" width="270" height="120" rx="6" class="box"/>
-      <use href="#gh-workflow" x="42" y="100" width="32" height="32"/>
-      <text x="94" y="120" class="b">Deployment job</text>
-      <text x="94" y="150" class="lbl mono">environment: prod</text>
-      <path class="flow" d="M292 138H398M802 138H908" marker-end="url(#deploy-arr)"/>
-      <rect x="400" y="30" width="400" height="218" rx="12" class="box zone2"/>
-      <text x="424" y="64" class="t2">Repository environment: prod</text>
-      <rect x="424" y="88" width="352" height="112" rx="6" class="box hl"/>
-      <use href="#gh-shield" x="446" y="112" width="32" height="32"/>
-      <text x="498" y="130" class="b">Configured protection rules</text>
-      <text x="498" y="160" class="lbl">Required conditions pass</text>
-      <rect x="910" y="78" width="270" height="120" rx="6" class="box"/>
-      <use href="#gh-lock" x="932" y="100" width="32" height="32"/>
-      <text x="984" y="120" class="b">Job can run</text>
-      <text x="984" y="150" class="lbl">Environment secrets available</text>
+      <rect x="20" y="54" width="244" height="172" rx="6" class="box hl"/>
+      <use href="#gh-policy" x="42" y="74" width="32" height="32"/>
+      <text x="42" y="142" class="b">Environment rules</text><text x="42" y="172" class="lbl">Configured conditions pass</text>
+      <rect x="324" y="54" width="244" height="172" rx="6" class="box"/>
+      <use href="#gh-workflow" x="346" y="74" width="32" height="32"/>
+      <text x="346" y="142" class="b">Deployment job</text><text x="346" y="172" class="lbl">Requests an OIDC token</text>
+      <rect x="628" y="54" width="244" height="172" rx="6" class="box"/>
+      <use href="#gh-key" x="650" y="74" width="32" height="32"/>
+      <text x="650" y="142" class="b">Cloud provider</text><text x="650" y="172" class="lbl">Validates configured trust</text>
+      <rect x="932" y="54" width="244" height="172" rx="6" class="box"/>
+      <use href="#gh-cloud" x="954" y="74" width="32" height="32"/>
+      <text x="954" y="142" class="b">Application host</text><text x="954" y="172" class="lbl">Scoped deployment access</text>
+      <path class="flow" d="M266 140H320M570 140H624M874 140H928" marker-end="url(#deploy-arr)"/>
     </svg>
     <div class="legend" style="--cols:2">
-      <div><b>1</b>The job references an environment with configured protection rules.</div>
-      <div><b>2</b>Rules must pass before the job runs or accesses environment secrets.</div>
+      <div><b>1</b>Environment rules gate the job and access to environment secrets.</div>
+      <div><b>2</b>OIDC avoids stored cloud keys only after workflow permissions and provider trust are configured.</div>
     </div>
     <div class="callout warn"><b>Availability:</b> required reviewers on GitHub Free, Pro and Team are available only for public repositories. Verify plan and visibility before recommending a rule.</div>
   </div>
-  <div class="src"><b>Sources</b><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments">Deployments and environments</a> · <a href="https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments">Managing environments</a></div>
+  <div class="src"><b>Sources</b><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments">Deployments and environments</a> · <a href="https://docs.github.com/en/actions/concepts/security/openid-connect">OpenID Connect</a></div>
+</section>
+
+<section class="slide" id="github-decisions" data-chapter="Decisions" data-title="Make the trade-offs explicit">
+  <div class="head gh-section"><div class="eyebrow rv" style="--i:0">GitHub Well-Architected / design review</div><h2 class="rv" style="--i:1">Make the <b>trade-offs explicit</b></h2><p class="lede rv" style="--i:2">A useful recommendation explains the cost of the control as well as its benefit.</p></div>
+  <div class="fill rv" style="--i:3">
+    <div class="grid g3">
+      <div class="card"><div class="ichead"><svg aria-hidden="true"><use href="#gh-metrics"/></svg><h4>Fast feedback</h4></div><p>Gate expensive work with high-signal checks. Too much sequencing can slow successful changes.</p><div class="gh-pillars"><span>Productivity</span></div></div>
+      <div class="card"><div class="ichead"><svg aria-hidden="true"><use href="#gh-team"/></svg><h4>Shared ownership</h4></div><p>Reuse maintained workflows. Assign owners so shared automation does not become a bottleneck.</p><div class="gh-pillars"><span>Collaboration</span></div></div>
+      <div class="card"><div class="ichead"><svg aria-hidden="true"><use href="#gh-shield"/></svg><h4>Limited trust</h4></div><p>Constrain permissions and deployment access. Plan the operational work needed to maintain those controls.</p><div class="gh-pillars"><span>Application Security</span></div></div>
+    </div>
+    <div class="callout"><b>Decide before adoption:</b> required checks, reviewers, artifact retention, runner type and cloud trust owner.</div>
+    <p class="small muted">Illustrative recommendations, not an assessment score. Governance and hosting decisions continue in the companion stories.</p>
+  </div>
+  <div class="src"><b>Guidance</b><a href="https://learn.github.com/well-architected/productivity/recommendations/effective-ci">Effective CI</a> · <a href="https://learn.github.com/well-architected/collaboration/recommendations/scaling-actions-reusability">Actions reusability</a> · <a href="https://learn.github.com/well-architected/application-security/recommendations/actions-security">Workflow security</a></div>
 </section>
 
 <section class="slide" id="references" data-chapter="References" data-title="Official sources and brand guidance">
   <div class="head">
     <div class="eyebrow rv" style="--i:0">References</div>
     <h2 class="rv" style="--i:1">Keep the story <b>grounded in official guidance</b></h2>
-    <div class="rv" style="--i:2;margin-top:16px"><span class="stamp">Sources verified: 8 November 2026</span></div>
+    <div class="rv" style="--i:2;margin-top:16px"><span class="stamp">Sources verified: 13 November 2026</span></div>
   </div>
   <div class="fill rv" style="--i:3">
     <div class="refs">
@@ -114,12 +195,19 @@
         <li><a href="https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows">Workflows</a></li>
         <li><a href="https://docs.github.com/en/actions/concepts/runners/github-hosted-runners">GitHub-hosted runners</a></li>
         <li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments">Deployments and environments</a></li>
-        <li><a href="https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments">Managing environments</a></li>
+        <li><a href="https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts">Workflow artifacts</a></li>
+        <li><a href="https://docs.github.com/en/actions/concepts/security/openid-connect">OpenID Connect</a></li>
+        <li><a href="https://docs.github.com/en/code-security/getting-started/github-security-features">Security features and availability</a></li>
+        <li><a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets">Rulesets</a></li>
       </ul></div>
-      <div class="group"><h4>Visual system</h4><ul>
+      <div class="group"><h4>Design guidance</h4><ul>
         <li><a href="https://primer.style/product/getting-started/react/">Primer React components<svg class="external-icon" aria-hidden="true"><use href="#gh-external"/></svg></a></li>
         <li><a href="https://github.com/primer/primitives">Primer semantic tokens<svg class="external-icon" aria-hidden="true"><use href="#gh-external"/></svg></a></li>
-        <li><a href="https://primer.style/product/getting-started/foundations/color-usage/">Semantic color usage<svg class="external-icon" aria-hidden="true"><use href="#gh-external"/></svg></a></li>
+        <li><a href="https://learn.github.com/well-architected/">GitHub Well-Architected Framework</a></li>
+        <li><a href="https://learn.github.com/well-architected/productivity/recommendations/effective-ci">Effective CI</a></li>
+        <li><a href="https://learn.github.com/well-architected/collaboration/recommendations/scaling-actions-reusability">Actions reusability</a></li>
+        <li><a href="https://learn.github.com/well-architected/application-security/recommendations/actions-security">Workflow security</a></li>
+        <li><a href="https://brand.github.com/graphic-elements/iconography">Brand iconography</a></li>
         <li><a href="https://primer.style/octicons/">Octicons: interface iconography<svg class="external-icon" aria-hidden="true"><use href="#gh-external"/></svg></a></li>
         <li><a href="https://brand.github.com/foundations/logo">Logo usage and legal guidance</a></li>
       </ul></div>

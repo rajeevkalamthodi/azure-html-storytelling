@@ -2,7 +2,7 @@
   "name": "azure-html-storytelling",
   "metadata": {
     "description": "HTML storytelling with Azure Daylight and opt-in Primer-led GitHub branding.",
-    "version": "1.1.0"
+    "version": "1.2.0"
   },
   "owner": {
     "name": "Rajeev Kalamthodi"
@@ -11,8 +11,8 @@
     {
       "name": "html-storytelling",
       "source": "./",
-      "description": "Offline HTML presentations and architecture stories: Azure Daylight by default, opt-in Primer-led GitHub branding, semantic tokens, Octicons and source-backed claims. Includes a reusable DESIGN.md, template, icon builder and QA scripts.",
-      "version": "1.1.0",
+      "description": "Offline HTML architecture stories: Azure Daylight by default, opt-in Primer-led GitHub branding, expanded Octicons and GitHub Well-Architected recommendations. Includes delivery, runner and governance starters, an icon builder and QA scripts.",
+      "version": "1.2.0",
       "author": {
         "name": "Rajeev Kalamthodi"
       },

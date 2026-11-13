@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GitHub build story · html-storytelling</title>
-<meta name="description" content="GitHub-themed build storytelling and architecture example. Sources verified 8 November 2026.">
+<title>GitHub delivery story · html-storytelling</title>
+<meta name="description" content="GitHub delivery architecture, review and deployment trust. Sources verified 13 November 2026.">
 <meta name="color-scheme" content="light dark">
 <script>
   /* Theme: ?theme=dark|light wins, then the viewer's saved choice for this file, else light. */
@@ -748,9 +748,33 @@ html[data-brand="github"] ul.ticks { list-style: disc; padding-left: var(--space
 html[data-brand="github"] ul.ticks li { padding-left: 0; }
 html[data-brand="github"] ul.ticks li::before { display: none; }
 html[data-brand="github"] svg.dia :is(.box.warnz, .pill.warn rect) { fill: var(--bgColor-attention-muted); stroke: var(--borderColor-attention-emphasis); }
-html[data-brand="github"] .external-icon { width: .9em; height: .9em; margin-left: var(--space-xs); vertical-align: baseline; }
+.external-icon { width: .9em; height: .9em; margin-left: .25em; vertical-align: baseline; }
+html[data-brand="github"] .gh-cover .title-copy { padding: 64px 52px 72px 64px; }
+html[data-brand="github"] .gh-cover h1 { font-size: 64px; line-height: 1.08; letter-spacing: -.025em; }
+html[data-brand="github"] .gh-cover h1 b { color: var(--fgColor-accent); }
+html[data-brand="github"] .gh-cover .title-meta { gap: var(--space-xl); }
+html[data-brand="github"] .gh-cover .title-meta span { letter-spacing: normal; text-transform: none; }
+html[data-brand="github"] .gh-cover .title-art { border-left: 4px solid var(--brand-hero); }
+html[data-brand="github"] .gh-cover .src { right: 52%; }
+/* Explicit composition classes use profile aliases so brand previews retain their geometry. */
+.gh-art .tile { fill: var(--surface); stroke: var(--line); stroke-width: 2; }
+.gh-art .tile.accent { fill: var(--az-soft); stroke: var(--az-mid); }
+.gh-art .square { fill: var(--grid); }
+.gh-art .square.accent { fill: var(--az-mid); }
+.gh-art .route { fill: none; stroke: var(--az); stroke-width: 3; }
+.gh-art .node { fill: var(--surface); stroke: var(--az); stroke-width: 3; }
+.gh-art use { color: var(--ink); }
+.gh-pillars { display: flex; flex-wrap: wrap; gap: 8px; }
+.gh-pillars span { padding: 4px 10px; border: 1px solid var(--line); border-radius: var(--r); font-size: 13px; color: var(--ink-2); }
+html[data-brand="github"] .gh-section { border-bottom: 1px solid var(--borderColor-default); padding-bottom: var(--space-xl); }
+html[data-brand="github"] .card .gh-pillars { margin-top: var(--space-sm); }
+html[data-brand="github"] .gh-cover .iconrow { margin-top: var(--space-xl); }
 @media screen and (max-width: 860px) {
   html[data-brand="github"] .chapter .big { line-height: 1.2; margin-bottom: var(--space-lg); }
+  html[data-brand="github"] .gh-cover .title-copy { padding: 32px 22px; }
+  html[data-brand="github"] .gh-cover h1 { font-size: 38px; }
+  html[data-brand="github"] .gh-cover .title-art { border-left: 0; border-top: 4px solid var(--brand-hero); }
+  html[data-brand="github"] .gh-cover .src { padding: 0 22px; }
 }
 
 /* 10 · REDUCED MOTION ----------------------------------------------------- */
@@ -779,7 +803,7 @@ html[data-brand="github"] .external-icon { width: .9em; height: .9em; margin-lef
 <body>
 <div class="deck">
   <header class="topbar">
-    <div class="brand"><svg aria-hidden="true"><use href="#gh-repo"/></svg>Build story <small>· GitHub architecture example</small></div>
+    <div class="brand"><svg aria-hidden="true"><use href="#gh-repo"/></svg>Delivery story <small>· GitHub architecture example</small></div>
     <div class="chapter-tag" id="chapterTag"></div>
     <div class="spacer"></div>
     <button class="iconbtn" id="menuBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="menu" title="All slides (M)">
@@ -802,6 +826,41 @@ html[data-brand="github"] .external-icon { width: .9em; height: .9em; margin-lef
     <div class="stage" id="stage">
 <!-- SLIDES:START -->
 <!-- GitHub build-story starter. Insert between SLIDES:START and SLIDES:END. -->
+<section class="slide title gh-cover" id="github-delivery" data-chapter="Story" data-title="From a change to trusted delivery">
+  <div class="title-grid">
+    <div class="title-copy">
+      <div class="eyebrow rv" style="--i:0">GitHub architecture / Delivery</div>
+      <h1 class="rv" style="--i:1">From a change to <b>trusted delivery.</b></h1>
+      <p class="lede rv" style="--i:2">Make ownership, execution and deployment trust visible. A GitHub Enterprise Cloud design story, not a configured production system.</p>
+      <div class="iconrow rv" style="--i:3">
+        <span class="chip"><svg aria-hidden="true"><use href="#gh-branch"/></svg>Change</span>
+        <span class="chip"><svg aria-hidden="true"><use href="#gh-review"/></svg>Review</span>
+        <span class="chip"><svg aria-hidden="true"><use href="#gh-deploy"/></svg>Deliver</span>
+      </div>
+      <div class="title-meta rv" style="--i:4"><div><b>Illustrative</b><span>Enterprise Cloud</span></div><div><b>Well-Architected</b><span>Decisions, not a score</span></div></div>
+    </div>
+    <div class="title-art" aria-hidden="true">
+      <svg class="dia gh-art" viewBox="0 0 720 810">
+        <defs><pattern id="delivery-squares" width="44" height="44" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="12" height="12" rx="2" class="square"/></pattern></defs>
+        <rect x="52" y="92" width="616" height="616" fill="url(#delivery-squares)"/>
+        <path class="route" d="M168 300H360V510H558M360 300V178H558"/>
+        <circle cx="360" cy="300" r="13" class="node"/>
+        <circle cx="360" cy="510" r="13" class="node"/>
+        <rect x="78" y="210" width="180" height="180" rx="12" class="tile"/>
+        <use href="#gh-commit" x="126" y="258" width="84" height="84"/>
+        <rect x="468" y="100" width="180" height="156" rx="12" class="tile"/>
+        <use href="#gh-pr" x="518" y="136" width="80" height="80"/>
+        <rect x="450" y="410" width="216" height="200" rx="12" class="tile accent"/>
+        <use href="#gh-deploy" x="510" y="460" width="96" height="96"/>
+        <rect x="82" y="524" width="44" height="44" rx="4" class="square accent"/>
+        <rect x="138" y="580" width="44" height="44" rx="4" class="square"/>
+        <rect x="194" y="636" width="44" height="44" rx="4" class="square accent"/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>Guidance</b><a href="https://learn.github.com/well-architected/">GitHub Well-Architected</a> · <a href="https://brand.github.com/graphic-elements/iconography">Octicons and brand</a></div>
+</section>
+
 <section class="slide" id="github-build" data-chapter="Build" data-title="From a change to a running build">
   <div class="head">
     <div class="eyebrow rv" style="--i:0">GitHub build story</div>
@@ -840,76 +899,122 @@ html[data-brand="github"] .external-icon { width: .9em; height: .9em; margin-lef
   <div class="head">
     <div class="eyebrow rv" style="--i:0">Illustrative architecture</div>
     <h2 class="rv" style="--i:1">Repository configuration is <b>not the execution host</b></h2>
-    <p class="lede rv" style="--i:2">This build uses a GitHub-hosted runner. Show self-hosted infrastructure in its own boundary when the design uses it.</p>
+    <p class="lede rv" style="--i:2">GitHub holds the workflow and build output. A runner executes the job; the application runs in a separate host.</p>
   </div>
   <div class="fill rv" style="--i:3">
-    <svg class="dia w" viewBox="0 0 1200 330" role="img" aria-label="A GitHub organization contains a repository and workflow configuration. GitHub Actions schedules a build job on a GitHub-hosted runner outside the repository boundary.">
+    <svg class="dia w" viewBox="0 0 1200 400" role="img" aria-label="A repository defines the workflow. Actions schedules a job on a GitHub-hosted runner. The job uploads build output to workflow artifacts; a separately configured deployment reaches an external runtime.">
       <defs><marker id="arch-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" class="arrowhead strong"/></marker></defs>
-      <rect x="12" y="12" width="550" height="306" rx="16" class="box zone"/>
-      <text x="36" y="46" class="t2">GitHub organization</text>
-      <rect x="36" y="68" width="500" height="222" rx="12" class="box sub"/>
-      <use href="#gh-repo" x="54" y="84" width="24" height="24"/>
-      <text x="90" y="102" class="b">Repository: example-app</text>
-      <rect x="64" y="142" width="444" height="104" rx="10" class="box hl"/>
-      <use href="#gh-workflow" x="84" y="164" width="32" height="32"/>
-      <text x="134" y="178" class="b">Build workflow</text>
-      <text x="134" y="208" class="lbl mono">.github/workflows/build.yml</text>
-      <path class="flow" d="M510 194H660" marker-end="url(#arch-arr)"/>
-      <circle cx="600" cy="194" r="11" class="pin"/><text x="600" y="194" class="pin-t">1</text>
-      <rect x="664" y="12" width="524" height="306" rx="16" class="box zone2"/>
-      <text x="688" y="46" class="t2">GitHub Actions: hosted execution</text>
-      <rect x="692" y="68" width="468" height="222" rx="12" class="box sub"/>
-      <use href="#gh-runner" x="710" y="84" width="24" height="24"/>
-      <text x="748" y="102" class="b">GitHub-hosted runner</text>
-      <rect x="716" y="142" width="420" height="104" rx="10" class="box"/>
-      <use href="#gh-code" x="736" y="164" width="32" height="32"/>
-      <text x="786" y="178" class="b">Build job</text>
-      <text x="786" y="208" class="lbl">Checkout, install, test, package</text>
+      <rect x="12" y="12" width="346" height="374" rx="12" class="box zone"/>
+      <text x="36" y="44" class="t2">Organization / repository</text>
+      <rect x="36" y="74" width="298" height="118" rx="6" class="box hl"/>
+      <use href="#gh-repo" x="54" y="92" width="28" height="28"/>
+      <text x="98" y="110" class="b">example-app</text>
+      <text x="54" y="148" class="lbl mono">.github/workflows/build.yml</text>
+      <text x="54" y="174" class="lbl">Versioned job definitions</text>
+      <rect x="36" y="250" width="298" height="100" rx="6" class="box"/>
+      <use href="#gh-package" x="54" y="272" width="28" height="28"/>
+      <text x="98" y="290" class="b">Workflow artifacts</text>
+      <text x="98" y="320" class="lbl">Build output, not a running app</text>
+      <rect x="430" y="12" width="348" height="374" rx="12" class="box zone2"/>
+      <text x="454" y="44" class="t2">GitHub-hosted execution</text>
+      <rect x="454" y="74" width="300" height="118" rx="6" class="box"/>
+      <use href="#gh-runner" x="474" y="92" width="28" height="28"/>
+      <text x="518" y="110" class="b">Build job / runner</text>
+      <text x="474" y="148" class="lbl">Checkout, test, package</text>
+      <text x="474" y="174" class="lbl">Upload output after checks</text>
+      <rect x="454" y="250" width="300" height="100" rx="6" class="box"/>
+      <use href="#gh-deploy" x="474" y="272" width="28" height="28"/>
+      <text x="518" y="290" class="b">Deployment job</text>
+      <text x="518" y="320" class="lbl">Separate rules and credentials</text>
+      <rect x="850" y="12" width="338" height="374" rx="12" class="box zone"/>
+      <text x="874" y="44" class="t2">External runtime / customer</text>
+      <rect x="874" y="250" width="290" height="100" rx="6" class="box hl"/>
+      <use href="#gh-cloud" x="894" y="272" width="28" height="28"/>
+      <text x="938" y="290" class="b">Application host</text>
+      <text x="938" y="320" class="lbl">Provider access configured</text>
+      <text x="874" y="114" class="lbl">Hosting is a separate choice.</text>
+      <text x="874" y="142" class="lbl">No Azure network is implied.</text>
+      <path class="ln" d="M336 132H450" marker-end="url(#arch-arr)"/>
+      <circle cx="392" cy="132" r="11" class="pin"/><text x="392" y="132" class="pin-t">1</text>
+      <path class="flow" d="M454 166H392V300H338" marker-end="url(#arch-arr)"/>
+      <path class="flow" d="M336 326H450M756 300H870" marker-end="url(#arch-arr)"/>
+      <circle cx="812" cy="300" r="11" class="pin"/><text x="812" y="300" class="pin-t">2</text>
     </svg>
-    <div class="legend" style="--cols:1"><div><b>1</b>GitHub Actions schedules the job; the runner executes its steps. No Azure VNet is implied.</div></div>
+    <div class="legend" style="--cols:2"><div><b>1</b>Scheduling is control flow. Build output is uploaded and consumed as an artifact.</div><div><b>2</b>The deployment job reaches the app host only through configured access.</div></div>
+    <div class="gh-pillars"><span>Architecture</span><span>Application Security</span></div>
   </div>
-  <div class="src"><b>Sources</b><a href="https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows">Workflows</a> · <a href="https://docs.github.com/en/actions/concepts/runners/github-hosted-runners">GitHub-hosted runners</a></div>
+  <div class="src"><b>Sources</b><a href="https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows">Workflows</a> · <a href="https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts">Workflow artifacts</a> · <a href="https://docs.github.com/en/actions/concepts/security/openid-connect">Deployment trust</a></div>
+</section>
+
+<section class="slide" id="github-review" data-chapter="Trust" data-title="Checks inform review; they do not replace it">
+  <div class="head"><div class="eyebrow rv" style="--i:0">Proposed controls / before merge</div><h2 class="rv" style="--i:1">Checks inform review. <b>They do not replace it.</b></h2><p class="lede rv" style="--i:2">Configure the checks and review rules this repository needs. Give every alert an owner.</p></div>
+  <div class="fill rv" style="--i:3">
+    <div class="arrowrow g4">
+      <div class="step"><span class="n">1</span><svg class="ic" aria-hidden="true"><use href="#gh-pr"/></svg><h4>Pull request</h4><p>Keep proposed changes separate from the protected branch.</p></div>
+      <div class="step"><span class="n">2</span><svg class="ic" aria-hidden="true"><use href="#gh-codescan"/></svg><h4>Configured checks</h4><p>Tests and code scanning provide evidence for reviewers.</p></div>
+      <div class="step"><span class="n">3</span><svg class="ic" aria-hidden="true"><use href="#gh-review"/></svg><h4>Review</h4><p>People evaluate the change and resolve findings.</p></div>
+      <div class="step"><span class="n">4</span><svg class="ic" aria-hidden="true"><use href="#gh-merge"/></svg><h4>Merge rules</h4><p>Active rulesets enforce their configured requirements.</p></div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><div class="ichead"><svg aria-hidden="true"><use href="#gh-dependabot"/></svg><h4>Dependency maintenance</h4></div><p>Configure Dependabot updates; review the resulting pull requests.</p></div>
+      <div class="card"><div class="ichead"><svg aria-hidden="true"><use href="#gh-dependencies"/></svg><h4>Dependency visibility</h4></div><p>Use the dependency graph to understand what the application consumes.</p></div>
+    </div>
+    <div class="callout warn">Private/internal code scanning requires GitHub Code Security. Verify licensing and configuration; a security icon does not enable a capability.</div>
+  </div>
+  <div class="src"><b>Sources</b><a href="https://docs.github.com/en/code-security/getting-started/github-security-features">Security features and availability</a> · <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets">Rulesets</a></div>
 </section>
 
 <section class="slide" id="github-deployment" data-chapter="Govern" data-title="Environment rules gate deployment jobs">
   <div class="head">
     <div class="eyebrow rv" style="--i:0">Deployment decision</div>
     <h2 class="rv" style="--i:1">A deployment job must <b>pass its environment rules</b></h2>
-    <p class="lede rv" style="--i:2">An environment is repository configuration, not the cloud where your application runs.</p>
+    <p class="lede rv" style="--i:2">An environment is repository configuration. Cloud access is a separate, explicitly configured trust decision.</p>
   </div>
   <div class="fill rv" style="--i:3">
-    <svg class="dia w" viewBox="0 0 1200 270" role="img" aria-label="Illustrative deployment: a job references the production environment. Its configured protection rules must pass before the job runs or accesses environment secrets.">
+    <svg class="dia w" viewBox="0 0 1200 270" role="img" aria-label="Illustrative deployment: configured environment rules pass before a deployment job runs. The job requests an OIDC token; the cloud provider validates configured trust before granting access to the application host.">
       <defs><marker id="deploy-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" class="arrowhead strong"/></marker></defs>
-      <rect x="20" y="78" width="270" height="120" rx="6" class="box"/>
-      <use href="#gh-workflow" x="42" y="100" width="32" height="32"/>
-      <text x="94" y="120" class="b">Deployment job</text>
-      <text x="94" y="150" class="lbl mono">environment: prod</text>
-      <path class="flow" d="M292 138H398M802 138H908" marker-end="url(#deploy-arr)"/>
-      <rect x="400" y="30" width="400" height="218" rx="12" class="box zone2"/>
-      <text x="424" y="64" class="t2">Repository environment: prod</text>
-      <rect x="424" y="88" width="352" height="112" rx="6" class="box hl"/>
-      <use href="#gh-shield" x="446" y="112" width="32" height="32"/>
-      <text x="498" y="130" class="b">Configured protection rules</text>
-      <text x="498" y="160" class="lbl">Required conditions pass</text>
-      <rect x="910" y="78" width="270" height="120" rx="6" class="box"/>
-      <use href="#gh-lock" x="932" y="100" width="32" height="32"/>
-      <text x="984" y="120" class="b">Job can run</text>
-      <text x="984" y="150" class="lbl">Environment secrets available</text>
+      <rect x="20" y="54" width="244" height="172" rx="6" class="box hl"/>
+      <use href="#gh-policy" x="42" y="74" width="32" height="32"/>
+      <text x="42" y="142" class="b">Environment rules</text><text x="42" y="172" class="lbl">Configured conditions pass</text>
+      <rect x="324" y="54" width="244" height="172" rx="6" class="box"/>
+      <use href="#gh-workflow" x="346" y="74" width="32" height="32"/>
+      <text x="346" y="142" class="b">Deployment job</text><text x="346" y="172" class="lbl">Requests an OIDC token</text>
+      <rect x="628" y="54" width="244" height="172" rx="6" class="box"/>
+      <use href="#gh-key" x="650" y="74" width="32" height="32"/>
+      <text x="650" y="142" class="b">Cloud provider</text><text x="650" y="172" class="lbl">Validates configured trust</text>
+      <rect x="932" y="54" width="244" height="172" rx="6" class="box"/>
+      <use href="#gh-cloud" x="954" y="74" width="32" height="32"/>
+      <text x="954" y="142" class="b">Application host</text><text x="954" y="172" class="lbl">Scoped deployment access</text>
+      <path class="flow" d="M266 140H320M570 140H624M874 140H928" marker-end="url(#deploy-arr)"/>
     </svg>
     <div class="legend" style="--cols:2">
-      <div><b>1</b>The job references an environment with configured protection rules.</div>
-      <div><b>2</b>Rules must pass before the job runs or accesses environment secrets.</div>
+      <div><b>1</b>Environment rules gate the job and access to environment secrets.</div>
+      <div><b>2</b>OIDC avoids stored cloud keys only after workflow permissions and provider trust are configured.</div>
     </div>
     <div class="callout warn"><b>Availability:</b> required reviewers on GitHub Free, Pro and Team are available only for public repositories. Verify plan and visibility before recommending a rule.</div>
   </div>
-  <div class="src"><b>Sources</b><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments">Deployments and environments</a> · <a href="https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments">Managing environments</a></div>
+  <div class="src"><b>Sources</b><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments">Deployments and environments</a> · <a href="https://docs.github.com/en/actions/concepts/security/openid-connect">OpenID Connect</a></div>
+</section>
+
+<section class="slide" id="github-decisions" data-chapter="Decisions" data-title="Make the trade-offs explicit">
+  <div class="head gh-section"><div class="eyebrow rv" style="--i:0">GitHub Well-Architected / design review</div><h2 class="rv" style="--i:1">Make the <b>trade-offs explicit</b></h2><p class="lede rv" style="--i:2">A useful recommendation explains the cost of the control as well as its benefit.</p></div>
+  <div class="fill rv" style="--i:3">
+    <div class="grid g3">
+      <div class="card"><div class="ichead"><svg aria-hidden="true"><use href="#gh-metrics"/></svg><h4>Fast feedback</h4></div><p>Gate expensive work with high-signal checks. Too much sequencing can slow successful changes.</p><div class="gh-pillars"><span>Productivity</span></div></div>
+      <div class="card"><div class="ichead"><svg aria-hidden="true"><use href="#gh-team"/></svg><h4>Shared ownership</h4></div><p>Reuse maintained workflows. Assign owners so shared automation does not become a bottleneck.</p><div class="gh-pillars"><span>Collaboration</span></div></div>
+      <div class="card"><div class="ichead"><svg aria-hidden="true"><use href="#gh-shield"/></svg><h4>Limited trust</h4></div><p>Constrain permissions and deployment access. Plan the operational work needed to maintain those controls.</p><div class="gh-pillars"><span>Application Security</span></div></div>
+    </div>
+    <div class="callout"><b>Decide before adoption:</b> required checks, reviewers, artifact retention, runner type and cloud trust owner.</div>
+    <p class="small muted">Illustrative recommendations, not an assessment score. Governance and hosting decisions continue in the companion stories.</p>
+  </div>
+  <div class="src"><b>Guidance</b><a href="https://learn.github.com/well-architected/productivity/recommendations/effective-ci">Effective CI</a> · <a href="https://learn.github.com/well-architected/collaboration/recommendations/scaling-actions-reusability">Actions reusability</a> · <a href="https://learn.github.com/well-architected/application-security/recommendations/actions-security">Workflow security</a></div>
 </section>
 
 <section class="slide" id="references" data-chapter="References" data-title="Official sources and brand guidance">
   <div class="head">
     <div class="eyebrow rv" style="--i:0">References</div>
     <h2 class="rv" style="--i:1">Keep the story <b>grounded in official guidance</b></h2>
-    <div class="rv" style="--i:2;margin-top:16px"><span class="stamp">Sources verified: 8 November 2026</span></div>
+    <div class="rv" style="--i:2;margin-top:16px"><span class="stamp">Sources verified: 13 November 2026</span></div>
   </div>
   <div class="fill rv" style="--i:3">
     <div class="refs">
@@ -917,12 +1022,19 @@ html[data-brand="github"] .external-icon { width: .9em; height: .9em; margin-lef
         <li><a href="https://docs.github.com/en/actions/concepts/workflows-and-actions/workflows">Workflows</a></li>
         <li><a href="https://docs.github.com/en/actions/concepts/runners/github-hosted-runners">GitHub-hosted runners</a></li>
         <li><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments">Deployments and environments</a></li>
-        <li><a href="https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments">Managing environments</a></li>
+        <li><a href="https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts">Workflow artifacts</a></li>
+        <li><a href="https://docs.github.com/en/actions/concepts/security/openid-connect">OpenID Connect</a></li>
+        <li><a href="https://docs.github.com/en/code-security/getting-started/github-security-features">Security features and availability</a></li>
+        <li><a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets">Rulesets</a></li>
       </ul></div>
-      <div class="group"><h4>Visual system</h4><ul>
+      <div class="group"><h4>Design guidance</h4><ul>
         <li><a href="https://primer.style/product/getting-started/react/">Primer React components<svg class="external-icon" aria-hidden="true"><use href="#gh-external"/></svg></a></li>
         <li><a href="https://github.com/primer/primitives">Primer semantic tokens<svg class="external-icon" aria-hidden="true"><use href="#gh-external"/></svg></a></li>
-        <li><a href="https://primer.style/product/getting-started/foundations/color-usage/">Semantic color usage<svg class="external-icon" aria-hidden="true"><use href="#gh-external"/></svg></a></li>
+        <li><a href="https://learn.github.com/well-architected/">GitHub Well-Architected Framework</a></li>
+        <li><a href="https://learn.github.com/well-architected/productivity/recommendations/effective-ci">Effective CI</a></li>
+        <li><a href="https://learn.github.com/well-architected/collaboration/recommendations/scaling-actions-reusability">Actions reusability</a></li>
+        <li><a href="https://learn.github.com/well-architected/application-security/recommendations/actions-security">Workflow security</a></li>
+        <li><a href="https://brand.github.com/graphic-elements/iconography">Brand iconography</a></li>
         <li><a href="https://primer.style/octicons/">Octicons: interface iconography<svg class="external-icon" aria-hidden="true"><use href="#gh-external"/></svg></a></li>
         <li><a href="https://brand.github.com/foundations/logo">Logo usage and legal guidance</a></li>
       </ul></div>
@@ -974,20 +1086,33 @@ SOFTWARE.
 
 -->
 <svg xmlns="http://www.w3.org/2000/svg" class="icon-sprite" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
+<symbol id="gh-branch" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/git-branch-24.svg"><g fill="currentColor"><path d="M15 4.75a3.25 3.25 0 1 1 6.5 0 3.25 3.25 0 0 1-6.5 0ZM2.5 19.25a3.25 3.25 0 1 1 6.5 0 3.25 3.25 0 0 1-6.5 0Zm0-14.5a3.25 3.25 0 1 1 6.5 0 3.25 3.25 0 0 1-6.5 0ZM5.75 6.5a1.75 1.75 0 1 0-.001-3.501A1.75 1.75 0 0 0 5.75 6.5Zm0 14.5a1.75 1.75 0 1 0-.001-3.501A1.75 1.75 0 0 0 5.75 21Zm12.5-14.5a1.75 1.75 0 1 0-.001-3.501A1.75 1.75 0 0 0 18.25 6.5Z"/><path d="M5.75 16.75A.75.75 0 0 1 5 16V8a.75.75 0 0 1 1.5 0v8a.75.75 0 0 1-.75.75Z"/><path d="M17.5 8.75v-1H19v1a3.75 3.75 0 0 1-3.75 3.75h-7a1.75 1.75 0 0 0-1.75 1.75H5A3.25 3.25 0 0 1 8.25 11h7a2.25 2.25 0 0 0 2.25-2.25Z"/></g></symbol>
 <symbol id="gh-check" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/check-circle-24.svg"><g fill="currentColor"><path d="M17.28 9.28a.75.75 0 0 0-1.06-1.06l-5.97 5.97-2.47-2.47a.75.75 0 0 0-1.06 1.06l3 3a.75.75 0 0 0 1.06 0l6.5-6.5Z"/><path d="M12 1c6.075 0 11 4.925 11 11s-4.925 11-11 11S1 18.075 1 12 5.925 1 12 1ZM2.5 12a9.5 9.5 0 0 0 9.5 9.5 9.5 9.5 0 0 0 9.5-9.5A9.5 9.5 0 0 0 12 2.5 9.5 9.5 0 0 0 2.5 12Z"/></g></symbol>
-<symbol id="gh-code" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/code-24.svg"><g fill="currentColor"><path d="M15.22 4.97a.75.75 0 0 1 1.06 0l6.5 6.5a.75.75 0 0 1 0 1.06l-6.5 6.5a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734L21.19 12l-5.97-5.97a.75.75 0 0 1 0-1.06Zm-6.44 0a.75.75 0 0 1 0 1.06L2.81 12l5.97 5.97a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215l-6.5-6.5a.75.75 0 0 1 0-1.06l6.5-6.5a.75.75 0 0 1 1.06 0Z"/></g></symbol>
+<symbol id="gh-cloud" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/cloud-24.svg"><g fill="currentColor"><path d="M3.103 10.107c0-4.244 3.445-7.607 7.733-7.607 3.19 0 5.912 1.858 7.099 4.563l.01.022.001.006C21.348 7.345 24 10.095 24 13.536 24 17.148 21.076 20 17.431 20H5.017C2.23 20 0 17.83 0 15.06a4.899 4.899 0 0 1 3.112-4.581 7.696 7.696 0 0 1-.009-.372ZM10.836 4c-3.485 0-6.233 2.717-6.233 6.107 0 .284.022.602.052.756a.75.75 0 0 1-.552.869c-1.52.385-2.603 1.712-2.603 3.328 0 1.917 1.532 3.44 3.517 3.44h12.414c2.843 0 5.069-2.206 5.069-4.964 0-2.759-2.226-4.965-5.069-4.965a.75.75 0 0 1-.696-.47l-.179-.446C15.606 5.5 13.424 4 10.836 4Z"/></g></symbol>
+<symbol id="gh-codescan" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/codescan-24.svg"><g fill="currentColor"><path d="M7.47 7.22a.75.75 0 1 1 1.06 1.06L6.31 10.5l2.22 2.22a.75.75 0 1 1-1.06 1.06l-2.75-2.75a.75.75 0 0 1 0-1.06zm5 0a.75.75 0 0 1 1.06 0l2.75 2.75a.75.75 0 0 1 0 1.06l-2.75 2.75a.75.75 0 1 1-1.06-1.06l2.22-2.22-2.22-2.22a.75.75 0 0 1 0-1.06"/><path fill-rule="evenodd" d="M10.5 0C16.299 0 21 4.701 21 10.5c0 2.63-.97 5.031-2.566 6.873l4.346 4.347a.75.75 0 1 1-1.06 1.06l-4.347-4.346A10.46 10.46 0 0 1 10.5 21C4.701 21 0 16.299 0 10.5S4.701 0 10.5 0m0 1.5a9 9 0 1 0 0 18 9 9 0 0 0 0-18"/></g></symbol>
+<symbol id="gh-commit" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/git-commit-24.svg"><g fill="currentColor"><path d="M16.944 11h4.306a.75.75 0 0 1 0 1.5h-4.306a5.001 5.001 0 0 1-9.888 0H2.75a.75.75 0 0 1 0-1.5h4.306a5.001 5.001 0 0 1 9.888 0Zm-1.444.75a3.5 3.5 0 1 0-7 0 3.5 3.5 0 0 0 7 0Z"/></g></symbol>
+<symbol id="gh-dependabot" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/dependabot-24.svg"><g fill="currentColor"><path d="M8.75 11a.75.75 0 0 1 .75.75v3.5a.75.75 0 0 1-1.5 0v-3.5a.75.75 0 0 1 .75-.75Zm7.25.75a.75.75 0 0 0-1.5 0v3.5a.75.75 0 0 0 1.5 0v-3.5Z"/><path d="M9.813 1h2.437a.75.75 0 0 1 .75.75V5h6.75A2.25 2.25 0 0 1 22 7.25v5.25h1.25a.75.75 0 0 1 0 1.5H22v5.75A2.25 2.25 0 0 1 19.75 22H4.25A2.25 2.25 0 0 1 2 19.75V14H.75a.75.75 0 0 1 0-1.5H2V7.25A2.25 2.25 0 0 1 4.25 5h7.25V2.5H9.813A.75.75 0 0 1 9.812 1ZM3.5 7.25v12.5c0 .414.336.75.75.75h15.5a.75.75 0 0 0 .75-.75V7.25a.75.75 0 0 0-.75-.75H4.25a.75.75 0 0 0-.75.75Z"/></g></symbol>
+<symbol id="gh-dependencies" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/package-dependencies-24.svg"><g fill="currentColor"><path d="M9.126.64a1.748 1.748 0 0 1 1.75 0l8.25 4.762c.103.06.199.128.286.206a.75.75 0 0 1 .554.96c.023.113.035.23.035.35v3.332a.75.75 0 0 1-1.5 0V7.64l-7.75 4.474V22.36a.75.75 0 0 1-1.125.65l-8.75-5.052a1.75 1.75 0 0 1-.875-1.515V6.917c0-.119.012-.236.035-.35a.749.749 0 0 1 .554-.96c.088-.078.184-.146.286-.205L9.126.639Zm.875 10.173v.001l7.75-4.474-7.625-4.402a.248.248 0 0 0-.25 0L2.251 6.34Zm-8.5-3.175v8.803c0 .09.048.172.125.216l7.625 4.402v-8.947Z"/><path d="m16.617 17.5 2.895-2.702a.75.75 0 0 0-1.024-1.096l-4.285 4a.75.75 0 0 0 0 1.096l4.285 4a.75.75 0 1 0 1.024-1.096L16.617 19h6.633a.75.75 0 0 0 0-1.5h-6.633Z"/></g></symbol>
+<symbol id="gh-deploy" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/rocket-24.svg"><g fill="currentColor"><path d="M20.322.75h1.176a1.75 1.75 0 0 1 1.75 1.749v1.177a10.75 10.75 0 0 1-2.925 7.374l-1.228 1.304a23.699 23.699 0 0 1-1.596 1.542v5.038c0 .615-.323 1.184-.85 1.5l-4.514 2.709a.75.75 0 0 1-1.12-.488l-.963-4.572a1.305 1.305 0 0 1-.14-.129L8.04 15.96l-1.994-1.873a1.305 1.305 0 0 1-.129-.14l-4.571-.963a.75.75 0 0 1-.49-1.12l2.71-4.514c.316-.527.885-.85 1.5-.85h5.037a23.668 23.668 0 0 1 1.542-1.594l1.304-1.23A10.753 10.753 0 0 1 20.321.75Zm-6.344 4.018v-.001l-1.304 1.23a22.275 22.275 0 0 0-3.255 3.851l-2.193 3.29 1.859 1.744a.545.545 0 0 1 .034.034l1.743 1.858 3.288-2.192a22.263 22.263 0 0 0 3.854-3.257l1.228-1.303a9.251 9.251 0 0 0 2.517-6.346V2.5a.25.25 0 0 0-.25-.25h-1.177a9.252 9.252 0 0 0-6.344 2.518ZM6.5 21c-1.209 1.209-3.901 1.445-4.743 1.49a.236.236 0 0 1-.18-.067.236.236 0 0 1-.067-.18c.045-.842.281-3.534 1.49-4.743.9-.9 2.6-.9 3.5 0 .9.9.9 2.6 0 3.5Zm-.592-8.588L8.17 9.017c.23-.346.47-.685.717-1.017H5.066a.25.25 0 0 0-.214.121l-2.167 3.612ZM16 15.112c-.333.248-.672.487-1.018.718l-3.393 2.262.678 3.223 3.612-2.167a.25.25 0 0 0 .121-.214ZM17.5 8a1.5 1.5 0 1 1-3.001-.001A1.5 1.5 0 0 1 17.5 8Z"/></g></symbol>
 <symbol id="gh-external" viewBox="0 0 16 16" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/link-external-16.svg"><g fill="currentColor"><path d="M3.75 2h3.5a.75.75 0 0 1 0 1.5h-3.5a.25.25 0 0 0-.25.25v8.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25v-3.5a.75.75 0 0 1 1.5 0v3.5A1.75 1.75 0 0 1 12.25 14h-8.5A1.75 1.75 0 0 1 2 12.25v-8.5C2 2.784 2.784 2 3.75 2Zm6.854-1h4.146a.25.25 0 0 1 .25.25v4.146a.25.25 0 0 1-.427.177L13.03 4.03 9.28 7.78a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042l3.75-3.75-1.543-1.543A.25.25 0 0 1 10.604 1Z"/></g></symbol>
-<symbol id="gh-lock" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/lock-24.svg"><g fill="currentColor"><path d="M6 9V7.25C6 3.845 8.503 1 12 1s6 2.845 6 6.25V9h.5a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 19.5v-8A2.5 2.5 0 0 1 5.5 9Zm-1.5 2.5v8a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-13a1 1 0 0 0-1 1Zm3-4.25V9h9V7.25c0-2.67-1.922-4.75-4.5-4.75-2.578 0-4.5 2.08-4.5 4.75Z"/></g></symbol>
+<symbol id="gh-key" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/key-24.svg"><g fill="currentColor"><path d="M16.75 8.5a1.25 1.25 0 1 0 0-2.5 1.25 1.25 0 0 0 0 2.5Z"/><path d="M15.75 0a8.25 8.25 0 1 1-2.541 16.101l-1.636 1.636a1.744 1.744 0 0 1-1.237.513H9.25a.25.25 0 0 0-.25.25v1.448a.876.876 0 0 1-.256.619l-.214.213a.75.75 0 0 1-.545.22H5.25a.25.25 0 0 0-.25.25v1A1.75 1.75 0 0 1 3.25 24h-1.5A1.75 1.75 0 0 1 0 22.25v-2.836c0-.464.185-.908.513-1.236l7.386-7.388A8.249 8.249 0 0 1 15.75 0ZM9 8.25a6.733 6.733 0 0 0 .463 2.462.75.75 0 0 1-.168.804l-7.722 7.721a.25.25 0 0 0-.073.177v2.836c0 .138.112.25.25.25h1.5a.25.25 0 0 0 .25-.25v-1c0-.966.784-1.75 1.75-1.75H7.5v-1c0-.966.784-1.75 1.75-1.75h1.086a.25.25 0 0 0 .177-.073l1.971-1.972a.75.75 0 0 1 .804-.168A6.75 6.75 0 1 0 9 8.25Z"/></g></symbol>
 <symbol id="gh-maximize" viewBox="0 0 16 16" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/screen-full-16.svg"><g fill="currentColor"><path d="M1.75 10a.75.75 0 0 1 .75.75v2.5c0 .138.112.25.25.25h2.5a.75.75 0 0 1 0 1.5h-2.5A1.75 1.75 0 0 1 1 13.25v-2.5a.75.75 0 0 1 .75-.75Zm12.5 0a.75.75 0 0 1 .75.75v2.5A1.75 1.75 0 0 1 13.25 15h-2.5a.75.75 0 0 1 0-1.5h2.5a.25.25 0 0 0 .25-.25v-2.5a.75.75 0 0 1 .75-.75ZM2.75 2.5a.25.25 0 0 0-.25.25v2.5a.75.75 0 0 1-1.5 0v-2.5C1 1.784 1.784 1 2.75 1h2.5a.75.75 0 0 1 0 1.5ZM10 1.75a.75.75 0 0 1 .75-.75h2.5c.966 0 1.75.784 1.75 1.75v2.5a.75.75 0 0 1-1.5 0v-2.5a.25.25 0 0 0-.25-.25h-2.5a.75.75 0 0 1-.75-.75Z"/></g></symbol>
 <symbol id="gh-menu" viewBox="0 0 16 16" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/three-bars-16.svg"><g fill="currentColor"><path d="M1 2.75A.75.75 0 0 1 1.75 2h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 2.75Zm0 5A.75.75 0 0 1 1.75 7h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 7.75ZM1.75 12h12.5a.75.75 0 0 1 0 1.5H1.75a.75.75 0 0 1 0-1.5Z"/></g></symbol>
+<symbol id="gh-merge" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/git-merge-24.svg"><g fill="currentColor"><path d="M15 13.25a3.25 3.25 0 1 1 6.5 0 3.25 3.25 0 0 1-6.5 0Zm-12.5 6a3.25 3.25 0 1 1 6.5 0 3.25 3.25 0 0 1-6.5 0Zm0-14.5a3.25 3.25 0 1 1 6.5 0 3.25 3.25 0 0 1-6.5 0ZM5.75 6.5a1.75 1.75 0 1 0-.001-3.501A1.75 1.75 0 0 0 5.75 6.5Zm0 14.5a1.75 1.75 0 1 0-.001-3.501A1.75 1.75 0 0 0 5.75 21Zm12.5-6a1.75 1.75 0 1 0-.001-3.501A1.75 1.75 0 0 0 18.25 15Z"/><path d="M6.5 7.25c0 2.9 2.35 5.25 5.25 5.25h4.5V14h-4.5A6.75 6.75 0 0 1 5 7.25Z"/><path d="M5.75 16.75A.75.75 0 0 1 5 16V8a.75.75 0 0 1 1.5 0v8a.75.75 0 0 1-.75.75Z"/></g></symbol>
+<symbol id="gh-metrics" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/meter-24.svg"><g fill="currentColor"><path d="M12 2.5a9.5 9.5 0 1 0 9.5 9.5c0-1.406-.305-2.74-.852-3.939a.75.75 0 0 1 1.364-.622C22.648 8.829 23 10.374 23 12c0 6.075-4.925 11-11 11S1 18.075 1 12 5.925 1 12 1c1.626 0 3.17.353 4.561.988a.75.75 0 1 1-.622 1.364A9.463 9.463 0 0 0 12 2.5Zm9.03.47a.75.75 0 0 1 0 1.06l-6.445 6.446a3 3 0 1 1-1.06-1.06L19.97 2.97a.75.75 0 0 1 1.06 0ZM12 10.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></g></symbol>
 <symbol id="gh-minimize" viewBox="0 0 16 16" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/screen-normal-16.svg"><g fill="currentColor"><path d="M10.75 1a.75.75 0 0 1 .75.75v2.5c0 .138.112.25.25.25h2.5a.75.75 0 0 1 0 1.5h-2.5A1.75 1.75 0 0 1 10 4.25v-2.5a.75.75 0 0 1 .75-.75Zm-5.5 0a.75.75 0 0 1 .75.75v2.5A1.75 1.75 0 0 1 4.25 6h-2.5a.75.75 0 0 1 0-1.5h2.5a.25.25 0 0 0 .25-.25v-2.5A.75.75 0 0 1 5.25 1ZM1 10.75a.75.75 0 0 1 .75-.75h2.5c.966 0 1.75.784 1.75 1.75v2.5a.75.75 0 0 1-1.5 0v-2.5a.25.25 0 0 0-.25-.25h-2.5a.75.75 0 0 1-.75-.75Zm9 1c0-.966.784-1.75 1.75-1.75h2.5a.75.75 0 0 1 0 1.5h-2.5a.25.25 0 0 0-.25.25v2.5a.75.75 0 0 1-1.5 0Z"/></g></symbol>
 <symbol id="gh-moon" viewBox="0 0 16 16" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/moon-16.svg"><g fill="currentColor"><path d="M9.598 1.591a.749.749 0 0 1 .785-.175 7.001 7.001 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786Zm1.616 1.945a7 7 0 0 1-7.678 7.678 5.499 5.499 0 1 0 7.678-7.678Z"/></g></symbol>
 <symbol id="gh-next" viewBox="0 0 16 16" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/chevron-right-16.svg"><g fill="currentColor"><path d="M6.22 3.22a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042L9.94 8 6.22 4.28a.75.75 0 0 1 0-1.06Z"/></g></symbol>
+<symbol id="gh-package" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/package-24.svg"><g fill="currentColor"><path d="M12.876.64V.639l8.25 4.763c.541.313.875.89.875 1.515v9.525a1.75 1.75 0 0 1-.875 1.516l-8.25 4.762a1.748 1.748 0 0 1-1.75 0l-8.25-4.763a1.75 1.75 0 0 1-.875-1.515V6.917c0-.625.334-1.202.875-1.515L11.126.64a1.748 1.748 0 0 1 1.75 0Zm-1 1.298L4.251 6.34l7.75 4.474 7.75-4.474-7.625-4.402a.248.248 0 0 0-.25 0Zm.875 19.123 7.625-4.402a.25.25 0 0 0 .125-.216V7.639l-7.75 4.474ZM3.501 7.64v8.803c0 .09.048.172.125.216l7.625 4.402v-8.947Z"/></g></symbol>
+<symbol id="gh-policy" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/shield-lock-24.svg"><g fill="currentColor"><path d="M11.46 1.137a1.748 1.748 0 0 1 1.08 0l8.25 2.675A1.75 1.75 0 0 1 22 5.476V10.5c0 6.19-3.77 10.705-9.401 12.83a1.704 1.704 0 0 1-1.198 0C5.771 21.204 2 16.69 2 10.5V5.476c0-.76.49-1.43 1.21-1.664Zm.617 1.426a.253.253 0 0 0-.154 0L3.673 5.24a.25.25 0 0 0-.173.237V10.5c0 5.461 3.28 9.483 8.43 11.426a.199.199 0 0 0 .14 0c5.15-1.943 8.43-5.965 8.43-11.426V5.476a.25.25 0 0 0-.173-.237ZM13 12.232V15a1 1 0 0 1-2 0v-2.768a2 2 0 1 1 2 0Z"/></g></symbol>
+<symbol id="gh-pr" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/git-pull-request-24.svg"><g fill="currentColor"><path d="M16 19.25a3.25 3.25 0 1 1 6.5 0 3.25 3.25 0 0 1-6.5 0Zm-14.5 0a3.25 3.25 0 1 1 6.5 0 3.25 3.25 0 0 1-6.5 0Zm0-14.5a3.25 3.25 0 1 1 6.5 0 3.25 3.25 0 0 1-6.5 0ZM4.75 3a1.75 1.75 0 1 0 .001 3.501A1.75 1.75 0 0 0 4.75 3Zm0 14.5a1.75 1.75 0 1 0 .001 3.501A1.75 1.75 0 0 0 4.75 17.5Zm14.5 0a1.75 1.75 0 1 0 .001 3.501 1.75 1.75 0 0 0-.001-3.501Z"/><path d="M13.405 1.72a.75.75 0 0 1 0 1.06L12.185 4h4.065A3.75 3.75 0 0 1 20 7.75v8.75a.75.75 0 0 1-1.5 0V7.75a2.25 2.25 0 0 0-2.25-2.25h-4.064l1.22 1.22a.75.75 0 0 1-1.061 1.06l-2.5-2.5a.75.75 0 0 1 0-1.06l2.5-2.5a.75.75 0 0 1 1.06 0ZM4.75 7.25A.75.75 0 0 1 5.5 8v8A.75.75 0 0 1 4 16V8a.75.75 0 0 1 .75-.75Z"/></g></symbol>
 <symbol id="gh-prev" viewBox="0 0 16 16" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/chevron-left-16.svg"><g fill="currentColor"><path d="M9.78 12.78a.75.75 0 0 1-1.06 0L4.47 8.53a.75.75 0 0 1 0-1.06l4.25-4.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042L6.06 8l3.72 3.72a.75.75 0 0 1 0 1.06Z"/></g></symbol>
 <symbol id="gh-repo" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/repo-24.svg"><g fill="currentColor"><path d="M3 2.75A2.75 2.75 0 0 1 5.75 0h14.5a.75.75 0 0 1 .75.75v20.5a.75.75 0 0 1-.75.75h-6a.75.75 0 0 1 0-1.5h5.25v-4H6A1.5 1.5 0 0 0 4.5 18v.75c0 .716.43 1.334 1.05 1.605a.75.75 0 0 1-.6 1.374A3.251 3.251 0 0 1 3 18.75ZM19.5 1.5H5.75c-.69 0-1.25.56-1.25 1.25v12.651A2.989 2.989 0 0 1 6 15h13.5Z"/><path d="M7 18.25a.25.25 0 0 1 .25-.25h5a.25.25 0 0 1 .25.25v5.01a.25.25 0 0 1-.397.201l-2.206-1.604a.25.25 0 0 0-.294 0L7.397 23.46a.25.25 0 0 1-.397-.2v-5.01Z"/></g></symbol>
+<symbol id="gh-review" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/code-review-24.svg"><g fill="currentColor"><path d="M10.3 6.74a.75.75 0 0 1-.04 1.06l-2.908 2.7 2.908 2.7a.75.75 0 1 1-1.02 1.1l-3.5-3.25a.75.75 0 0 1 0-1.1l3.5-3.25a.75.75 0 0 1 1.06.04Zm3.44 1.06a.75.75 0 1 1 1.02-1.1l3.5 3.25a.75.75 0 0 1 0 1.1l-3.5 3.25a.75.75 0 1 1-1.02-1.1l2.908-2.7-2.908-2.7Z"/><path d="M1.5 4.25c0-.966.784-1.75 1.75-1.75h17.5c.966 0 1.75.784 1.75 1.75v12.5a1.75 1.75 0 0 1-1.75 1.75h-9.69l-3.573 3.573A1.458 1.458 0 0 1 5 21.043V18.5H3.25a1.75 1.75 0 0 1-1.75-1.75ZM3.25 4a.25.25 0 0 0-.25.25v12.5c0 .138.112.25.25.25h2.5a.75.75 0 0 1 .75.75v3.19l3.72-3.72a.749.749 0 0 1 .53-.22h10a.25.25 0 0 0 .25-.25V4.25a.25.25 0 0 0-.25-.25Z"/></g></symbol>
 <symbol id="gh-runner" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/server-24.svg"><g fill="currentColor"><path d="M10.75 6.5a.75.75 0 0 0 0 1.5h6.5a.75.75 0 0 0 0-1.5h-6.5ZM6 7.25a.75.75 0 0 1 .75-.75h.5a.75.75 0 0 1 0 1.5h-.5A.75.75 0 0 1 6 7.25Zm4 9a.75.75 0 0 1 .75-.75h6.5a.75.75 0 0 1 0 1.5h-6.5a.75.75 0 0 1-.75-.75Zm-3.25-.75a.75.75 0 0 0 0 1.5h.5a.75.75 0 0 0 0-1.5h-.5Z"/><path d="M3.25 2h17.5c.966 0 1.75.784 1.75 1.75v7c0 .372-.116.716-.314 1 .198.284.314.628.314 1v7a1.75 1.75 0 0 1-1.75 1.75H3.25a1.75 1.75 0 0 1-1.75-1.75v-7c0-.358.109-.707.314-1a1.741 1.741 0 0 1-.314-1v-7C1.5 2.784 2.284 2 3.25 2Zm0 10.5a.25.25 0 0 0-.25.25v7c0 .138.112.25.25.25h17.5a.25.25 0 0 0 .25-.25v-7a.25.25 0 0 0-.25-.25Zm0-1.5h17.5a.25.25 0 0 0 .25-.25v-7a.25.25 0 0 0-.25-.25H3.25a.25.25 0 0 0-.25.25v7c0 .138.112.25.25.25Z"/></g></symbol>
 <symbol id="gh-shield" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/shield-check-24.svg"><g fill="currentColor"><path d="M16.53 9.78a.75.75 0 0 0-1.06-1.06L11 13.19l-1.97-1.97a.75.75 0 0 0-1.06 1.06l2.5 2.5a.75.75 0 0 0 1.06 0l5-5Z"/><path d="m12.54.637 8.25 2.675A1.75 1.75 0 0 1 22 4.976V10c0 6.19-3.771 10.704-9.401 12.83a1.704 1.704 0 0 1-1.198 0C5.77 20.705 2 16.19 2 10V4.976c0-.758.489-1.43 1.21-1.664L11.46.637a1.748 1.748 0 0 1 1.08 0Zm-.617 1.426-8.25 2.676a.249.249 0 0 0-.173.237V10c0 5.46 3.28 9.483 8.43 11.426a.199.199 0 0 0 .14 0C17.22 19.483 20.5 15.461 20.5 10V4.976a.25.25 0 0 0-.173-.237l-8.25-2.676a.253.253 0 0 0-.154 0Z"/></g></symbol>
 <symbol id="gh-sun" viewBox="0 0 16 16" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/sun-16.svg"><g fill="currentColor"><path d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Zm5.657-8.157a.75.75 0 0 1 0 1.061l-1.061 1.06a.749.749 0 0 1-1.275-.326.749.749 0 0 1 .215-.734l1.06-1.06a.75.75 0 0 1 1.06 0Zm-9.193 9.193a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.06-1.061a.75.75 0 0 1 1.061 0ZM8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0ZM3 8a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 3 8Zm13 0a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 16 8Zm-8 5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13Zm3.536-1.464a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 0-1.061ZM2.343 2.343a.75.75 0 0 1 1.061 0l1.06 1.061a.751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018l-1.06-1.06a.75.75 0 0 1 0-1.06Z"/></g></symbol>
+<symbol id="gh-team" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/people-24.svg"><g fill="currentColor"><path d="M3.5 8a5.5 5.5 0 1 1 8.596 4.547 9.005 9.005 0 0 1 5.9 8.18.751.751 0 0 1-1.5.045 7.5 7.5 0 0 0-14.993 0 .75.75 0 0 1-1.499-.044 9.005 9.005 0 0 1 5.9-8.181A5.496 5.496 0 0 1 3.5 8ZM9 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm8.29 4c-.148 0-.292.01-.434.03a.75.75 0 1 1-.212-1.484 4.53 4.53 0 0 1 3.38 8.097 6.69 6.69 0 0 1 3.956 6.107.75.75 0 0 1-1.5 0 5.193 5.193 0 0 0-3.696-4.972l-.534-.16v-1.676l.41-.209A3.03 3.03 0 0 0 17.29 8Z"/></g></symbol>
 <symbol id="gh-workflow" viewBox="0 0 24 24" data-src="https://raw.githubusercontent.com/primer/octicons/main/icons/workflow-24.svg"><g fill="currentColor"><path d="M1 3a2 2 0 0 1 2-2h6.5a2 2 0 0 1 2 2v6.5a2 2 0 0 1-2 2H7v4.063C7 16.355 7.644 17 8.438 17H12.5v-2.5a2 2 0 0 1 2-2H21a2 2 0 0 1 2 2V21a2 2 0 0 1-2 2h-6.5a2 2 0 0 1-2-2v-2.5H8.437A2.939 2.939 0 0 1 5.5 15.562V11.5H3a2 2 0 0 1-2-2Zm2-.5a.5.5 0 0 0-.5.5v6.5a.5.5 0 0 0 .5.5h6.5a.5.5 0 0 0 .5-.5V3a.5.5 0 0 0-.5-.5ZM14.5 14a.5.5 0 0 0-.5.5V21a.5.5 0 0 0 .5.5H21a.5.5 0 0 0 .5-.5v-6.5a.5.5 0 0 0-.5-.5Z"/></g></symbol>
 <symbol id="ph" viewBox="0 0 24 24" data-src="placeholder: official icon unavailable"><rect x="2.5" y="2.5" width="19" height="19" rx="4" fill="none" stroke="currentColor" stroke-dasharray="3 2.5"/><path d="M8 12h8" stroke="currentColor"/></symbol>
 </defs></svg>

@@ -5,7 +5,7 @@ description: >-
   stories: 16:9 decks or one-page explainers, offline typography, subtle animation,
   official SVG icons and source-backed claims. Azure Daylight is the default; GitHub
   branding is an opt-in path for GitHub-centric builds, with Primer semantic tokens,
-  Octicons and GitHub-specific architecture boundaries. Use for HTML decks,
+  Octicons and GitHub Well-Architected recommendations. Use for HTML decks,
   slides, briefings, architecture walkthroughs, animated workflows, one-page visuals,
   "GitHub theme", "GitHub branding", "Azure blue light theme", "PowerPoint style",
   "official SVG icons", "resource level architecture", "keep/remove/copy slides" or
@@ -35,6 +35,7 @@ is also active, do not switch palettes or fonts; the template already defines th
 | `assets/deck-template.html` | The design system and engine in one file, plus 13 sample slides (one per pattern). Always start from a copy. |
 | `assets/icon-map.default.json` | Stable icon ids → official icon specs |
 | `assets/github-slides.html` | GitHub build-story starter: sequencing, runner boundaries, deployment rules and sources |
+| `assets/github-runners-slides.html`, `assets/github-governance-slides.html` | GitHub runner-hosting and enterprise-governance story starters |
 | `assets/github-DESIGN.md` | Reusable Primer-led design contract; load for every GitHub story, adapt into project DESIGN.md only when asked |
 | `assets/primer-primitives.json` | Pinned functional-token snapshot and provenance; already embedded with its MIT notice in the template |
 | `scripts/build_icon_sprite.py` | Finds, downloads (once), sanitises and injects **official** icons as a `<symbol>` sprite |
@@ -99,13 +100,18 @@ Explicit GitHub branding/theme or GitHub-centric build stories select
 [GitHub DESIGN.md](assets/github-DESIGN.md).
 An explicit Azure style or supplied reference wins. Do not infer GitHub branding from
 repository hosting or the agent's name. Mixed stories follow the requested lead brand.
+For GitHub architecture or recommendations, also load
+[GitHub Well-Architected](references/GITHUB_WELL_ARCHITECTED.md): review the five pillars
+and explain the relevant decisions, trade-offs and controls rather than adding logos.
 
 ### 2. Establish the truth
 
 1. Read every supplied file, screenshot, transcript and existing deck first; treat them as
    leads, not as sources to quote.
 2. Fetch the current official documentation (docs.github.com for GitHub products;
-   learn.microsoft.com for Azure products). Record each fact
+   learn.microsoft.com for Azure products). Use GitHub Learn's Well-Architected
+   recommendations for design reasoning, not as a substitute for capability checks.
+   Record each fact
    with its status, URL and today's date. Tag Preview only where the page says preview and
    GA only where it says generally available; unlabelled features get no tag.
 3. Research directly for one or two product areas; beyond that, run bounded research
@@ -131,6 +137,8 @@ Copy-Item -LiteralPath "<skill>/assets/deck-template.html" -Destination "<out>/<
    Set root `data-brand="azure"` (default) or `data-brand="github"` for the selected profile.
    For GitHub stories, replace the Azure samples with `assets/github-slides.html` as a
    starter, then rewrite it for the actual request; never just recolor Azure content.
+   Runner and governance starters are also bundled. Use original GitHub cover/section
+   compositions from the design contract; Octicons are the default, not spot artwork.
 2. Replace the sample slides with your storyboard. Copy a sample slide's markup when you
    reuse its pattern; delete samples you do not use; remove every `data-sample` attribute.
 3. Give each slide a unique kebab-case `id`, `data-chapter` and `data-title`; keep
@@ -230,6 +238,7 @@ Load only what the current step needs.
 | [Design system](references/DESIGN_SYSTEM.md) | Colour, type, motion, signature motifs, original visual recipes, anti-generic rules |
 | [GitHub profile](references/GITHUB_BRAND.md) | GitHub brand selection, palette/type, build-story grammar, Octicons vs logos, GitHub evidence |
 | [GitHub DESIGN.md](assets/github-DESIGN.md) | Primer authority, semantic UI roles, React components vs offline adapters, content-first composition |
+| [GitHub Well-Architected](references/GITHUB_WELL_ARCHITECTED.md) | GitHub architecture, five-pillar design reviews, recommendations, trade-offs and evidence boundaries |
 | [Slide patterns](references/SLIDE_PATTERNS.md) | Composing slides: anatomy, pattern choice, skeletons, components, budgets |
 | [Architecture diagrams](references/ARCHITECTURE_DIAGRAMS.md) | Any architecture, network, identity or data-flow slide |
 | [Official icons](references/OFFICIAL_ICONS.md) | Finding, building and using icons; name gotchas; missing icons |
