@@ -34,6 +34,14 @@ represent a non-Microsoft product. Entra icons must not be used in marketing
 communications. Fluent and Octicons are MIT-licensed UI glyphs and may follow the theme
 colour.
 
+Octicons concept glyphs are not GitHub product logo lockups, and their MIT license
+does not grant trademark rights. The builder embeds `assets/octicons-LICENSE.txt`
+inside sprites containing Octicons, including when retained during reinjection.
+For GitHub stories prefer `gh-repo`, `gh-pr`, `gh-workflow`, `gh-runner`, `gh-check`,
+`gh-lock` and other `gh-*` concepts; see
+[GitHub profile](GITHUB_BRAND.md#4-icons-logos-and-permitted-use) for logo/legal guidance.
+The legacy `gh` mark must not be used as this project's identity.
+
 ## 2. Building the sprite
 
 All commands run from anywhere; `<skill>` is the folder containing `SKILL.md`.

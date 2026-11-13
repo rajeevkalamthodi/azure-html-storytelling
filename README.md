@@ -8,6 +8,10 @@ every claim backed by official documentation.**
 presentation and the agent researches, storyboards, builds, checks and delivers one
 offline `.html` deck. You don't need to write a style prompt.
 
+**GitHub-centric builds now have an opt-in path:** Primer semantic light/dark styles,
+Octicons and GitHub-specific architecture/storytelling guidance.
+Azure Daylight remains the default.
+
 ![Title slide of the sample deck](docs/images/preview-title.png)
 
 ## Why use it
@@ -46,13 +50,13 @@ Choose **one** method. If you install the same skill twice, the agent sees two c
 ### GitHub Copilot CLI (plugin)
 
 ```text
-copilot plugin install rajeevkalamthodi/azure-html-storytelling
+copilot plugin install VeVarunSharma/azure-html-storytelling
 ```
 
 ### Claude Code (plugin)
 
 ```text
-/plugin marketplace add rajeevkalamthodi/azure-html-storytelling
+/plugin marketplace add VeVarunSharma/azure-html-storytelling
 /plugin install html-storytelling@azure-html-storytelling
 ```
 
@@ -65,12 +69,12 @@ copilot plugin install rajeevkalamthodi/azure-html-storytelling
 | One repository, shared with its contributors | `.github/skills/html-storytelling/` |
 
 ```powershell
-git clone https://github.com/rajeevkalamthodi/azure-html-storytelling.git
+git clone https://github.com/VeVarunSharma/azure-html-storytelling.git
 Copy-Item -Recurse -Force azure-html-storytelling/skills/html-storytelling "$HOME/.copilot/skills/"
 ```
 
 ```bash
-git clone https://github.com/rajeevkalamthodi/azure-html-storytelling.git
+git clone https://github.com/VeVarunSharma/azure-html-storytelling.git
 mkdir -p ~/.copilot/skills && cp -R azure-html-storytelling/skills/html-storytelling ~/.copilot/skills/
 ```
 
@@ -110,6 +114,35 @@ The agent saves the `.html` file and returns a link to it with a one-line QA sum
 | 6. Gates | Run the static and real-browser checks, then review the contact sheets | `scripts/check_deck.py`, `scripts/render_check.py` |
 | 7. Deliver | Save one offline `.html` at the requested path | |
 
+## GitHub branding and build stories
+
+Ask: **"Create a GitHub-themed HTML story about our build pipeline, with architecture
+diagrams and official GitHub sources."** The same installed skill selects the GitHub
+profile; no second plugin is needed. It covers repository/workflow configuration,
+runner hosting, deployment environment rules and actual application boundaries.
+
+Open [`examples/github-build-story.html`](examples/github-build-story.html) for a
+four-slide worked example. For direct template use, set `data-brand="github"` on the
+root HTML element and adapt `assets/github-slides.html`. `?brand=github` previews the
+look of any deck; it does not convert its content. The existing theme toggle or
+`?theme=dark` switches light/dark independently.
+
+**Primer is the design authority:** [Primer React](https://primer.style/product/getting-started/react/)
+for supported React interactions, [Primer Primitives](https://github.com/primer/primitives)
+for semantic tokens, and [Octicons](https://primer.style/octicons/) for interface icons.
+The [Brand Toolkit](https://brand.github.com/) governs brand expression and logo use.
+Project CSS only composes the README-driven page shell and content patterns Primer
+does not provide.
+
+Offline decks retain native HTML navigation adapters, not a React runtime. A pinned
+Primer token snapshot and license are embedded in each file; system fonts work without
+downloads. A reusable [GitHub DESIGN.md](skills/html-storytelling/assets/github-DESIGN.md),
+informed by the Constellation example, is bundled for agents and project reuse.
+Licensed Octicons represent concepts, not product logo lockups.
+Logos/mascots are not bundled, and the independent theme does not imply endorsement.
+Full selection, diagram, evidence and legal rules:
+[GitHub profile](skills/html-storytelling/references/GITHUB_BRAND.md).
+
 ## The Azure Daylight design system
 
 | Aspect | Choice |
@@ -132,6 +165,7 @@ skills/html-storytelling/       The skill (copy this folder to install it manual
   scripts/                      Icon builder, static gate, render gate
   references/                   Design, patterns, architecture, icons, evidence, modes, QA
 examples/sample-deck.html       The template built with official icons
+examples/github-build-story.html GitHub-branded build and architecture story
 docs/images/                    README screenshots
 tools/                          Repository validation and example rebuild
 ```
@@ -155,9 +189,17 @@ screenshots contain official icons for documentation purposes.
 ## Contributing
 
 1. Edit files under `skills/html-storytelling/`.
-2. If you changed the template or the icon map, run `python tools/build_example.py`.
+2. If you changed the template, GitHub starter or icon map, run `python tools/build_example.py` (rebuilds both examples).
 3. Run `python tools/validate_skill.py` (CI runs it too), then run
    `python skills/html-storytelling/scripts/render_check.py examples/sample-deck.html --theme both --pdf`.
+   Also render `examples/github-build-story.html` with `--theme both --pdf` when changing
+   shared styles or the GitHub profile.
+   `python tools/check_brand_profiles.py` checks brand precedence, semantic control
+   states, focus, fullscreen, contrast, shared-pattern layout, offline page mode and licenses.
+   `python tools/sync_primer_tokens.py --check` verifies the embedded token snapshot.
+   To refresh from the pinned source archive, use `npm pack @primer/primitives@11.10.0 --ignore-scripts`
+   and `python tools/sync_primer_tokens.py --archive <downloaded.tgz>`, then rebuild
+   both examples. The updater verifies archive integrity and includes the MIT notice.
 4. Add an acceptance case for any new behaviour to `references/ACCEPTANCE_CASES.md`. Then
    bump the version in `plugin.json`, `.claude-plugin/plugin.json`,
    `.claude-plugin/marketplace.json` and `CHANGELOG.md`.
