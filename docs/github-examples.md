@@ -1,5 +1,7 @@
 # GitHub architecture stories
 
+**GitHub story path (opt-in)** | [Azure story path and original screenshots](azure-examples.md) | [Both paths](../README.md#choose-your-story-path)
+
 Three generic, seven-slide examples show the opt-in GitHub profile: expressive
 original covers, official Octicons, Primer semantic tokens and architecture decisions
 grounded in GitHub Well-Architected. These are rendered HTML stories, not GitHub product

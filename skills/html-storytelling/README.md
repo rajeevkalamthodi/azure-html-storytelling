@@ -16,6 +16,12 @@ See [GitHub profile](references/GITHUB_BRAND.md) for the full contract.
 
 ## See both profiles
 
+Choose the [Azure story gallery](https://github.com/VeVarunSharma/azure-html-storytelling/blob/main/docs/azure-examples.md)
+for the four original Azure screenshots, or the
+[GitHub story gallery](https://github.com/VeVarunSharma/azure-html-storytelling/blob/main/docs/github-examples.md)
+for delivery, runner and governance examples. They are separate story paths with a
+shared offline engine.
+
 | Example | What it shows |
 |---------|---------------|
 | [Azure Daylight sample](https://github.com/VeVarunSharma/azure-html-storytelling/blob/main/examples/sample-deck.html) | 13 slide patterns, an animated workflow and a private Azure architecture on slide 8. |

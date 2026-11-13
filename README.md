@@ -11,9 +11,15 @@ offline `.html` deck. You don't need to write a style prompt.
 semantic styles, Octicons and GitHub-specific build stories. Both profiles support
 light and dark mode; changing the theme does not change the brand.
 
+## Choose your story path
+
+Separate content, icons and architecture guidance; shared navigation, offline export
+and quality checks. Both sets of examples are available side by side.
+
 | Azure Daylight (default) | GitHub / Primer (opt-in) |
 |-------------------------|-------------------------|
-| [![Azure title slide introducing governed AI agents](docs/images/preview-title.png)](examples/sample-deck.html) | [![GitHub delivery cover with commit, pull request and deployment Octicons on an original square-based illustration](docs/images/preview-github-story.png)](examples/github-build-story.html) |
+| **[Explore the Azure story path](docs/azure-examples.md)** | **[Explore the GitHub story path](docs/github-examples.md)** |
+| [![Azure title slide introducing governed AI agents](docs/images/preview-title.png)](docs/azure-examples.md) | [![GitHub delivery cover with commit, pull request and deployment Octicons on an original square-based illustration](docs/images/preview-github-story.png)](docs/github-examples.md) |
 | [Azure sample: 13 slides](examples/sample-deck.html) | [GitHub delivery story: 7 slides](examples/github-build-story.html) |
 
 **Try either example:** GitHub shows the HTML source. Select **Download raw file**,
@@ -44,6 +50,24 @@ offline. Keys: ←/→ to move between slides, Home/End, M for the slide menu, F
 
 These are browser renders of the generic repository examples, not GitHub product UI
 or customer presentations.
+
+### Azure Daylight
+
+The original Azure screenshots are retained below, alongside the GitHub examples.
+The [Azure gallery](docs/azure-examples.md) includes all four original captures at full
+size: title, slide patterns, architecture and light/dark comparison.
+
+The [Azure sample](examples/sample-deck.html) keeps all 13 slide patterns, including
+the title visual, step-by-step workflow and resource-level architecture.
+
+![Six Azure Daylight slide patterns from the Azure sample deck](docs/images/preview-patterns.png)
+
+**Architecture, slide 8:** a private AI agent workload with hub-and-spoke networking
+and Private Link. Open `sample-deck.html#reference-architecture` after downloading.
+
+![Azure reference architecture with hub and spoke VNets, private endpoints and Microsoft Foundry services](docs/images/preview-architecture.png)
+
+![Azure overview slide split between light and dark themes, showing five steps from landing zone to operations](docs/images/preview-themes.png)
 
 ### GitHub stories and architecture
 
@@ -77,20 +101,6 @@ screenshots, deep links, source guidance and the icon vocabulary.
 the light preview above. The theme toggle works independently of the brand.
 
 ![GitHub delivery cover in dark mode, with commit, pull request and deployment glyphs and a green text-visual divider](docs/images/preview-github-dark.png)
-
-### Azure Daylight
-
-The [Azure sample](examples/sample-deck.html) keeps all 13 slide patterns, including
-the title visual, step-by-step workflow and resource-level architecture.
-
-![Six Azure Daylight slide patterns from the Azure sample deck](docs/images/preview-patterns.png)
-
-**Architecture, slide 8:** a private AI agent workload with hub-and-spoke networking
-and Private Link. Open `sample-deck.html#reference-architecture` after downloading.
-
-![Azure reference architecture with hub and spoke VNets, private endpoints and Microsoft Foundry services](docs/images/preview-architecture.png)
-
-![Azure overview slide split between light and dark themes, showing five steps from landing zone to operations](docs/images/preview-themes.png)
 
 ## Install
 
@@ -243,6 +253,7 @@ examples/github-build-story.html GitHub-branded build and architecture story
 examples/github-runners-story.html Hosted/self-hosted runner architecture story
 examples/github-governance-story.html Enterprise ownership, policy and audit story
 docs/github-examples.md          Detailed GitHub architecture gallery and source guide
+docs/azure-examples.md           Original Azure screenshots and example walkthrough
 docs/images/                    Azure and GitHub story/architecture screenshots
 tools/                          Repository validation and example rebuild
 ```
