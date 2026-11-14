@@ -1,7 +1,8 @@
 # Design System — "Azure Daylight"
 
-The visual contract for every deck. It is implemented in `assets/deck-template.html`;
-this file explains the intent so slides stay on-system when you compose new ones.
+The visual contract for default Azure Daylight decks, implemented in
+`assets/deck-template.html`. This file explains the intent so slides stay on-system
+when you compose new ones.
 **Change tokens, never hard-code colours or fonts inside a slide.**
 
 This is the **default Azure profile**. Explicit GitHub branding selects

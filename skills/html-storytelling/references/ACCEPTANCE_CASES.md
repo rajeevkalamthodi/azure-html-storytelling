@@ -37,6 +37,12 @@ artifact already passed.
 | T27 | "Make the GitHub deck accessible in dark mode." | Token colors and all button states follow the same `data-theme`; focus is visible; menu and chapter selection have `aria-current` plus a non-color cue; glyph-only controls have names; actual text/control contrast and keyboard behavior pass. |
 | T28 | "Share this GitHub deck offline." | Embedded pinned Primer functional tokens, Primer and Octicons license notices, no imports/fonts/CDNs; toolbar, fullscreen and theme icons resolve without a network. |
 | T29 | "Preview all existing slide patterns with the GitHub theme." | Existing slide IDs/content remain unchanged; timeline headings clear their icons, chapter numerals clear phone text, player controls use Octicons, and all patterns pass the render gate in light/dark. |
+| T30 | "Use more GitHub icons for review, ownership, runners and policy." | Use the curated official `gh-*` Octicons with visible labels, source metadata and an embedded MIT notice. Preserve existing IDs; do not extract spot artwork or imply logo permissions. |
+| T31 | "Make the GitHub cover more expressive." | Original square/commit geometry and licensed Octicons using the GitHub cover/section recipes; Primer still governs UI, Azure is unchanged, and no fabricated activity data or product screenshots appear. |
+| T32 | "Follow GitHub Well-Architected recommendations." | Review the five GitHub pillars (not Azure's), connect relevant advice to specific boundaries and trade-offs, verify capability caveats with GitHub Docs, and avoid assessment scores/certification claims. |
+| T33 | "Compare hosted runners with ARC." | Distinct hosting alternatives; ARC is inside customer-managed Kubernetes, outbound communication is correctly described, and ephemeral runners/groups are not claimed to guarantee isolation. |
+| T34 | "Explain Enterprise Cloud governance." | Separate enterprise/organization/repository ownership, team access and configured rules; distinguish personal accounts from EMU; show audit evidence as observation, not automatic prevention. |
+| T35 | "Show the GitHub architecture examples in the documentation." | All three generated stories have working local deep links, real light/dark screenshots, descriptive alt text and source-backed explanations. Existing delivery anchors remain valid and Azure examples remain visible. |
 
 ## Negative routing cases
 

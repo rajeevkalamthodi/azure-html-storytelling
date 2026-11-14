@@ -121,12 +121,43 @@ operation, descriptive accessible names and menu dismissal. Tables remain semant
 overflowing tables use one intentional horizontal scroll region. Images preserve
 aspect ratio. External resource links use an external-link Octicon where space allows.
 
+## Presentation expression
+
+The [Brand Toolkit](https://brand.github.com/graphic-elements/iconography) makes
+Octicons the default, with separate large-format spot artwork. Expand the semantic
+Octicon vocabulary before adding decoration. Do not extract icons from toolkit
+screenshots or bundle spot artwork, mascots or lockups without verified permission.
+
+Use `.slide.title.gh-cover` with the existing `.title-grid`, `.title-copy` and
+`.title-art` for expressive covers. An original `.gh-art` SVG combines square-based
+geometry, `.route` paths, `.node` commit circles and official Octicons in `.tile`
+surfaces. `.square.accent` and `.tile.accent` use Primer roles. These are original
+illustrations, not measured contribution data or imitations of a product screen.
+
+Keep the metaphor specific: a branch/review path for delivery, separate execution
+lanes for runners, and a policy/ownership lattice for governance. Put explanatory
+copy outside decorative SVGs; use `aria-hidden="true"` on decorative art.
+
+Use `.gh-section` for the text side of a section or longer-deck chapter composition;
+pair it with a relevant icon grouping instead of a generic orbit. Short decks still
+skip standalone chapter openers. `.gh-pillars` holds plain-language framework labels,
+not achievement badges or scores.
+
+Follow the Toolkit's [layouts](https://brand.github.com/graphic-elements/layouts)
+and [technical diagram guidance](https://brand.github.com/graphic-elements/diagrams):
+neutral text surfaces, a disciplined grid and restrained green framing. Keep square
+patterns and expressive art on covers/sections, not behind technical labels or
+connectors. Do not use decorative gradients or color as the only meaning.
+
 ## Architecture and evidence
 
-Custom SVG is for architecture geometry and connectors, not hand-drawn interface
-icons or product logos. Draw the actual organization, repository, workflow, runner,
+Custom SVG is for original presentation geometry and architecture connectors, not
+hand-drawn interface icons or product logos. Draw the actual organization, repository, workflow, runner,
 environment and runtime boundaries. Label proposed configurations. Cite live GitHub
 Docs for capabilities and keep plan, visibility and permission caveats with the claim.
+Use [GitHub Well-Architected](../references/GITHUB_WELL_ARCHITECTED.md) for architectural
+reasoning: name the relevant pillar, recommendation and trade-off. This does not
+change Primer's visual authority or establish certification.
 
 ## Quality and reuse
 

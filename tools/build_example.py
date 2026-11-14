@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild the Azure and GitHub examples from the shared template with official icons.
+"""Rebuild the Azure and GitHub stories from the shared template with official icons.
 
 Run after changing the template, GitHub slide starter or default icon map.
 The first run downloads the official icon packs (cached afterwards).
@@ -15,7 +15,28 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skills" / "html-storytelling"
-OUT = ROOT / "examples" / "sample-deck.html"
+OUT = ROOT / "examples"
+GITHUB_EXAMPLES = {
+    "github-build-story.html": {
+        "slides": "github-slides.html", "title": "GitHub delivery story",
+        "heading": "Delivery story", "icon": "gh-repo",
+        "description": "GitHub delivery architecture, review and deployment trust.",
+        "architecture": "github-architecture",
+    },
+    "github-runners-story.html": {
+        "slides": "github-runners-slides.html", "title": "GitHub runner-hosting story",
+        "heading": "Runner hosting", "icon": "gh-runner",
+        "description": "GitHub-hosted and self-hosted runner architectures and operating trade-offs.",
+        "architecture": "self-hosted-runner-architecture",
+    },
+    "github-governance-story.html": {
+        "slides": "github-governance-slides.html", "title": "GitHub enterprise-governance story",
+        "heading": "Enterprise governance", "icon": "gh-org",
+        "description": "GitHub Enterprise Cloud ownership, identity, policy and audit architecture.",
+        "architecture": "governance-architecture",
+    },
+}
+EXAMPLES = ("sample-deck.html", *GITHUB_EXAMPLES)
 
 TITLE = ("<title>Contoso · Governed AI agents on Azure | Briefing</title>",
          "<title>Sample deck · html-storytelling (Azure Daylight)</title>")
@@ -23,31 +44,33 @@ DESCRIPTION = ('content="Replace with one sentence describing this deck for its 
                'content="Sample deck showing every slide pattern of the html-storytelling skill, built with official Microsoft icons."')
 
 
-def example_html(brand: str) -> str:
+def example_html(name: str) -> str:
+    if name not in EXAMPLES:
+        raise ValueError(f"Unknown example: {name}")
     html = (SKILL / "assets" / "deck-template.html").read_text(encoding="utf-8")
     for old, new in (TITLE, DESCRIPTION):
         if old not in html:
             raise ValueError(f"Template text not found, update tools/build_example.py: {old}")
         html = html.replace(old, new)
-    if brand == "github":
+    if name in GITHUB_EXAMPLES:
+        story = GITHUB_EXAMPLES[name]
         html = html.replace('data-brand="azure"', 'data-brand="github"', 1)
-        html = re.sub(r"<title>.*?</title>", "<title>GitHub build story · html-storytelling</title>", html, count=1)
-        html = html.replace(DESCRIPTION[1], 'content="GitHub-themed build storytelling and architecture example. Sources verified 8 November 2026."')
+        html = re.sub(r"<title>.*?</title>", f"<title>{story['title']} · html-storytelling</title>", html, count=1)
+        html = html.replace(DESCRIPTION[1], f'content="{story["description"]} Sources verified 13 November 2026."')
         html = html.replace('<div class="brand"><svg aria-hidden="true"><use href="#az-foundry"/></svg>Contoso briefing <small>· Governed AI agents on Azure</small></div>',
-                            '<div class="brand"><svg aria-hidden="true"><use href="#gh-repo"/></svg>Build story <small>· GitHub architecture example</small></div>', 1)
+                            f'<div class="brand"><svg aria-hidden="true"><use href="#{story["icon"]}"/></svg>{story["heading"]} <small>· GitHub architecture example</small></div>', 1)
         start, end = "<!-- SLIDES:START -->", "<!-- SLIDES:END -->"
         before, rest = html.split(start, 1)
         _, after = rest.split(end, 1)
-        slides = (SKILL / "assets" / "github-slides.html").read_text(encoding="utf-8")
+        slides = (SKILL / "assets" / story["slides"]).read_text(encoding="utf-8")
         html = before + start + "\n" + slides + "\n" + end + after
-    elif brand != "azure":
-        raise ValueError(f"Unknown brand: {brand}")
     return html
 
 
 def main() -> int:
-    for brand, out in (("azure", OUT), ("github", OUT.with_name("github-build-story.html"))):
-        html = example_html(brand)
+    for name in EXAMPLES:
+        out = OUT / name
+        html = example_html(name)
         out.parent.mkdir(parents=True, exist_ok=True)
         with open(out, "w", encoding="utf-8", newline="\n") as f:
             f.write(html)

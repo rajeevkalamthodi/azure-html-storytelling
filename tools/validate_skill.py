@@ -5,7 +5,7 @@
    and stays within 500 lines.
 2. Every relative Markdown link and #anchor resolves.
 3. Every Python script compiles and every JSON file parses; plugin manifests agree.
-4. Both examples match their current sources and pass the static gate.
+4. All examples match their current sources and pass the static gate.
 5. Primer snapshot/provenance, embedded license, functional roles and DESIGN.md agree.
 
 Usage: python tools/validate_skill.py
@@ -20,7 +20,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
-EXAMPLE = ROOT / "examples" / "sample-deck.html"
 problems: list[str] = []
 
 
@@ -148,39 +147,26 @@ def check_manifests() -> None:
         ok(f"plugin manifests agree: {seen.pop()}")
 
 
-def variable_parts_removed(html: str) -> str:
-    html = re.sub(r"<!-- ICON-SPRITE:START -->.*?<!-- ICON-SPRITE:END -->", "", html, flags=re.S)
-    html = re.sub(r"<title>.*?</title>", "", html, flags=re.S)
-    return re.sub(r'<meta name="description"[^>]*>', "", html)
+def sprite_removed(html: str) -> str:
+    return re.sub(r"<!-- ICON-SPRITE:START -->.*?<!-- ICON-SPRITE:END -->", "", html, flags=re.S)
 
 
 def check_example() -> None:
-    template = SKILLS / "html-storytelling" / "assets" / "deck-template.html"
-    if not EXAMPLE.exists():
-        err("examples/sample-deck.html missing: run python tools/build_example.py")
-        return
-    if variable_parts_removed(read(template)) != variable_parts_removed(read(EXAMPLE)):
-        err("examples/sample-deck.html is out of date with the template: run python tools/build_example.py")
+    from build_example import EXAMPLES, example_html
     checker = SKILLS / "html-storytelling" / "scripts" / "check_deck.py"
-    res = subprocess.run([sys.executable, str(checker), str(EXAMPLE)], capture_output=True, text=True,
-                         encoding="utf-8", errors="replace")
-    if res.returncode != 0:
-        err("examples/sample-deck.html fails check_deck.py:\n" + res.stdout[-3000:])
-    else:
-        ok("examples/sample-deck.html matches the template and passes check_deck.py")
-    from build_example import example_html
-    github = EXAMPLE.with_name("github-build-story.html")
-    if not github.exists():
-        err("examples/github-build-story.html missing: run python tools/build_example.py")
-        return
-    if variable_parts_removed(read(github)) != variable_parts_removed(example_html("github")):
-        err("examples/github-build-story.html is out of date: run python tools/build_example.py")
-    res = subprocess.run([sys.executable, str(checker), str(github)], capture_output=True, text=True,
-                         encoding="utf-8", errors="replace")
-    if res.returncode != 0:
-        err("examples/github-build-story.html fails check_deck.py:\n" + res.stdout[-3000:])
-    else:
-        ok("examples/github-build-story.html matches its sources and passes check_deck.py")
+    for name in EXAMPLES:
+        example = ROOT / "examples" / name
+        if not example.exists():
+            err(f"examples/{name} missing: run python tools/build_example.py")
+            continue
+        if sprite_removed(read(example)) != sprite_removed(example_html(name)):
+            err(f"examples/{name} is out of date: run python tools/build_example.py")
+        res = subprocess.run([sys.executable, str(checker), str(example)], capture_output=True, text=True,
+                             encoding="utf-8", errors="replace")
+        if res.returncode != 0:
+            err(f"examples/{name} fails check_deck.py:\n" + res.stdout[-3000:] + res.stderr[-1000:])
+        else:
+            ok(f"examples/{name} passes check_deck.py")
 
 
 def check_primer() -> None:
@@ -236,6 +222,7 @@ def main() -> int:
     for d in skill_dirs:
         check_skill(d)
     md_files = [ROOT / "README.md", ROOT / "CHANGELOG.md"]
+    md_files += sorted((ROOT / "docs").rglob("*.md"))
     for d in skill_dirs:
         md_files += [d / "SKILL.md", d / "README.md", *sorted((d / "references").glob("*.md")),
                      *sorted((d / "assets").glob("*.md"))]
