@@ -56,7 +56,7 @@ is also active, do not switch palettes or fonts; the template already defines th
 | Area | Default |
 |------|---------|
 | Format | PowerPoint-style deck: fixed 16:9 stage scaled to the screen, Previous/Next, counter, chapter progress, slide menu (M), full screen (F), keyboard and swipe, deep links, print one slide per page. |
-| Theme | **Azure Daylight** light theme (cool paper, white slide card, Fluent Azure ramp); optional dark toggle. Tokens only — never hard-code colours. |
+| Theme | **Azure Daylight** light and Azure Night dark themes follow the viewer's system preference by default. A manual toggle saves a per-file choice; a valid `?theme=light|dark` overrides it. Tokens only — never hard-code colours. |
 | Typography | Distinct but offline: Segoe UI Variable Display/Text (light headlines with semibold Azure emphasis), Bahnschrift SemiCondensed tracked caps for labels, Cascadia Mono for code, Sitka italics for customer quotes. |
 | Palette | Cool neutrals ~70%, Azure tints ~20%, solid Azure + one accent ~10%; amber only for warnings/egress/Preview. |
 | Original visual | Every deck gets a topic-specific CSS/SVG title visual: pick the recipe whose metaphor fits (orbit, gate, layer stack, signal mesh, track) and adapt its composition, not just its icons. |

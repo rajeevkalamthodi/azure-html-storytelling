@@ -38,6 +38,8 @@ python <skill>/scripts/render_check.py "<deck>.html" --slides reference-architec
   It emulates reduced motion so screenshots show final states, and exercises every
   animated-workflow player. While iterating, use `--slides` and `--theme light` for
   speed; run the full command before delivery.
+- For changes to the theme engine, run `python <skill>/scripts/test_theme.py <deck>.html`
+  to check system defaults and changes, manual persistence, and URL overrides.
 - Output folder `<deck>-qa/`: per-viewport screenshots, `*-sheet-NN.png` contact sheets
   (desktop sizes and the 390×844 phone size), `print.pdf`, `render-report.json`. Open the
   sheets with your image viewer tool and inspect them; do not skip this step.
@@ -84,7 +86,8 @@ Scripts cannot judge design. On every contact sheet, confirm:
 - The title visual uses the recipe whose metaphor fits the story and is adapted to this
   deck (composition and caption changed, not only icons swapped).
 - Motion is restrained (play one slide with motion enabled to confirm).
-- Light theme first; the dark theme is legible if exposed.
+- Both light and dark themes are legible; the initial theme follows the viewer's system
+  unless an explicit choice overrides it.
 - Customer-safe: no names, internal links, meeting chatter or private screenshots.
 
 ## 5. Truth and coverage gate

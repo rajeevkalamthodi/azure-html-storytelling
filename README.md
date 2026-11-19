@@ -13,8 +13,8 @@ offline `.html` deck. You don't need to write a style prompt.
 ## Why use it
 
 - **One request instead of a page of style instructions.** PowerPoint-style 16:9 slides,
-  an Azure-blue light theme, distinct typography, an original SVG title visual and subtle
-  motion are built in.
+  system-selected Azure light and dark themes, distinct typography, an original SVG title
+  visual and subtle motion are built in. The theme toggle remembers a per-file choice.
 - **Architecture you can defend.** Resource-level diagrams show subscriptions, hub and
   spoke VNets, subnets, private endpoints, NSGs, DNS and identities. They are drawn with
   official Azure, Entra, Power Platform and Fabric icons.
@@ -129,7 +129,7 @@ plugin.json                     GitHub Copilot CLI plugin manifest
 skills/html-storytelling/       The skill (copy this folder to install it manually)
   SKILL.md                      Instructions the agent follows
   assets/                       Deck template (design system and engine), icon map
-  scripts/                      Icon builder, static gate, render gate
+  scripts/                      Icon builder, static and render gates, theme regression checks
   references/                   Design, patterns, architecture, icons, evidence, modes, QA
 examples/sample-deck.html       The template built with official icons
 docs/images/                    README screenshots
