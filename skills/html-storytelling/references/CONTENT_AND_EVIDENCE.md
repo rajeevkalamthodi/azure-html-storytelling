@@ -13,7 +13,10 @@ to an official source. Visual polish never compensates for a wrong or unsourced 
 
 ## 1. Story arc
 
-Default arc for a customer briefing (adapt to the brief; do not manufacture sections):
+Default arc for a customer briefing, the `briefing` intent (adapt to the brief; do not
+manufacture sections). Other intents (pitch, innovation, industry, decision, technical,
+demo, discovery, hybrid) replace this arc with their own sequence and avoid list in
+[Deck intents](DECK_INTENTS.md#3-intent-catalogue):
 
 1. **Opening** — title with original art; "the whole story on one page" (track or overview diagram).
 2. **The question** — the customer's question or current state, in their words (no names).
@@ -106,6 +109,7 @@ them as leads to verify, not as sources to quote.
 Before building, write a storyboard to the session files folder and check coverage:
 
 ```text
+Intent: innovation (lead) + industry
 | # | id | chapter | headline (takeaway) | pattern | visual / icons | sources | answers question # |
 |---|----|---------|---------------------|---------|----------------|---------|--------------------|
 | 1 | welcome | Opening | From first prompt to governed agents at scale | title + orbit | az-foundry, … | — | — |
@@ -113,4 +117,5 @@ Before building, write a storyboard to the session files folder and check covera
 ```
 
 Check: every requested topic and question has a row; every row has a pattern and a
-source (or `data-nosource` with a reason); chapters follow the overview order.
+source (or `data-nosource` with a reason); chapters follow the overview order; the rows
+follow the intent's sequence and no row uses framing the intent avoids.

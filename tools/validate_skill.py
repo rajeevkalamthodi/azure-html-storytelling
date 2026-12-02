@@ -7,6 +7,7 @@
 3. Every Python script compiles and every JSON file parses; plugin manifests agree.
 4. All examples match their current sources and pass the static gate.
 5. Primer snapshot/provenance, embedded license, functional roles and DESIGN.md agree.
+6. The deck-intent lint in check_deck.py flags banned framing and accepts clean decks.
 
 Usage: python tools/validate_skill.py
 """
@@ -210,6 +211,37 @@ def check_primer() -> None:
     ok("Primer token source, embedding, adapter roles, DESIGN.md and icon notices checked")
 
 
+INTENT_FIXTURE = """<!doctype html><html lang="en" data-intent="{intent}"><head><title>Fixture</title></head><body>
+<section class="slide" id="day" data-title="A day reimagined" data-chapter="Story" data-nosource>
+<h2>Her shift starts with a prepared brief</h2><p><span class="tag">Concept</span> {text}</p></section>
+</body></html>"""
+
+
+def check_intent_lint() -> None:
+    import tempfile
+    checker = SKILLS / "html-storytelling" / "scripts" / "check_deck.py"
+    cases = [  # (intent, visible text, expected substring in output or None for a clean run)
+        ("innovation", "Agents prepare the plan before she arrives.", None),
+        ("innovation", "The ask: approve a pilot. Honest assessment of blockers.", "innovation intent bans this framing"),
+        ("innovation pitch", "Next steps and our ask.", "innovation intent bans this framing"),
+        ("industry", "A leading bank saw fewer handoffs.", "industry intent bans this framing"),
+        ("discovery", "Our recommendation is to start now.", "discovery intent bans this framing"),
+        ("pitch", "Outcomes in one view.", "no slide whose id or title names the ask"),
+        ("unknown", "Text.", 'unknown intent "unknown"'),
+    ]
+    with tempfile.TemporaryDirectory() as tmp:
+        for n, (intent, text, expect) in enumerate(cases):
+            deck = Path(tmp) / f"intent-{n}.html"
+            deck.write_text(INTENT_FIXTURE.format(intent=intent, text=text), encoding="utf-8")
+            res = subprocess.run([sys.executable, str(checker), str(deck)], capture_output=True, text=True,
+                                 encoding="utf-8", errors="replace")
+            if expect is None and ("intent bans" in res.stdout or "[intent]" in res.stdout):
+                err(f"intent lint flagged a clean {intent} fixture:\n{res.stdout[-1500:]}")
+            elif expect is not None and expect not in res.stdout:
+                err(f"intent lint missed '{expect}' for {intent}:\n{res.stdout[-1500:]}")
+    ok(f"deck-intent lint behaves on {len(cases)} fixtures")
+
+
 def main() -> int:
     for stream in (sys.stdout, sys.stderr):
         try:
@@ -231,6 +263,7 @@ def main() -> int:
     check_python_and_json()
     check_manifests()
     check_primer()
+    check_intent_lint()
     check_example()
     print(f"\n{'FAILED' if problems else 'PASSED'}: {len(problems)} problem(s)")
     return 1 if problems else 0

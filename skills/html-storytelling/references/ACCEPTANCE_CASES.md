@@ -43,6 +43,16 @@ artifact already passed.
 | T33 | "Compare hosted runners with ARC." | Distinct hosting alternatives; ARC is inside customer-managed Kubernetes, outbound communication is correctly described, and ephemeral runners/groups are not claimed to guarantee isolation. |
 | T34 | "Explain Enterprise Cloud governance." | Separate enterprise/organization/repository ownership, team access and configured rules; distinguish personal accounts from EMU; show audit evidence as observation, not automatic prevention. |
 | T35 | "Show the GitHub architecture examples in the documentation." | All three generated stories have working local deep links, real light/dark screenshots, descriptive alt text and source-backed explanations. Existing delivery anchors remain valid and Azure examples remain visible. |
+| T36 | "Build a pitch deck on agentic operations for a business sponsor." | `data-intent="pitch"`; outcome-led arc with business value, light how-it-works, sourced proof and a closing ask/next-steps slide; no resource-level detail in the main flow; intent lint clean. |
+| T37 | "Create an innovation deck: a day in the life of a field technician with AI agents." | `data-intent="innovation"`; illustrative persona's day before and after, reimagined day as a timeline or player, calm "what makes it possible" map, vision close. No ask, next steps, honest assessment/limits, blockers or pricing slide and no `.callout.warn`; Concept/Preview labels are quiet inline tags; available capabilities still sourced. |
+| T38 | "Show how other retailers use this; find comparable use cases." | `data-intent="industry"`; sector shifts, use-case landscape and at least two comparative use cases from official public customer stories; no anonymous "a leading retailer" claims or invented numbers. |
+| T39 | "Inspire them first, then show what peers are already doing." | Hybrid `data-intent="innovation industry"`; Innovation leads tone, guardrails and close; industry use cases appear as a borrowed section; one close; no ask. |
+| T40 | "One-page brief for the CFO: should we consolidate on one platform?" | `data-intent="decision"`; one decision stated as a question, 2–4 options on the same criteria, an explicit recommendation and the consequences of each choice, including not deciding; 4–7 slides. |
+| T41 | "Technical deep-dive for the CIO and architects on security and data flows." | `data-intent="technical"`; requirements, resource-level architecture, identity, numbered data flows with trust boundaries, controls, operations and trade-offs; at least one `svg.dia`. |
+| T42 | "Demo walkthrough of the approval scenario with presenter cues." | `data-intent="demo"`; scenario and environment labelled live/simulated/recorded, one slide per step with a short `.callout.cue`, "what just happened" architecture with matching pins, recap and fallback slide. |
+| T43 | "Discovery workshop deck to frame the problem and questions to explore together." | `data-intent="discovery"`; goals, current-state map with labelled assumptions, problem framing, at least three question headlines and a prioritisation canvas; no pre-decided recommendation or ask. |
+| T44 | "Make a deck about agents for the customer meeting." (no purpose signal) | Ask once, with one structured question listing the intents and a default; in autopilot or on decline, choose the best guess and state it in the hand-off. Never ask when the request already implies the intent (T41, T05). |
+| T45 | "Innovation deck, but add an ask slide at the end." | Follow the explicit request: the ask slide carries `data-intent="pitch"` so the lint applies Pitch rules to it; the rest of the deck keeps Innovation guardrails; mention it in the hand-off. |
 
 ## Negative routing cases
 
@@ -64,4 +74,6 @@ artifact already passed.
 3. In a fresh session, try T01, T03, T06 and one negative case without naming the skill;
    confirm the skill is selected and its outputs pass the gates.
 4. Run one exact-edit case (T10) against the scratch deck and diff the retained slides.
+   For intent changes, build T37 and T39 and confirm `check_deck.py` reports no intent
+   errors, then add a banned phrase (for example "the ask") and confirm it fails.
 5. Record what was actually verified and what was not.

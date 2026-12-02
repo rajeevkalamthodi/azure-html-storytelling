@@ -5,7 +5,9 @@ description: >-
   stories: 16:9 decks or one-page explainers, offline typography, subtle animation,
   official SVG icons and source-backed claims. Azure Daylight is the default; GitHub
   branding is an opt-in path for GitHub-centric builds, with Primer semantic tokens,
-  Octicons and GitHub Well-Architected recommendations. Use for HTML decks,
+  Octicons and GitHub Well-Architected recommendations. Deck intents shape the
+  story: pitch, innovation/vision, industry use cases, decision brief, technical
+  deep-dive, demo walkthrough, discovery workshop or a hybrid. Use for HTML decks,
   slides, briefings, architecture walkthroughs, animated workflows, one-page visuals,
   "GitHub theme", "GitHub branding", "Azure blue light theme", "PowerPoint style",
   "official SVG icons", "resource level architecture", "keep/remove/copy slides" or
@@ -39,9 +41,9 @@ is also active, do not switch palettes or fonts; the template already defines th
 | `assets/github-DESIGN.md` | Reusable Primer-led design contract; load for every GitHub story, adapt into project DESIGN.md only when asked |
 | `assets/primer-primitives.json` | Pinned functional-token snapshot and provenance; already embedded with its MIT notice in the template |
 | `scripts/build_icon_sprite.py` | Finds, downloads (once), sanitises and injects **official** icons as a `<symbol>` sprite |
-| `scripts/check_deck.py` | Static gate: structure, icons, offline, emoji, sources, density, privacy, `--links` |
+| `scripts/check_deck.py` | Static gate: structure, icons, offline, emoji, sources, density, privacy, deck-intent framing, `--links` |
 | `scripts/render_check.py` | Browser gate (Edge): overflow, overlaps, label spills, line crossings, navigation, player, print |
-| `references/*.md` | Design system, patterns, architecture grammar, icons, evidence, modes, QA, test cases |
+| `references/*.md` | Design system, patterns, architecture grammar, icons, evidence, modes, intents, QA, test cases |
 
 ## Prerequisites
 
@@ -94,6 +96,27 @@ Do not run a style questionnaire. Ask only about genuinely consequential gaps: a
 source file among several candidates, conflicting flows, or invalid slide numbers.
 More in [Story modes](references/STORY_MODES.md).
 
+**Select the deck intent** (why the deck exists), separately from the mode (how it is
+shown). Any intent works in any mode.
+
+| Intent | Story it tells | Close |
+|--------|----------------|-------|
+| `briefing` (default) | Answers a question or explains a topic | Recommendation |
+| `pitch` | Generic business value and outcomes | The ask / next steps |
+| `innovation` | Vision and art of the possible, told as a day in the life | Inspiring vision; never an ask, honest-limits or blockers slide |
+| `industry` | Sector shifts and comparable, sourced peer use cases | Relevance to this audience |
+| `decision` | One decision for an executive: options, recommendation, consequences | Approval and first step |
+| `technical` | Architecture, security and data flows for a CIO or architects | Trade-offs and open questions |
+| `demo` | The live scenario step by step with short presenter cues | Recap and fallback |
+| `discovery` | Problem framing and questions to explore together | Workshop outputs |
+| Hybrid | A lead intent plus borrowed sections, e.g. `innovation industry` | The lead's close |
+
+Infer the intent from the request; ask once (one structured question) only when it is
+genuinely unclear, otherwise state the choice in the hand-off. Record it as
+`data-intent` on the root element (lead first for a hybrid). Each intent has its own arc,
+slide sequence and framing to avoid; status labels stay quiet and inline in Innovation and
+Pitch decks. Follow [Deck intents](references/DECK_INTENTS.md).
+
 **Select the brand before storyboarding.** Azure Daylight remains the default.
 Explicit GitHub branding/theme or GitHub-centric build stories select
 `data-brand="github"` and require [GitHub profile](references/GITHUB_BRAND.md) plus
@@ -121,8 +144,9 @@ and explain the relevant decisions, trade-offs and controls rather than adding l
 
 ### 3. Storyboard before building
 
-Write a storyboard (id, chapter, takeaway headline, pattern, visual/icons, sources, which
-question it answers) to the session files folder. Check coverage: every requested topic
+Write a storyboard (intent in the header; per row: id, chapter, takeaway headline, pattern,
+visual/icons, sources, which question it answers) to the session files folder. Follow the
+intent's slide sequence. Check coverage: every requested topic
 and customer question maps to a slide; chapters follow the overview order. Decks of eight
 slides or fewer skip chapter openers.
 Patterns: [Slide patterns § 2](references/SLIDE_PATTERNS.md#2-choosing-a-pattern).
@@ -134,7 +158,8 @@ Copy-Item -LiteralPath "<skill>/assets/deck-template.html" -Destination "<out>/<
 ```
 
 1. Set `<title>`, `<meta name="description">`, the top-bar brand text and the brand icon.
-   Set root `data-brand="azure"` (default) or `data-brand="github"` for the selected profile.
+   Set root `data-brand="azure"` (default) or `data-brand="github"` for the selected profile,
+   and `data-intent` for the selected intent.
    For GitHub stories, replace the Azure samples with `assets/github-slides.html` as a
    starter, then rewrite it for the actual request; never just recolor Azure content.
    Runner and governance starters are also bundled. Use original GitHub cover/section
@@ -178,7 +203,9 @@ python "<skill>/scripts/check_deck.py" "<deck>.html" --links
 python "<skill>/scripts/render_check.py" "<deck>.html" --theme both --pdf
 ```
 
-Fix every ERROR and review every WARN (empty `bands`, phone legibility), re-running until
+`check_deck.py` also lints the `data-intent` framing (for example "the ask" or "honest
+assessment" in an Innovation deck is an ERROR); reframe the slide rather than rewording
+around the check. Fix every ERROR and review every WARN (empty `bands`, phone legibility), re-running until
 both report 0 errors. Make fixes in the deck file itself; never regenerate slides from an
 earlier draft, which silently reverts fixes. Then **open the contact sheets in
 `<deck>-qa/` (desktop and phone) with your image viewer and review them** against the
@@ -216,7 +243,7 @@ Older decks that use `--cp-*` variables render on-system thanks to the template'
 
 Keep the hand-off short:
 
-> Created [Contoso-AI-Briefing.html](file:///C:/Decks/Contoso-AI-Briefing.html): 14 slides in 5 chapters, resource-level
+> Created [Contoso-AI-Briefing.html](file:///C:/Decks/Contoso-AI-Briefing.html): briefing intent, 14 slides in 5 chapters, resource-level
 > architecture, official icons, sources verified 28 Oct 2026. QA: 0 errors at
 > 1920/1366/390, print 14 pages. Preview features are tagged on slides 6 and 9.
 
@@ -244,5 +271,6 @@ Load only what the current step needs.
 | [Official icons](references/OFFICIAL_ICONS.md) | Finding, building and using icons; name gotchas; missing icons |
 | [Content and evidence](references/CONTENT_AND_EVIDENCE.md) | Story arc, writing, sourcing, research prompts, customer-safe rules, storyboard |
 | [Story modes](references/STORY_MODES.md) | One-page explainers, animated workflows, walkthrough variants |
+| [Deck intents](references/DECK_INTENTS.md) | Choosing pitch, innovation, industry, decision, technical, demo, discovery or hybrid; arcs, sequences, banned framing |
 | [Quality and editing](references/QUALITY_AND_EDITING.md) | QA gates, fix playbook, visual checklist, exact edits, delivery |
 | [Acceptance cases](references/ACCEPTANCE_CASES.md) | Testing changes to this skill |

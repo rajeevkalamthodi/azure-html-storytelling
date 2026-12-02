@@ -2,6 +2,18 @@
 
 All notable changes to the `html-storytelling` skill. Versions match `plugin.json`.
 
+## 1.3.0 - 2026-12-01
+
+- Deck intents as a first-class choice, separate from format modes: Briefing (default),
+  Pitch, Innovation, Industry, Decision brief, Technical deep-dive, Demo walkthrough,
+  Discovery or workshop, and Hybrid. Each has its narrative arc, slide sequence and
+  framing to avoid; the agent asks only when the intent is unclear.
+- Innovation decks never include an ask, honest-limits, honest-assessment or blockers
+  slide; Concept, Live today and Preview labels stay quiet and inline.
+- `check_deck.py` reads `data-intent` (or `--intent`) and lints banned framing per
+  intent, with per-slide overrides for hybrids; `tools/validate_skill.py` covers it.
+- Ten acceptance cases for intent selection, hybrids and explicit overrides.
+
 ## 1.2.0 - 2026-11-13
 
 - Nineteen additional official Octicon mappings for ownership, identity, review,
