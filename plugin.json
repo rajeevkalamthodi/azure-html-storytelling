@@ -1,17 +1,19 @@
 {
   "name": "html-storytelling",
-  "version": "1.0.0",
-  "description": "Polished single-file HTML presentations in a signature Azure style: PowerPoint-style slides, resource-level architecture diagrams with official Microsoft icons, subtle motion and source-backed claims. A standalone skill with template, icon builder and QA scripts.",
+  "version": "1.2.0",
+  "description": "Offline HTML architecture stories: Azure Daylight by default, opt-in Primer-led GitHub branding, expanded Octicons and GitHub Well-Architected recommendations. Includes delivery, runner and governance starters, an icon builder and QA scripts.",
   "author": {
     "name": "Rajeev Kalamthodi"
   },
-  "homepage": "https://github.com/rajeevkalamthodi/azure-html-storytelling",
-  "repository": "https://github.com/rajeevkalamthodi/azure-html-storytelling",
+  "homepage": "https://github.com/VeVarunSharma/azure-html-storytelling",
+  "repository": "https://github.com/VeVarunSharma/azure-html-storytelling",
   "keywords": [
     "presentation",
     "slides",
     "html",
     "azure",
+    "github",
+    "primer",
     "architecture-diagrams",
     "official-icons",
     "design-system",

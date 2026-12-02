@@ -34,6 +34,18 @@ represent a non-Microsoft product. Entra icons must not be used in marketing
 communications. Fluent and Octicons are MIT-licensed UI glyphs and may follow the theme
 colour.
 
+Octicons concept glyphs are not GitHub product logo lockups, and their MIT license
+does not grant trademark rights. The builder embeds `assets/octicons-LICENSE.txt`
+inside sprites containing Octicons, including when retained during reinjection.
+For GitHub stories prefer `gh-repo`, `gh-pr`, `gh-workflow`, `gh-runner`, `gh-check`,
+`gh-lock` and other `gh-*` concepts; see
+[GitHub profile](GITHUB_BRAND.md#4-icons-logos-and-permitted-use) for logo/legal guidance.
+The legacy `gh` mark must not be used as this project's identity.
+The [Brand Toolkit iconography page](https://brand.github.com/graphic-elements/iconography)
+also identifies Octicons as the default. Its larger spot illustrations are a separate
+artwork category, not a replacement for diagram glyphs and not covered by the Octicons
+MIT notice. Do not trace them or extract them from screenshots.
+
 ## 2. Building the sprite
 
 All commands run from anywhere; `<skill>` is the folder containing `SKILL.md`.
@@ -68,7 +80,20 @@ source file in `data-src`. Product artwork is never altered otherwise.
 
 Use the stable ids in `assets/icon-map.default.json` so slides can be copied between
 decks. Conventions: `az-*` Azure services, `entra-*` Entra, `pp-*` Power Platform,
-`fab-*` Fabric, `gh` GitHub mark, `f-*` Fluent concept glyphs, `ph` neutral placeholder.
+`fab-*` Fabric, `gh-*` GitHub concepts, `gh` legacy GitHub mark, `f-*` Fluent concept
+glyphs, `ph` neutral placeholder.
+
+| GitHub concepts | Stable IDs |
+|-----------------|------------|
+| Ownership and access | `gh-org`, `gh-team`, `gh-person`, `gh-identity`, `gh-key` |
+| Change and review | `gh-repo`, `gh-issue`, `gh-pr`, `gh-branch`, `gh-commit`, `gh-merge`, `gh-review` |
+| Security and dependencies | `gh-shield`, `gh-lock`, `gh-policy`, `gh-codescan`, `gh-dependabot`, `gh-dependencies` |
+| Build and hosting | `gh-workflow`, `gh-runner`, `gh-code`, `gh-check`, `gh-package`, `gh-cloud`, `gh-container`, `gh-deploy` |
+| Operations and review | `gh-audit`, `gh-checklist`, `gh-metrics` |
+| Developer tools | `gh-codespaces`, `gh-copilot` |
+
+Concept glyphs do not imply product availability. For example, label `gh-cloud` with
+the actual external hosting role, and `gh-policy` with the configured rule.
 
 Frequently used: `az-foundry`, `az-project`, `az-agentsvc`, `az-models`, `az-iq`,
 `az-openai`, `az-safety`, `az-search`, `az-apim`, `az-aigw`, `az-appgw`, `az-afd`,
@@ -118,7 +143,8 @@ Always label the icon with the current product name in the slide, whatever the f
 ## 6. When an icon is missing
 
 1. Search other packs and older names (section 4).
-2. For a concept (not a product), use a Fluent glyph.
+2. For a concept (not a product), prefer an official Octicon in GitHub stories or a
+   Fluent glyph in Azure stories. Use an accurate text label, not a lookalike logo.
 3. If no official icon exists, use `#ph` (dashed neutral square) **with a visible text
    label**, and tell the user which icon is missing. `check_deck.py` warns on `#ph`.
 4. Never draw a lookalike of a trademarked logo or relabel another product's icon.

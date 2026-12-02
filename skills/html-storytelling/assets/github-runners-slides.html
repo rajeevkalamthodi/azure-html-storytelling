@@ -1,0 +1,159 @@
+<!-- GitHub runner-hosting starter. Insert between SLIDES:START and SLIDES:END. -->
+<section class="slide title gh-cover" id="github-runners" data-chapter="Story" data-title="Choose where your jobs run">
+  <div class="title-grid">
+    <div class="title-copy">
+      <div class="eyebrow rv" style="--i:0">GitHub architecture / Runner hosting</div>
+      <h1 class="rv" style="--i:1">Choose where <b>your jobs run.</b></h1>
+      <p class="lede rv" style="--i:2">Hosting is a decision about control, trust and operational work. Compare two execution models for GitHub Enterprise Cloud.</p>
+      <div class="iconrow rv" style="--i:3"><span class="chip"><svg aria-hidden="true"><use href="#gh-cloud"/></svg>Hosted</span><span class="chip"><svg aria-hidden="true"><use href="#gh-container"/></svg>Self-hosted</span></div>
+      <div class="title-meta rv" style="--i:4"><div><b>Illustrative</b><span>Alternative designs</span></div><div><b>Explicit</b><span>Operating ownership</span></div></div>
+    </div>
+    <div class="title-art" aria-hidden="true">
+      <svg class="dia gh-art" viewBox="0 0 720 810">
+        <defs><pattern id="runners-squares" width="48" height="48" patternUnits="userSpaceOnUse"><rect x="4" y="4" width="14" height="14" rx="2" class="square"/></pattern></defs>
+        <rect x="58" y="80" width="600" height="650" fill="url(#runners-squares)"/>
+        <path class="route" d="M170 405H330V230H530M330 405V590H530"/>
+        <circle cx="330" cy="405" r="13" class="node"/>
+        <rect x="70" y="315" width="190" height="180" rx="12" class="tile"/>
+        <use href="#gh-workflow" x="120" y="365" width="88" height="88"/>
+        <rect x="414" y="124" width="228" height="212" rx="12" class="tile accent"/>
+        <use href="#gh-cloud" x="480" y="184" width="96" height="96"/>
+        <rect x="414" y="484" width="228" height="212" rx="12" class="tile"/>
+        <use href="#gh-container" x="480" y="544" width="96" height="96"/>
+        <rect x="90" y="156" width="42" height="42" rx="4" class="square accent"/>
+        <rect x="144" y="210" width="42" height="42" rx="4" class="square"/>
+        <rect x="90" y="624" width="42" height="42" rx="4" class="square accent"/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>Guidance</b><a href="https://learn.github.com/well-architected/architecture/overview">Architecture pillar</a></div>
+</section>
+
+<section class="slide" id="runner-options" data-chapter="Choose" data-title="Choose the operating model before the machine">
+  <div class="head"><div class="eyebrow rv" style="--i:0">Decision / Enterprise Cloud</div><h2 class="rv" style="--i:1">Choose the operating model <b>before the machine</b></h2><p class="lede rv" style="--i:2">More control also means more work to keep execution reliable and secure.</p></div>
+  <div class="fill rv" style="--i:3">
+    <table class="t roomy">
+      <thead><tr><th>Decision</th><th><svg aria-hidden="true"><use href="#gh-cloud"/></svg>GitHub-hosted</th><th><svg aria-hidden="true"><use href="#gh-runner"/></svg>Self-hosted</th></tr></thead>
+      <tbody>
+        <tr><td>Operating ownership</td><td data-label="GitHub-hosted">GitHub maintains the runner machines.</td><td data-label="Self-hosted">You maintain the host, OS and tools.</td></tr>
+        <tr><td>Customization</td><td data-label="GitHub-hosted">Choose supported images and runner options.</td><td data-label="Self-hosted">Choose your hardware and software environment.</td></tr>
+        <tr><td>Connectivity</td><td data-label="GitHub-hosted">Private access needs a supported, configured solution.</td><td data-label="Self-hosted">You design and restrict network access.</td></tr>
+        <tr><td>Job isolation</td><td data-label="GitHub-hosted">Check the selected runner type.</td><td data-label="Self-hosted">Clean or ephemeral execution is not automatic.</td></tr>
+      </tbody>
+    </table>
+    <div class="callout"><b>Start with the requirement:</b> workload, trust level, platform, network access and operating capability.</div>
+  </div>
+  <div class="src"><b>Sources</b><a href="https://docs.github.com/en/actions/concepts/runners/github-hosted-runners">GitHub-hosted runners</a> · <a href="https://docs.github.com/en/actions/concepts/runners/self-hosted-runners">Self-hosted runners</a> · <a href="https://learn.github.com/well-architected/architecture/recommendations/hosted-runner-private-networking">Private-access choices</a></div>
+</section>
+
+<section class="slide" id="hosted-runner-architecture" data-chapter="Hosted" data-title="Hosted execution stays outside the repository">
+  <div class="head"><div class="eyebrow rv" style="--i:0">Illustrative architecture / hosted runner</div><h2 class="rv" style="--i:1">Hosted execution stays <b>outside the repository</b></h2><p class="lede rv" style="--i:2">The repository declares the work. GitHub operates the runner. External services still require explicit access.</p></div>
+  <div class="fill rv" style="--i:3">
+    <svg class="dia w" viewBox="0 0 1200 360" role="img" aria-label="Repository workflow configuration selects a GitHub-hosted runner. The runner executes job steps and accesses external services only through configured connectivity and authentication.">
+      <defs><marker id="hosted-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" class="arrowhead strong"/></marker></defs>
+      <rect x="12" y="12" width="316" height="336" rx="12" class="box zone"/>
+      <text x="36" y="44" class="t2">Repository / configuration</text>
+      <rect x="36" y="104" width="268" height="154" rx="6" class="box hl"/>
+      <use href="#gh-workflow" x="56" y="128" width="32" height="32"/>
+      <text x="56" y="198" class="b">Workflow job</text><text x="56" y="228" class="lbl">Select a supported runner</text>
+      <rect x="410" y="12" width="380" height="336" rx="12" class="box zone2"/>
+      <text x="434" y="44" class="t2">GitHub / managed execution</text>
+      <rect x="434" y="104" width="332" height="154" rx="6" class="box"/>
+      <use href="#gh-runner" x="454" y="128" width="32" height="32"/>
+      <text x="454" y="198" class="b">GitHub-hosted runner</text><text x="454" y="228" class="lbl">Job steps execute here</text>
+      <rect x="872" y="12" width="316" height="336" rx="12" class="box zone"/>
+      <text x="896" y="44" class="t2">External services</text>
+      <rect x="896" y="104" width="268" height="154" rx="6" class="box"/>
+      <use href="#gh-package" x="916" y="128" width="32" height="32"/>
+      <text x="916" y="198" class="b">Packages / APIs</text><text x="916" y="228" class="lbl">Explicit access and credentials</text>
+      <path class="ln" d="M306 182H430" marker-end="url(#hosted-arr)"/>
+      <circle cx="368" cy="182" r="11" class="pin"/><text x="368" y="182" class="pin-t">1</text>
+      <path class="flow" d="M768 182H892" marker-end="url(#hosted-arr)"/>
+      <circle cx="830" cy="182" r="11" class="pin"/><text x="830" y="182" class="pin-t">2</text>
+      <text x="434" y="306" class="lbl">Runner type determines the isolation model.</text>
+    </svg>
+    <div class="legend" style="--cols:2"><div><b>1</b>Logical scheduling, not a network route from a repository.</div><div><b>2</b>Private networking is an additional design, not an implied connection.</div></div>
+    <div class="gh-pillars"><span>Architecture</span><span>Application Security</span></div>
+  </div>
+  <div class="src"><b>Sources</b><a href="https://docs.github.com/en/actions/concepts/runners/github-hosted-runners">Hosted execution</a> · <a href="https://learn.github.com/well-architected/architecture/recommendations/hosted-runner-private-networking">Private-access trade-offs</a></div>
+</section>
+
+<section class="slide" id="self-hosted-runner-architecture" data-chapter="Self-hosted" data-title="Self-hosted runners belong in your operating boundary">
+  <div class="head"><div class="eyebrow rv" style="--i:0">Illustrative architecture / ARC option</div><h2 class="rv" style="--i:1">Self-hosted means <b>you operate the boundary</b></h2><p class="lede rv" style="--i:2">Actions Runner Controller (ARC) scales runners on Kubernetes. It does not supply the cluster's security controls.</p></div>
+  <div class="fill rv" style="--i:3">
+    <svg class="dia w" viewBox="0 0 1200 380" role="img" aria-label="A customer-managed Kubernetes cluster contains ARC controllers, a scale-set listener and ephemeral runner pods. The listener initiates HTTPS communication with GitHub Actions. Kubernetes creates runner pods under the configured scale-set policy.">
+      <defs><marker id="arc-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 10 5 0 10z" class="arrowhead strong"/></marker></defs>
+      <rect x="12" y="12" width="346" height="354" rx="12" class="box zone"/>
+      <text x="36" y="44" class="t2">GitHub / control plane</text>
+      <rect x="36" y="104" width="298" height="148" rx="6" class="box"/>
+      <use href="#gh-workflow" x="56" y="126" width="32" height="32"/>
+      <text x="56" y="196" class="b">Actions service</text><text x="56" y="226" class="lbl">Job assignment and status</text>
+      <rect x="442" y="12" width="746" height="354" rx="12" class="box zone2"/>
+      <text x="466" y="44" class="t2">Customer-managed infrastructure</text>
+      <rect x="466" y="70" width="698" height="262" rx="10" class="box sub"/>
+      <text x="490" y="98" class="t2">Dedicated Kubernetes cluster / proposed</text>
+      <rect x="490" y="126" width="280" height="126" rx="6" class="box hl"/>
+      <use href="#gh-code" x="510" y="146" width="28" height="28"/>
+      <text x="550" y="164" class="b">ARC + listener</text><text x="510" y="208" class="lbl">Configured runner scale set</text>
+      <rect x="844" y="126" width="296" height="126" rx="6" class="box"/>
+      <use href="#gh-container" x="864" y="146" width="28" height="28"/>
+      <text x="908" y="164" class="b">Ephemeral runners</text><text x="864" y="208" class="lbl">Job steps run in these pods</text>
+      <path class="flow" d="M488 190H338" marker-end="url(#arc-arr)"/>
+      <circle cx="400" cy="190" r="11" class="pin"/><text x="400" y="190" class="pin-t">1</text>
+      <path class="ln" d="M772 190H840" marker-end="url(#arc-arr)"/>
+      <circle cx="806" cy="190" r="11" class="pin"/><text x="806" y="190" class="pin-t">2</text>
+      <text x="490" y="300" class="lbl">You operate: cluster, images, capacity, egress, isolation and logs.</text>
+    </svg>
+    <div class="legend" style="--cols:2"><div><b>1</b>The listener initiates HTTPS polling. Runners also communicate outward with GitHub.</div><div><b>2</b>ARC requests scaling through Kubernetes; ephemeral pods do not guarantee isolation.</div></div>
+    <div class="gh-pillars"><span>Architecture</span><span>Application Security</span></div>
+  </div>
+  <div class="src"><b>Sources</b><a href="https://docs.github.com/en/actions/concepts/runners/actions-runner-controller">How ARC works</a> · <a href="https://learn.github.com/well-architected/architecture/recommendations/deploying-actions-runner-controller">ARC design recommendations</a></div>
+</section>
+
+<section class="slide" id="runner-trust" data-chapter="Trust" data-title="Isolation must be configured, not inferred">
+  <div class="head"><div class="eyebrow rv" style="--i:0">Proposed controls / not automatic</div><h2 class="rv" style="--i:1">Isolation must be <b>configured, not inferred</b></h2><p class="lede rv" style="--i:2">A runner group, an ephemeral pod and a deployment environment solve different problems.</p></div>
+  <div class="fill rv" style="--i:3">
+    <div class="grid g2">
+      <div class="card"><div class="ichead"><svg aria-hidden="true"><use href="#gh-policy"/></svg><h4>Restrict assignment</h4></div><p>Limit which repositories or workflows can use runner groups. This is access control, not a network firewall.</p></div>
+      <div class="card"><div class="ichead"><svg aria-hidden="true"><use href="#gh-lock"/></svg><h4>Separate trust levels</h4></div><p>Keep untrusted changes away from privileged workloads. Do not propose self-hosted runners for public repository contributions.</p></div>
+      <div class="card"><div class="ichead"><svg aria-hidden="true"><use href="#gh-key"/></svg><h4>Scope credentials</h4></div><p>Configure job permissions and provider trust. Avoid giving every runner ambient production credentials.</p></div>
+      <div class="card"><div class="ichead"><svg aria-hidden="true"><use href="#gh-audit"/></svg><h4>Keep operational evidence</h4></div><p>Retain useful logs outside short-lived pods and assign ownership for image updates and recovery.</p></div>
+    </div>
+  </div>
+  <div class="src"><b>Guidance</b><a href="https://learn.github.com/well-architected/application-security/recommendations/actions-security">Securing workflows</a> · <a href="https://learn.github.com/well-architected/architecture/recommendations/deploying-actions-runner-controller">Operating ARC</a></div>
+</section>
+
+<section class="slide" id="runner-decisions" data-chapter="Decisions" data-title="Buy control only when you can operate it">
+  <div class="head gh-section"><div class="eyebrow rv" style="--i:0">GitHub Well-Architected / design review</div><h2 class="rv" style="--i:1">Buy control only when <b>you can operate it</b></h2><p class="lede rv" style="--i:2">Choose the simplest hosting model that meets the verified requirement.</p></div>
+  <div class="fill rv" style="--i:3">
+    <div class="grid g3">
+      <div class="card"><div class="ichead"><svg aria-hidden="true"><use href="#gh-cloud"/></svg><h4>Less host maintenance</h4></div><p>Hosted runners reduce machine upkeep. Verify platform, image and private-access needs before selecting them.</p><div class="gh-pillars"><span>Architecture</span></div></div>
+      <div class="card"><div class="ichead"><svg aria-hidden="true"><use href="#gh-container"/></svg><h4>More customization</h4></div><p>Self-hosted runners give control. Budget ownership for isolation, patching, capacity and incident recovery.</p><div class="gh-pillars"><span>Application Security</span></div></div>
+      <div class="card"><div class="ichead"><svg aria-hidden="true"><use href="#gh-metrics"/></svg><h4>Measure the bottleneck</h4></div><p>Use observed queue and job durations. Do not claim performance gains from a diagram.</p><div class="gh-pillars"><span>Productivity</span></div></div>
+    </div>
+    <div class="callout"><b>Decide before adoption:</b> runner type, trust separation, network paths, capacity limits and operating owner.</div>
+  </div>
+  <div class="src"><b>Guidance</b><a href="https://learn.github.com/well-architected/architecture/recommendations/deploying-actions-runner-controller">ARC trade-offs</a> · <a href="https://learn.github.com/well-architected/productivity/recommendations/effective-ci">Effective CI</a></div>
+</section>
+
+<section class="slide" id="references" data-chapter="References" data-title="Runner sources and design guidance">
+  <div class="head"><div class="eyebrow rv" style="--i:0">References</div><h2 class="rv" style="--i:1">Separate capability facts <b>from design advice</b></h2><p class="lede rv" style="--i:2">Use product documentation for behavior and the framework for context, decisions and trade-offs.</p><div class="rv" style="--i:3;margin-top:16px"><span class="stamp">Sources verified: 13 November 2026</span></div></div>
+  <div class="fill rv" style="--i:3">
+    <div class="refs">
+      <div class="group"><h4>GitHub Docs / behavior</h4><ul>
+        <li><a href="https://docs.github.com/en/actions/concepts/runners/github-hosted-runners">GitHub-hosted runners</a></li>
+        <li><a href="https://docs.github.com/en/actions/concepts/runners/self-hosted-runners">Self-hosted runners</a></li>
+        <li><a href="https://docs.github.com/en/actions/concepts/runners/actions-runner-controller">Actions Runner Controller</a></li>
+        <li><a href="https://docs.github.com/en/actions/concepts/security/openid-connect">OpenID Connect</a></li>
+      </ul></div>
+      <div class="group"><h4>GitHub Learn / decisions</h4><ul>
+        <li><a href="https://learn.github.com/well-architected/architecture/overview">Architecture pillar</a></li>
+        <li><a href="https://learn.github.com/well-architected/architecture/recommendations/deploying-actions-runner-controller">Deploying ARC</a></li>
+        <li><a href="https://learn.github.com/well-architected/architecture/recommendations/hosted-runner-private-networking">Private access from runners</a></li>
+        <li><a href="https://learn.github.com/well-architected/application-security/recommendations/actions-security">Securing workflows</a></li>
+        <li><a href="https://learn.github.com/well-architected/productivity/recommendations/effective-ci">Effective CI</a></li>
+      </ul></div>
+    </div>
+    <p class="small muted">Independent illustrative story, not a GitHub endorsement or deployed reference system. Primer tokens and licensed Octicons remain embedded for offline use.</p>
+  </div>
+</section>

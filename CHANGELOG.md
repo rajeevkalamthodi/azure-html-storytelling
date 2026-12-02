@@ -2,6 +2,34 @@
 
 All notable changes to the `html-storytelling` skill. Versions match `plugin.json`.
 
+## 1.2.0 - 2026-11-13
+
+- Nineteen additional official Octicon mappings for ownership, identity, review,
+  dependencies, hosting and operations, with the existing offline sprite and MIT notice.
+- GitHub-specific original cover and section compositions informed by the Brand
+  Toolkit; Primer remains the functional UI authority and Azure stays the default.
+- GitHub Well-Architected authoring guidance for all five pillars, linking scenario
+  recommendations to concrete controls, trade-offs and current product documentation.
+- Three seven-slide GitHub examples: expanded delivery, hosted/self-hosted runners
+  and Enterprise Cloud governance. Existing delivery anchors are preserved.
+- A larger documentation gallery with real light/dark architecture screenshots.
+  Generation, source-parity, icon-provenance and brand/page-mode checks cover every example.
+
+## 1.1.0 - 2026-11-08
+
+- Opt-in GitHub storytelling profile in the shared template: Primer semantic light
+  and dark tokens, offline system-font roles, Octicons toolbar controls and
+  `data-brand="github"` / `?brand=github` selection. Azure Daylight stays the default.
+- GitHub build-story starter and offline example with workflow sequencing, correct
+  repository/runner boundaries, deployment rule caveats and GitHub Docs sources.
+- Reusable `gh-*` Octicons, logo/trademark guidance, brand routing and GitHub-specific
+  architecture/evidence instructions in the installed skill.
+- Primer-led reusable `github-DESIGN.md`, informed by the Constellation example.
+  Supported React interactions use Primer React; standalone exports retain native
+  HTML adapters. Pinned Primer tokens include source integrity and an embedded MIT notice.
+- Example rebuild and repository validation cover both Azure and GitHub outputs;
+  acceptance cases cover brand precedence, mixed hosting and one-page GitHub stories.
+
 ## 1.0.0 — 2026-10-28
 
 First shared release.

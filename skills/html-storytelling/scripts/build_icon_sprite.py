@@ -355,8 +355,9 @@ def resolve_spec(sym_id: str, spec: str, overrides: dict[str, str], zip_cache: d
     if pack == "octicon":
         parts = rest.split(":")
         name, size = parts[0].strip(), (parts[1] if len(parts) > 1 else "24")
-        data = fetch_cached(OCTICON_RAW.format(name=name, size=size), f"octicon_{name}_{size}.svg")
-        return to_symbol(data, sym_id, f"octicon:{name}-{size}", currentcolor_wrap=True)
+        url = OCTICON_RAW.format(name=name, size=size)
+        data = fetch_cached(url, f"octicon_{name}_{size}.svg")
+        return to_symbol(data, sym_id, url, currentcolor_wrap=True)
     if pack == "file":
         p = Path(rest).expanduser()
         return to_symbol(p.read_bytes(), sym_id, f"file:{p.name}")
@@ -375,7 +376,11 @@ def write_lf(path: str | Path, text: str) -> None:
 
 def sprite_html(symbols: dict[str, str]) -> str:
     body = "\n".join(symbols[k] for k in sorted(symbols))
-    return (f"{START}\n<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icon-sprite\" aria-hidden=\"true\" "
+    notice = ""
+    if 'data-src="octicon:' in body or "https://raw.githubusercontent.com/primer/octicons/" in body:
+        license_text = (Path(__file__).resolve().parents[1] / "assets" / "octicons-LICENSE.txt").read_text(encoding="utf-8")
+        notice = "<!-- Octicons: https://github.com/primer/octicons\n" + license_text + "\n-->\n"
+    return (f"{START}\n{notice}<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"icon-sprite\" aria-hidden=\"true\" "
             f"focusable=\"false\" style=\"position:absolute;width:0;height:0;overflow:hidden\"><defs>\n"
             f"{body}\n</defs></svg>\n{END}")
 

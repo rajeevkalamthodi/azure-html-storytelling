@@ -5,8 +5,8 @@
    and stays within 500 lines.
 2. Every relative Markdown link and #anchor resolves.
 3. Every Python script compiles and every JSON file parses; plugin manifests agree.
-4. examples/sample-deck.html matches the current template (outside the icon sprite) and
-   passes the skill's static gate (check_deck.py) with 0 errors.
+4. All examples match their current sources and pass the static gate.
+5. Primer snapshot/provenance, embedded license, functional roles and DESIGN.md agree.
 
 Usage: python tools/validate_skill.py
 """
@@ -20,7 +20,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
-EXAMPLE = ROOT / "examples" / "sample-deck.html"
 problems: list[str] = []
 
 
@@ -148,26 +147,67 @@ def check_manifests() -> None:
         ok(f"plugin manifests agree: {seen.pop()}")
 
 
-def variable_parts_removed(html: str) -> str:
-    html = re.sub(r"<!-- ICON-SPRITE:START -->.*?<!-- ICON-SPRITE:END -->", "", html, flags=re.S)
-    html = re.sub(r"<title>.*?</title>", "", html, flags=re.S)
-    return re.sub(r'<meta name="description"[^>]*>', "", html)
+def sprite_removed(html: str) -> str:
+    return re.sub(r"<!-- ICON-SPRITE:START -->.*?<!-- ICON-SPRITE:END -->", "", html, flags=re.S)
 
 
 def check_example() -> None:
-    template = SKILLS / "html-storytelling" / "assets" / "deck-template.html"
-    if not EXAMPLE.exists():
-        err("examples/sample-deck.html missing: run python tools/build_example.py")
-        return
-    if variable_parts_removed(read(template)) != variable_parts_removed(read(EXAMPLE)):
-        err("examples/sample-deck.html is out of date with the template: run python tools/build_example.py")
+    from build_example import EXAMPLES, example_html
     checker = SKILLS / "html-storytelling" / "scripts" / "check_deck.py"
-    res = subprocess.run([sys.executable, str(checker), str(EXAMPLE)], capture_output=True, text=True,
-                         encoding="utf-8", errors="replace")
-    if res.returncode != 0:
-        err("examples/sample-deck.html fails check_deck.py:\n" + res.stdout[-3000:])
-    else:
-        ok("examples/sample-deck.html matches the template and passes check_deck.py")
+    for name in EXAMPLES:
+        example = ROOT / "examples" / name
+        if not example.exists():
+            err(f"examples/{name} missing: run python tools/build_example.py")
+            continue
+        if sprite_removed(read(example)) != sprite_removed(example_html(name)):
+            err(f"examples/{name} is out of date: run python tools/build_example.py")
+        res = subprocess.run([sys.executable, str(checker), str(example)], capture_output=True, text=True,
+                             encoding="utf-8", errors="replace")
+        if res.returncode != 0:
+            err(f"examples/{name} fails check_deck.py:\n" + res.stdout[-3000:] + res.stderr[-1000:])
+        else:
+            ok(f"examples/{name} passes check_deck.py")
+
+
+def check_primer() -> None:
+    from sync_primer_tokens import ASSETS, COLORS, COMMON, END, INTEGRITY, START, VERSION, css_block
+    data = json.loads(read(ASSETS / "primer-primitives.json"))
+    if data.get("package") != "@primer/primitives" or data.get("version") != VERSION or data.get("integrity") != INTEGRITY:
+        err("Primer source identity/integrity differs from the pinned distribution")
+        return
+    expected_source = f"https://registry.npmjs.org/@primer/primitives/-/primitives-{VERSION}.tgz"
+    if data.get("source") != expected_source or data.get("repository") != "https://github.com/primer/primitives":
+        err("Primer source URLs must identify the pinned official package")
+    if not data.get("source_sha256") or any(not re.fullmatch(r"[a-f0-9]{64}", digest) for digest in data["source_sha256"].values()):
+        err("Primer source-file checksums missing or malformed")
+    for label, tokens, names in [
+        ("common", data["common"], COMMON),
+        ("light", data["themes"]["light"], COLORS),
+        ("dark", data["themes"]["dark"], COLORS),
+    ]:
+        if set(tokens) != {"--" + name for name in names} or any("var(" in value for value in tokens.values()):
+            err(f"Primer {label} snapshot has missing, extra or unresolved tokens")
+    template = read(ASSETS / "deck-template.html")
+    if template.count(START) != 1 or template.count(END) != 1 or css_block(data) not in template:
+        err("Embedded Primer CSS differs from snapshot: run python tools/sync_primer_tokens.py")
+    adapter = template.split("/* GitHub export adapters:", 1)[-1].split("/* 10", 1)[0]
+    if set(re.findall(r"#[a-fA-F0-9]{3,8}\b", adapter)) - {"#0fbf3e"}:
+        err("GitHub adapter defines raw colors instead of Primer semantic roles")
+    if re.search(r"var\(--(?:base-|color-scale-)", adapter):
+        err("GitHub adapter directly consumes a base token")
+    defined = set(data["common"]) | set(data["themes"]["light"])
+    defined |= set(re.findall(r"(--[\w-]+)\s*:", template))
+    missing = set(re.findall(r"var\((--[\w-]+)", adapter)) - defined
+    if missing:
+        err(f"GitHub adapter has unresolved roles: {sorted(missing)}")
+    design = read(ASSETS / "github-DESIGN.md")
+    if not re.match(r'^---\nversion: "[^"]+"\nname: "[^"]+"', design) or any(
+        required not in design for required in ("colors:", "typography:", "components:", "Primer React", "ThemeProvider", "offline")
+    ):
+        err("GitHub DESIGN.md is missing its machine-readable contract or React/offline boundary")
+    from check_brand_profiles import check_icons
+    check_icons()
+    ok("Primer token source, embedding, adapter roles, DESIGN.md and icon notices checked")
 
 
 def main() -> int:
@@ -182,12 +222,15 @@ def main() -> int:
     for d in skill_dirs:
         check_skill(d)
     md_files = [ROOT / "README.md", ROOT / "CHANGELOG.md"]
+    md_files += sorted((ROOT / "docs").rglob("*.md"))
     for d in skill_dirs:
-        md_files += [d / "SKILL.md", d / "README.md", *sorted((d / "references").glob("*.md"))]
+        md_files += [d / "SKILL.md", d / "README.md", *sorted((d / "references").glob("*.md")),
+                     *sorted((d / "assets").glob("*.md"))]
     links = sum(check_links(p) for p in md_files if p.exists())
     ok(f"{links} relative links checked in {len(md_files)} Markdown files")
     check_python_and_json()
     check_manifests()
+    check_primer()
     check_example()
     print(f"\n{'FAILED' if problems else 'PASSED'}: {len(problems)} problem(s)")
     return 1 if problems else 0
