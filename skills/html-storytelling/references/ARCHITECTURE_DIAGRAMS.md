@@ -6,12 +6,12 @@ the worked example for the requested profile rather than an empty canvas.
 
 | Profile | Worked example | Architecture view |
 |---------|----------------|-------------------|
-| Azure Daylight (default) | [Azure sample](https://github.com/VeVarunSharma/azure-html-storytelling/blob/main/examples/sample-deck.html) | Slide 8, `#reference-architecture`: hub/spoke VNets, private endpoints and resource-level service placement. |
-| GitHub / Primer (opt-in) | [Delivery](https://github.com/VeVarunSharma/azure-html-storytelling/blob/main/examples/github-build-story.html) | Slide 3, `#github-architecture`: configuration, artifacts, runner execution and external runtime. |
-| GitHub / Primer (opt-in) | [Runner hosting](https://github.com/VeVarunSharma/azure-html-storytelling/blob/main/examples/github-runners-story.html) | Slides 3 and 4, `#hosted-runner-architecture` / `#self-hosted-runner-architecture`: hosting, access and operating responsibilities. |
-| GitHub / Primer (opt-in) | [Enterprise governance](https://github.com/VeVarunSharma/azure-html-storytelling/blob/main/examples/github-governance-story.html) | Slide 2, `#governance-architecture`: enterprise/organization ownership, team access and configured policy. |
+| Azure Daylight (default) | [Azure sample](https://github.com/rajeevkalamthodi/azure-html-storytelling/blob/main/examples/sample-deck.html) | Slide 8, `#reference-architecture`: hub/spoke VNets, private endpoints and resource-level service placement. |
+| GitHub / Primer (opt-in) | [Delivery](https://github.com/rajeevkalamthodi/azure-html-storytelling/blob/main/examples/github-build-story.html) | Slide 3, `#github-architecture`: configuration, artifacts, runner execution and external runtime. |
+| GitHub / Primer (opt-in) | [Runner hosting](https://github.com/rajeevkalamthodi/azure-html-storytelling/blob/main/examples/github-runners-story.html) | Slides 3 and 4, `#hosted-runner-architecture` / `#self-hosted-runner-architecture`: hosting, access and operating responsibilities. |
+| GitHub / Primer (opt-in) | [Enterprise governance](https://github.com/rajeevkalamthodi/azure-html-storytelling/blob/main/examples/github-governance-story.html) | Slide 2, `#governance-architecture`: enterprise/organization ownership, team access and configured policy. |
 
-The [README gallery](https://github.com/VeVarunSharma/azure-html-storytelling#what-a-deck-looks-like)
+The [README gallery](https://github.com/rajeevkalamthodi/azure-html-storytelling#what-a-deck-looks-like)
 shows rendered architecture screenshots for both. Download the raw HTML, open it in
 a browser and append the listed fragment to jump to the diagram. GitHub examples
 select `data-brand="github"`; `?brand=github` only previews styling and does not convert

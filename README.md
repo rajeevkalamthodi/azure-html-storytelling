@@ -109,13 +109,13 @@ Choose **one** method. If you install the same skill twice, the agent sees two c
 ### GitHub Copilot CLI (plugin)
 
 ```text
-copilot plugin install VeVarunSharma/azure-html-storytelling
+copilot plugin install rajeevkalamthodi/azure-html-storytelling
 ```
 
 ### Claude Code (plugin)
 
 ```text
-/plugin marketplace add VeVarunSharma/azure-html-storytelling
+/plugin marketplace add rajeevkalamthodi/azure-html-storytelling
 /plugin install html-storytelling@azure-html-storytelling
 ```
 
@@ -128,12 +128,12 @@ copilot plugin install VeVarunSharma/azure-html-storytelling
 | One repository, shared with its contributors | `.github/skills/html-storytelling/` |
 
 ```powershell
-git clone https://github.com/VeVarunSharma/azure-html-storytelling.git
+git clone https://github.com/rajeevkalamthodi/azure-html-storytelling.git
 Copy-Item -Recurse -Force azure-html-storytelling/skills/html-storytelling "$HOME/.copilot/skills/"
 ```
 
 ```bash
-git clone https://github.com/VeVarunSharma/azure-html-storytelling.git
+git clone https://github.com/rajeevkalamthodi/azure-html-storytelling.git
 mkdir -p ~/.copilot/skills && cp -R azure-html-storytelling/skills/html-storytelling ~/.copilot/skills/
 ```
 

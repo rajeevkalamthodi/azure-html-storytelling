@@ -1,8 +1,6 @@
 # html-storytelling (Azure and GitHub decks)
 
-Source and updates: https://github.com/VeVarunSharma/azure-html-storytelling
-
-Based on [Rajeev Kalamthodi's Azure HTML Storytelling](https://github.com/rajeevkalamthodi/azure-html-storytelling).
+Source and updates: https://github.com/rajeevkalamthodi/azure-html-storytelling
 
 A standalone agent skill that turns a topic, customer question or set of documents into a
 polished, single-file HTML presentation: PowerPoint-style 16:9 slides, offline typography,
@@ -16,24 +14,24 @@ See [GitHub profile](references/GITHUB_BRAND.md) for the full contract.
 
 ## See both profiles
 
-Choose the [Azure story gallery](https://github.com/VeVarunSharma/azure-html-storytelling/blob/main/docs/azure-examples.md)
+Choose the [Azure story gallery](https://github.com/rajeevkalamthodi/azure-html-storytelling/blob/main/docs/azure-examples.md)
 for the four original Azure screenshots, or the
-[GitHub story gallery](https://github.com/VeVarunSharma/azure-html-storytelling/blob/main/docs/github-examples.md)
+[GitHub story gallery](https://github.com/rajeevkalamthodi/azure-html-storytelling/blob/main/docs/github-examples.md)
 for delivery, runner and governance examples. They are separate story paths with a
 shared offline engine.
 
 | Example | What it shows |
 |---------|---------------|
-| [Azure Daylight sample](https://github.com/VeVarunSharma/azure-html-storytelling/blob/main/examples/sample-deck.html) | 13 slide patterns, an animated workflow and a private Azure architecture on slide 8. |
-| [GitHub delivery story](https://github.com/VeVarunSharma/azure-html-storytelling/blob/main/examples/github-build-story.html) | Seven slides covering the build/review flow, architecture on slide 3, deployment trust and design trade-offs. |
-| [GitHub runner hosting](https://github.com/VeVarunSharma/azure-html-storytelling/blob/main/examples/github-runners-story.html) | Seven slides comparing hosted and self-hosted execution, with architectures on slides 3 and 4. |
-| [GitHub enterprise governance](https://github.com/VeVarunSharma/azure-html-storytelling/blob/main/examples/github-governance-story.html) | Seven slides covering ownership, identity, policy and audit; architecture on slide 2. |
+| [Azure Daylight sample](https://github.com/rajeevkalamthodi/azure-html-storytelling/blob/main/examples/sample-deck.html) | 13 slide patterns, an animated workflow and a private Azure architecture on slide 8. |
+| [GitHub delivery story](https://github.com/rajeevkalamthodi/azure-html-storytelling/blob/main/examples/github-build-story.html) | Seven slides covering the build/review flow, architecture on slide 3, deployment trust and design trade-offs. |
+| [GitHub runner hosting](https://github.com/rajeevkalamthodi/azure-html-storytelling/blob/main/examples/github-runners-story.html) | Seven slides comparing hosted and self-hosted execution, with architectures on slides 3 and 4. |
+| [GitHub enterprise governance](https://github.com/rajeevkalamthodi/azure-html-storytelling/blob/main/examples/github-governance-story.html) | Seven slides covering ownership, identity, policy and audit; architecture on slide 2. |
 
-See the [rendered story and architecture gallery](https://github.com/VeVarunSharma/azure-html-storytelling#what-a-deck-looks-like)
+See the [rendered story and architecture gallery](https://github.com/rajeevkalamthodi/azure-html-storytelling#what-a-deck-looks-like)
 for both profiles, including light/dark examples. GitHub displays HTML as source:
 select **Download raw file**, then open the saved file in a browser. None of the examples
 needs a server or a second plugin. The GitHub examples already select their profile.
-The [detailed GitHub gallery](https://github.com/VeVarunSharma/azure-html-storytelling/blob/main/docs/github-examples.md)
+The [detailed GitHub gallery](https://github.com/rajeevkalamthodi/azure-html-storytelling/blob/main/docs/github-examples.md)
 includes light/dark architecture images and local deep-link instructions for all three.
 
 ## Install
