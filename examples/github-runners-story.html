@@ -7,13 +7,31 @@
 <meta name="description" content="GitHub-hosted and self-hosted runner architectures and operating trade-offs. Sources verified 13 November 2026.">
 <meta name="color-scheme" content="light dark">
 <script>
-  /* Theme: ?theme=dark|light wins, then the viewer's saved choice for this file, else light. */
-  (() => {
+  /* URL override, then saved choice, then the viewer's system preference. */
+  const deckTheme = (() => {
+    const key = "deck-theme:" + location.pathname;
+    const system = window.matchMedia("(prefers-color-scheme: dark)");
     const brand = new URLSearchParams(location.search).get("brand");
     if (brand === "github" || brand === "azure") document.documentElement.setAttribute("data-brand", brand);
     let t = new URLSearchParams(location.search).get("theme");
-    if (t !== "dark" && t !== "light") { try { t = localStorage.getItem("deck-theme:" + location.pathname); } catch (e) { t = null; } }
-    document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+    if (t !== "dark" && t !== "light") { try { t = localStorage.getItem(key); } catch (e) { t = null; } }
+    let explicit = t === "dark" || t === "light";
+    function apply(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const button = document.getElementById("themeBtn");
+      if (button) button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+    }
+    apply(explicit ? t : system.matches ? "dark" : "light");
+    system.addEventListener("change", (event) => {
+      if (!explicit) apply(event.matches ? "dark" : "light");
+    });
+    return {
+      set(theme) {
+        explicit = true;
+        apply(theme);
+        try { localStorage.setItem(key, theme); } catch (e) { /* storage blocked: choice lasts for this view */ }
+      }
+    };
   })();
 </script>
 <style>
@@ -1061,7 +1079,6 @@ SOFTWARE.
   const themeBtn = $("#themeBtn"), fsBtn = $("#fsBtn"), live = $("#live"), toast = $("#toast");
   const narrow = window.matchMedia("(max-width: 860px)");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const themeKey = "deck-theme:" + location.pathname;
   const pad = (n) => String(n).padStart(2, "0");
   const pageMode = document.documentElement.getAttribute("data-mode") === "page";
   let cur = 0, toastTimer = null;
@@ -1200,9 +1217,7 @@ SOFTWARE.
   }
   themeBtn.addEventListener("click", () => {
     const t = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", t);
-    try { localStorage.setItem(themeKey, t); } catch (e) { /* storage blocked: theme still switches for this view */ }
-    syncThemeBtn();
+    deckTheme.set(t);
   });
 
   prevBtn.addEventListener("click", () => go(cur - 1));

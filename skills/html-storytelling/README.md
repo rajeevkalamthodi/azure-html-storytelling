@@ -5,7 +5,8 @@ Source and updates: https://github.com/rajeevkalamthodi/azure-html-storytelling
 A standalone agent skill that turns a topic, customer question or set of documents into a
 polished, single-file HTML presentation: PowerPoint-style 16:9 slides, offline typography,
 subtle animation, architecture diagrams with **official** icons, and a source on every
-slide. Azure Daylight is the default, with Azure-blue styling and Microsoft resource icons.
+slide. Azure Daylight is the default profile, with Azure-blue styling and Microsoft
+resource icons. Light and dark themes follow the viewer's system preference by default.
 
 GitHub-centric build stories can opt into GitHub branding: Primer semantic light/dark
 themes, Octicons, GitHub Docs evidence and correct repository/workflow/runner boundaries.
@@ -85,6 +86,7 @@ No style prompt is needed — the style contract is built in.
 | `scripts/build_icon_sprite.py` | Downloads official icon packs (cached), sanitises SVGs, injects them into a deck |
 | `scripts/check_deck.py` | Static quality gate (offline, icons, sources, emoji, privacy, links) |
 | `scripts/render_check.py` | Browser quality gate (overlaps, spills, line crossings, navigation, print) |
+| `scripts/test_theme.py` | Browser regression checks for system defaults and explicit theme overrides |
 | `references/` | Design system, slide patterns, architecture grammar, icons, evidence, modes, QA |
 | `references/GITHUB_WELL_ARCHITECTED.md` | Five-pillar architectural reasoning, source guidance and scenario trade-offs |
 

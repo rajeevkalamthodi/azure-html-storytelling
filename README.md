@@ -30,7 +30,8 @@ offline. Keys: ←/→ to move between slides, Home/End, M for the slide menu, F
 
 - **One request instead of a page of style instructions.** PowerPoint-style 16:9 slides,
   offline typography and subtle motion are built in. Keep Azure Daylight or request
-  the Primer-led GitHub profile.
+  the Primer-led GitHub profile. Light and dark themes follow the system by default;
+  the theme toggle remembers a per-file choice.
 - **Architecture you can defend.** Azure diagrams show resource-level networks,
   identities and services with official Microsoft icons. GitHub diagrams use Octicons
   to distinguish repositories, workflow configuration, runner execution and deployment
@@ -246,7 +247,7 @@ plugin.json                     GitHub Copilot CLI plugin manifest
 skills/html-storytelling/       The skill (copy this folder to install it manually)
   SKILL.md                      Instructions the agent follows
   assets/                       Shared template, GitHub starter/design contract, icon map
-  scripts/                      Icon builder, static gate, render gate
+  scripts/                      Icon builder, static and render gates, theme regression checks
   references/                   Design, patterns, architecture, icons, evidence, modes, QA
 examples/sample-deck.html       The template built with official icons
 examples/github-build-story.html GitHub-branded build and architecture story

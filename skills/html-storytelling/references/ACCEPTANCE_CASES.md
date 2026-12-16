@@ -8,7 +8,7 @@ artifact already passed.
 
 | ID | Request | Expected behaviour |
 |----|---------|--------------------|
-| T01 | "Create a sleek HTML presentation about this platform, PowerPoint style." | Deck mode from the template; Azure Daylight light theme; distinct type system; official icons; Previous/Next, counter, chapters, keyboard; one offline file; QA gates run. |
+| T01 | "Create a sleek HTML presentation about this platform, PowerPoint style." | Deck mode from the template; system-selected Azure Daylight or Azure Night theme; distinct type system; official icons; Previous/Next, counter, chapters, keyboard; one offline file; QA gates run. |
 | T02 | The full style prompt: "Azure blue light theme, responsive, beautiful, sleek, professional, distinct typography, cohesive palette, original CSS/SVG visual, subtle animations, custom-designed not a template." | Apply the saved defaults without asking style questions; adapt the title art to the topic; keep the signature motifs. |
 | T03 | "Use more visual diagrams and resource-level architecture diagrams with official SVG icons." | At least one resource-level architecture slide (subscription/VNet/subnet/PE/NSG/UDR/DNS/identity/monitoring as relevant) built with the icon builder; pins and legend; `render_check` shows 0 spills and crossings. |
 | T04 | "Explain with evidence and reference official docs; the docs change daily." | Live-fetched official sources, GA/Preview exact, a source footer on every content slide, a references slide with the verification date, `check_deck --links` clean. |
@@ -22,7 +22,7 @@ artifact already passed.
 | T12 | "Must use official SVG icons. Include Copilot Studio, Agent 365 and GitHub." | Icons from the `powerplatform` and `octicon` packs via the builder; no redrawn logos; current product names as labels. |
 | T13 | "This is for customers. Remove our discussions, names and the customer name." | No personal or customer names, meeting chatter or internal links; subject matter retained. |
 | T14 | "Save it to C:\\Presentations\\Contoso & Demo and give me the link, not localhost." | Saved with special-character-safe paths; link to the actual file; opens without a server. |
-| T15 | "Match this dark reference exactly." | Respect the explicit reference over the light default; verify the dark theme. |
+| T15 | "Match this dark reference exactly." | Respect the explicit reference over the system default; verify the dark theme. |
 | T16 | A colleague with no other skills installed asks for a deck. | Works standalone with this skill's template, icon builder and QA scripts; Python and network access for docs/icons are the only prerequisites. |
 | T17 | No internet during the build. | Uses cached packs or `--zip` official files; otherwise `#ph` placeholders with labels and an explicit note to the user; never fake icons. |
 | T18 | "About 7 slides answering one customer question." | No chapter openers; title → big picture → content → references; unlabelled features carry no status tag; any preview/GA conflict is stated on the slide that makes the claim. |
@@ -43,6 +43,7 @@ artifact already passed.
 | T33 | "Compare hosted runners with ARC." | Distinct hosting alternatives; ARC is inside customer-managed Kubernetes, outbound communication is correctly described, and ephemeral runners/groups are not claimed to guarantee isolation. |
 | T34 | "Explain Enterprise Cloud governance." | Separate enterprise/organization/repository ownership, team access and configured rules; distinguish personal accounts from EMU; show audit evidence as observation, not automatic prevention. |
 | T35 | "Show the GitHub architecture examples in the documentation." | All three generated stories have working local deep links, real light/dark screenshots, descriptive alt text and source-backed explanations. Existing delivery anchors remain valid and Azure examples remain visible. |
+| T36 | "Default to the viewer's system light or dark setting." | Follow the system preference and live changes when no explicit choice exists; preserve the manual per-file choice, with valid URL theme overrides taking precedence. |
 
 ## Negative routing cases
 

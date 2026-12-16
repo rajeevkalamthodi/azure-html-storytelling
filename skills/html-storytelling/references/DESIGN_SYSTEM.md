@@ -247,8 +247,10 @@ These are the recurring tells of generated, template-looking pages. Avoid them.
 
 ## 9. Dark theme and accessibility
 
-- Default is **light**. The top-bar toggle (and `?theme=dark`) switches to the
-  "Azure Night" tokens; the viewer's choice is remembered per file.
+- The default follows the viewer's system light/dark preference, including changes while
+  the deck is open. The top-bar toggle saves an explicit choice per file; a valid
+  `?theme=light` or `?theme=dark` takes precedence over that saved choice. If storage is
+  blocked, a manual choice still applies for the current view.
 - Contrast: body text ≥ 4.5:1, large text ≥ 3:1. `--ink-3` is the lightest text colour allowed.
 - State is never colour-only: tags carry words (GA, Preview), flows carry pins and legend text.
 - Every diagram `<svg>` has `role="img"` and an `aria-label` sentence describing the flow;
