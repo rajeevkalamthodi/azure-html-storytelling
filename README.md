@@ -162,6 +162,30 @@ Just ask. The skill triggers on requests like these:
 - "Turn these notes into a one-page visual explainer."
 - "Animate this workflow step by step, and don't change the flow."
 - "Keep slides 1, 4 and 9 in a new HTML file and add a slide that answers *question*."
+- "Create an innovation deck: a day in the life of a nurse with AI agents."
+- "Decision brief for the CIO: options, recommendation and consequences."
+
+### Choose a deck intent
+
+The intent is *why* the deck exists; the mode (deck, one page, animated workflow) is
+*how* it is shown. Name the intent or let the agent infer it; it asks only when the
+purpose is unclear.
+
+| Intent | Focus | Closes with |
+|--------|-------|-------------|
+| Briefing (default) | Answer a question or explain a topic | Recommendation |
+| Pitch | Generic business value and outcomes | The ask or next steps |
+| Innovation | Vision and art of the possible, as a story or day in the life | An inspiring vision, never an ask, honest-limits or blockers slide |
+| Industry | Sector shifts and comparable, sourced use cases | Relevance to the audience |
+| Decision brief | One decision for an executive: options, recommendation, consequences | Approval and first step |
+| Technical deep-dive | Architecture, security and data flows for a CIO or architects | Trade-offs and open questions |
+| Demo walkthrough | The live scenario step by step, with presenter cues | Recap and fallback |
+| Discovery or workshop | Problem framing and questions to explore together | Workshop outputs |
+| Hybrid | A lead intent plus borrowed sections, such as Innovation + Industry | The lead intent's close |
+
+The intent is saved as `data-intent` on the root element, and `check_deck.py` flags
+framing the intent avoids. Arcs, slide sequences and rules are in
+[Deck intents](skills/html-storytelling/references/DECK_INTENTS.md).
 
 The agent saves the `.html` file and returns a link to it with a one-line QA summary.
 
@@ -169,7 +193,7 @@ The agent saves the `.html` file and returns a link to it with a one-line QA sum
 
 | Step | What happens | Where |
 |------|--------------|-------|
-| 1. Route | Choose a deck, one-page explainer, animated workflow or revision, and the requested brand (Azure by default) | `SKILL.md` |
+| 1. Route | Choose a deck, one-page explainer, animated workflow or revision, the deck intent and the requested brand (Azure by default) | `SKILL.md`, `references/DECK_INTENTS.md` |
 | 2. Research | Verify capabilities with official docs; use GitHub Well-Architected for design recommendations | `references/CONTENT_AND_EVIDENCE.md`, `references/GITHUB_WELL_ARCHITECTED.md` |
 | 3. Storyboard | Plan one takeaway headline, pattern and set of sources per slide | `references/SLIDE_PATTERNS.md` |
 | 4. Build | Compose slides from the shared template and the delivery, runner or governance starter | `assets/deck-template.html`, `assets/github-*-slides.html`, `assets/github-slides.html` |
@@ -247,7 +271,7 @@ skills/html-storytelling/       The skill (copy this folder to install it manual
   SKILL.md                      Instructions the agent follows
   assets/                       Shared template, GitHub starter/design contract, icon map
   scripts/                      Icon builder, static gate, render gate
-  references/                   Design, patterns, architecture, icons, evidence, modes, QA
+  references/                   Design, patterns, architecture, icons, evidence, modes, intents, QA
 examples/sample-deck.html       The template built with official icons
 examples/github-build-story.html GitHub-branded build and architecture story
 examples/github-runners-story.html Hosted/self-hosted runner architecture story

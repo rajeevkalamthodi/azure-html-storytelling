@@ -1,6 +1,6 @@
 {
   "name": "html-storytelling",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Offline HTML architecture stories: Azure Daylight by default, opt-in Primer-led GitHub branding, expanded Octicons and GitHub Well-Architected recommendations. Includes delivery, runner and governance starters, an icon builder and QA scripts.",
   "author": {
     "name": "Rajeev Kalamthodi"

@@ -68,6 +68,8 @@ if you must regenerate, re-apply the fixes and re-run both gates.
 | check_deck `reference "#x" has no matching id` | Icon missing from the sprite, or a typo | `build_icon_sprite.py build --icon x=… --inject …`, or fix the id |
 | check_deck emoji/dingbat | Glyph used as an icon | Replace with an official icon or a Fluent glyph |
 | check_deck no source footer | Content slide without evidence | Add `.src` links, or `data-nosource` for opinion/plan slides |
+| check_deck `intent bans this framing` | Slide uses framing its intent avoids (e.g. an ask or honest-limits slide in Innovation) | Reframe or remove the slide per [Deck intents](DECK_INTENTS.md); if the user explicitly wants it, set that slide's `data-intent` |
+| check_deck intent `WARN` (missing ask, options, cues, questions) | The intent's required section is missing | Add the section from the intent's sequence |
 
 Re-run the affected check after every fix until both scripts report 0 errors.
 

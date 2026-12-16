@@ -67,8 +67,14 @@ Just ask; the skill triggers on requests such as:
 - "Turn these notes into a one-page visual explainer."
 - "Animate this workflow step by step."
 - "Keep slides 1, 4 and 9 in a new HTML and add a slide answering <question>."
+- "Innovation deck: a day in the life of <role> with <capability>."
+- "Pitch deck with business outcomes and next steps", "industry use cases",
+  "decision brief", "technical deep-dive", "demo walkthrough with presenter cues",
+  "discovery workshop", or a hybrid such as "inspire them, then show peers".
 
-No style prompt is needed — the style contract is built in.
+No style prompt is needed — the style contract is built in. The deck intent (pitch,
+innovation, industry, decision, technical, demo, discovery or hybrid) is inferred from the
+request and asked only when unclear; see [Deck intents](references/DECK_INTENTS.md).
 
 ## What is inside
 
@@ -83,9 +89,9 @@ No style prompt is needed — the style contract is built in.
 | `assets/github-DESIGN.md` | Primer-led reusable design contract, informed by the Constellation example |
 | `assets/primer-primitives.json` | Pinned functional-token snapshot with provenance; the template already embeds it and its license |
 | `scripts/build_icon_sprite.py` | Downloads official icon packs (cached), sanitises SVGs, injects them into a deck |
-| `scripts/check_deck.py` | Static quality gate (offline, icons, sources, emoji, privacy, links) |
+| `scripts/check_deck.py` | Static quality gate (offline, icons, sources, emoji, privacy, deck-intent framing, links) |
 | `scripts/render_check.py` | Browser quality gate (overlaps, spills, line crossings, navigation, print) |
-| `references/` | Design system, slide patterns, architecture grammar, icons, evidence, modes, QA |
+| `references/` | Design system, slide patterns, architecture grammar, icons, evidence, modes, intents, QA |
 | `references/GITHUB_WELL_ARCHITECTED.md` | Five-pillar architectural reasoning, source guidance and scenario trade-offs |
 
 ## Try the template

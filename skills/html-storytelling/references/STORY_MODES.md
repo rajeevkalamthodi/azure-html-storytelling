@@ -3,6 +3,11 @@
 One template, three ways to tell the story. Pick the mode from the user's words; keep
 the same design system and QA scripts in every mode.
 
+A mode is *how* the story is shown. *Why* it is told (pitch, innovation, industry,
+decision, technical, demo, discovery or hybrid) is the separate deck intent in
+[Deck intents](DECK_INTENTS.md); any intent works in any mode, so an Innovation story can
+be a one-page explainer and a Demo walkthrough can be a deck with an animated workflow.
+
 ## Contents
 1. [Choosing a mode](#1-choosing-a-mode)
 2. [Slide deck (default)](#2-slide-deck-default)
