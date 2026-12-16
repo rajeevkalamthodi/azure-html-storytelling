@@ -38,10 +38,10 @@ Example requests:
 
 ### Worked example and screenshots
 
-The [GitHub build story](https://github.com/VeVarunSharma/azure-html-storytelling/blob/main/examples/github-build-story.html)
+The [GitHub build story](https://github.com/rajeevkalamthodi/azure-html-storytelling/blob/main/examples/github-build-story.html)
 already selects this profile. Its seven slides show the build/review sequence,
 repository versus runner architecture, deployment trust and design trade-offs. The
-[README gallery](https://github.com/VeVarunSharma/azure-html-storytelling#what-a-deck-looks-like)
+[README gallery](https://github.com/rajeevkalamthodi/azure-html-storytelling#what-a-deck-looks-like)
 shows real GitHub story and architecture renders alongside the default Azure examples.
 
 On GitHub, select **Download raw file** and open the saved HTML locally. Slide 3 is
@@ -49,16 +49,16 @@ the architecture view; append `#github-architecture` to the local URL to open it
 directly, or `?theme=dark#github-architecture` for dark mode. This is an illustrative
 design, not the repository's deployed infrastructure.
 
-The [runner-hosting story](https://github.com/VeVarunSharma/azure-html-storytelling/blob/main/examples/github-runners-story.html)
-and [enterprise-governance story](https://github.com/VeVarunSharma/azure-html-storytelling/blob/main/examples/github-governance-story.html)
+The [runner-hosting story](https://github.com/rajeevkalamthodi/azure-html-storytelling/blob/main/examples/github-runners-story.html)
+and [enterprise-governance story](https://github.com/rajeevkalamthodi/azure-html-storytelling/blob/main/examples/github-governance-story.html)
 each add seven slides. Their starters are `assets/github-runners-slides.html` and
 `assets/github-governance-slides.html`. The
-[full gallery](https://github.com/VeVarunSharma/azure-html-storytelling/blob/main/docs/github-examples.md)
+[full gallery](https://github.com/rajeevkalamthodi/azure-html-storytelling/blob/main/docs/github-examples.md)
 includes architecture screenshots, deep links and framework guidance.
 
 From a repository checkout, generate all four generic examples with
 `python tools/build_example.py`. The README's
-[screenshot refresh instructions](https://github.com/VeVarunSharma/azure-html-storytelling#refresh-documentation-screenshots)
+[screenshot refresh instructions](https://github.com/rajeevkalamthodi/azure-html-storytelling#refresh-documentation-screenshots)
 use the existing renderer, not hand-drawn product UI or customer decks.
 
 ## 2. Visual contract
